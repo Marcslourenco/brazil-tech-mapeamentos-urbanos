@@ -150,3 +150,28 @@ claro, sem jargão desnecessário, tom sóbrio.
 3) Auditar datasets Ultralytics; publicar datasets_registry.csv.
 4) Publicar taxonomy.yaml e o ADR de arquitetura.
 5) Entregar o Relatório F0 e aguardar aprovação para F1.
+## ADENDO 1 (14/12/2026) — Ultralytics: migração, recuperação e referências
+A1. FATO: a HUB foi desligada em 31/07/2026; os links hub.ultralytics.com/projects/
+    AYrfqgzZtOYJJKvXnyPD e /models/7FhyzOWeyIkmCm3elOwn e a chave antiga estão MORTOS.
+    O trabalho foi migrado para platform.ultralytics.com na mesma conta.
+A2. RECUPERAÇÃO (F0): o contratante tentará login na Platform (Google/GitHub/código
+    por email). Se houver projetos/datasets/modelos migrados: baixar datasets em
+    formato YOLO + pesos best.pt, registrar em datasets_registry.csv. Verificar
+    Trash (30 dias) se algo faltar. Se nada for recuperável: reconstruir datasets
+    (F1) e retreinar do zero no Colab/Kaggle gratuitos — SEM bloqueio da missão.
+A3. ARQUITETURA: o app NÃO depende de conexão com a Ultralytics para rodar. O
+    modelo treinado é exportado (.tflite/.onnx/.pt) e embutido no app/backend.
+    Platform/Colab são usados apenas em desenvolvimento e retreino.
+A4. LEITURA DIRIGIDA (obrigatória em F1/F3, não "ler o site inteiro"):
+    - docs.ultralytics.com/solutions (índice de soluções prontas)
+    - docs.ultralytics.com/guides/speed-estimation (YOLO26 + escala pixel→metro)
+    - docs.ultralytics.com/guides/parking-management (contagem por região/zona)
+    - github.com/ultralytics/ultralytics (pasta solutions: código reutilizável)
+    - github.com/vietnh1009 (Viet Nguyen: apps práticos com Ultralytics)
+A5. TÉCNICA OBRIGATÓRIA DE AVALIAÇÃO (F1→F3): calibração de escala local por
+    referências de tamanho conhecido (faixas tracejadas conforme normas CONTRAN,
+    postes, placas), como no speed-estimation de Viet Nguyen, para: (a) estimar
+    porte/altura real das árvores a partir do vídeo veicular; (b) refinar a
+    posição GPS do objeto detectado ao longo da via. Documentar erro estimado.
+A6. O repo original mapeamento-urbano-ia não é visível publicamente; acessar via
+    token de leitura. Inventariar o que é código real vs placeholder (F0).
