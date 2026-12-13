@@ -175,3 +175,47 @@ A5. TÉCNICA OBRIGATÓRIA DE AVALIAÇÃO (F1→F3): calibração de escala local
     posição GPS do objeto detectado ao longo da via. Documentar erro estimado.
 A6. O repo original mapeamento-urbano-ia não é visível publicamente; acessar via
     token de leitura. Inventariar o que é código real vs placeholder (F0).
+## ADENDO 2 (14/12/2026) — Conta Ultralytics, técnicas Viet e reuso
+B1. CONTA ULTRALYTICS: login com braziltradesp@gmail.com e com GitHub caíram em
+    onboarding (workspace novo). A conta HUB original está sob identidade ainda
+    não identificada. Escada: (1) buscar "Ultralytics" em todos os emails do
+    contratante; (2) testar Google login com cada Gmail; (3) chamado ao suporte
+    da Platform pedindo localizar workspace migrado do projeto HUB
+    AYrfqgzZtOYJJKvXnyPD / modelo 7FhyzOWeyIkmCm3elOwn (Muse redige, contratante
+    aprova/envia; NUNCA enviar a chave antiga). PRAZO: 2 dias úteis; depois,
+    reconstrução F1 sem bloqueio. Workspace novo deve ser criado com o Gmail
+    dedicado braziltech.mapeamentos@gmail.com; chave nova em Settings > API Keys;
+    registrar no cofre qual identidade é dona de qual workspace.
+B2. TÉCNICAS OBRIGATÓRIAS (origem: Viet Nguyen / ecossistema Ultralytics):
+    a) F1: anotação assistida por SAM em poucos keyframes dos vídeos de rota →
+       treinar YOLO26 → propagar para os demais frames → fila de revisão humana.
+       Usar Smart Annotation gratuito da Platform quando disponível.
+    b) F3: contagem por rastreamento (ObjectCounter/RegionCounter): cada árvore/
+       evento contado UMA vez por passada; combinar com dedup geohash+classe+
+       janela temporal entre dias.
+    c) F3: associação frame-a-frame com Kalman + Hungarian; suavização
+       Savitzky-Golay para telemetria GPS e sinal de presença/ausência.
+    d) F1/F3/F4: classes irregulares (buraco_asfalto, fissuras, mato_alto,
+       entulho) como SEGMENTAÇÃO (máscara), não só caixa; com escala local,
+       calcular área m² e grau de severidade para relatórios.
+    e) F1: avaliar tarefa de profundidade do YOLO26 como alternativa para porte.
+    f) Escala local por faixas tracejadas: ver ADENDO 1 A5.
+B3. LEITURA/INVENTÁRIO AMPLIADO (F0/F1): github.com/vietnh1009 (todos os repos
+    públicos); posts LinkedIn (se exigirem login, usar GitHub/docs/YouTube como
+    alternativa, sem travar):
+    - linkedin.com/feed/update/urn:li:activity:7533216135203147776 (Apple Counter)
+    - linkedin.com/feed/update/urn:li:activity:7536437560982740992 (Speed)
+    - linkedin.com/feed/update/urn:li:activity:7519062623380852737 (Pickleball)
+    - linkedin.com/feed/update/urn:li:activity:7508888957225721857 (Apple v2)
+    - linkedin.com/feed/update/urn:li:activity:7497671385570246656 (Pothole seg)
+    docs.ultralytics.com/guides/object-counting, /region-counting,
+    /speed-estimation, /parking-management; github.com/ultralytics/ultralytics
+    (pasta solutions); github.com/FarzadNekouee/YOLOv8_Pothole_Segmentation_
+    Road_Damage_Assessment; github.com/tamagusko/pothole-detection; Kaggle
+    "Pothole Image Segmentation Dataset" (Farzad Nekouei). Licenças e proveniência
+    em datasets_registry.csv.
+B4. REGRA DE REUSO: preferir componente mantido e pronto a reescrever; documentar
+    a decisão; camada de detector trocável (AGPL Ultralytics vs Apache RF-DETR).
+B5. PADRÕES REUTILIZÁVEIS: criar padroes_reutilizaveis.md registrando padrões
+    (contagem em esteira/região, segmentação de danos, rastreamento) aplicáveis a
+    agro/logística/indústria — APENAS inventário; fora do escopo do MVP.
