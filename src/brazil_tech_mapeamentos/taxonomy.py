@@ -1,7 +1,9 @@
-"""Carregamento e validação da taxonomia de classes (taxonomy.yaml).
+"""Carregamento e validação da taxonomia canônica de classes (taxonomy.yaml).
 
-A taxonomia é a fonte única dos IDs de classe usados por detecção, dedup,
-mapa e relatórios. IDs são estáveis: um ID aposentado nunca é reutilizado.
+Fonte: MISSAO.md seção 2. Formato canônico: ``versao``, ``grupos`` (cada um
+com ``classes`` de id/codigo/nome/tarefa/alerta) e ``reservados`` (IDs de
+expansão, fora do treino no MVP). IDs e códigos são estáveis: nunca
+reutilizar um id/código para outra classe.
 """
 
 from __future__ import annotations
@@ -11,94 +13,156 @@ from pathlib import Path
 
 import yaml
 
-CATEGORIAS_ESPERADAS: dict[str, int] = {
-    "porte": 5,
-    "frutifera": 17,
-    "problema_urbano": 9,
-    "saude": 4,
-    "reservado": 6,
+GRUPOS_ESPERADOS: dict[str, int] = {
+    "arvores_urbanas": 5,
+    "frutiferas": 17,
+    "problemas_urbanos": 9,
+    "saude_arvore": 4,
 }
+RESERVADOS_ESPERADOS = 6
+TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})
+ALERTAS_VALIDOS = frozenset({"critico", "normal", "nenhum"})
 
 
 @dataclass(frozen=True)
 class Classe:
     id: str
-    categoria: str
+    codigo: int
     nome: str
-    descricao: str = ""
-    segmentacao: bool = False
-    alerta_critico: bool = False
+    grupo: str
+    tarefa: str = ""
+    alerta: str = "nenhum"
+    observacao: str = ""
+
+    @property
+    def categoria(self) -> str:
+        """Alias de grupo, compatível com a API anterior."""
+        return self.grupo
+
+    @property
+    def segmentacao(self) -> bool:
+        return self.tarefa == "segmentacao"
+
+    @property
+    def alerta_critico(self) -> bool:
+        return self.alerta == "critico"
 
 
 @dataclass(frozen=True)
 class Taxonomia:
-    version: int
+    versao: int
     classes: tuple[Classe, ...]
+    reservados: tuple[Classe, ...] = ()
+
+    @property
+    def version(self) -> int:
+        return self.versao
 
     def por_id(self, classe_id: str) -> Classe:
-        for classe in self.classes:
+        for classe in self.classes + self.reservados:
             if classe.id == classe_id:
                 return classe
         raise KeyError(f"classe desconhecida: {classe_id!r}")
 
+    def por_codigo(self, codigo: int) -> Classe:
+        for classe in self.classes + self.reservados:
+            if classe.codigo == codigo:
+                return classe
+        raise KeyError(f"código desconhecido: {codigo!r}")
+
+    def por_grupo(self, grupo: str) -> tuple[Classe, ...]:
+        if grupo == "reservados":
+            return self.reservados
+        return tuple(c for c in self.classes if c.grupo == grupo)
+
     def por_categoria(self, categoria: str) -> tuple[Classe, ...]:
-        return tuple(c for c in self.classes if c.categoria == categoria)
+        return self.por_grupo(categoria)
 
     def ids(self) -> frozenset[str]:
-        return frozenset(c.id for c in self.classes)
+        return frozenset(c.id for c in self.classes + self.reservados)
+
+
+def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Classe:
+    if not isinstance(item, dict):
+        raise TypeError(f"taxonomy.yaml: classe inválida: {item!r}")
+    classe_id = item.get("id")
+    codigo = item.get("codigo")
+    nome = item.get("nome")
+    if not classe_id or not isinstance(classe_id, str):
+        raise ValueError(f"taxonomy.yaml: classe sem id válido: {item!r}")
+    if classe_id in ids:
+        raise ValueError(f"taxonomy.yaml: id duplicado: {classe_id!r}")
+    if not isinstance(codigo, int) or isinstance(codigo, bool):
+        raise TypeError(f"taxonomy.yaml: classe sem código válido: {item!r}")
+    if codigo in codigos:
+        raise ValueError(f"taxonomy.yaml: código duplicado: {codigo!r}")
+    if not nome or not isinstance(nome, str):
+        raise ValueError(f"taxonomy.yaml: classe sem nome: {classe_id!r}")
+    tarefa = str(item.get("tarefa", ""))
+    alerta = str(item.get("alerta", "nenhum"))
+    if grupo != "reservados":
+        if tarefa not in TAREFAS_VALIDAS:
+            raise ValueError(
+                f"taxonomy.yaml: tarefa desconhecida em {classe_id!r}: {tarefa!r}"
+            )
+        if alerta not in ALERTAS_VALIDOS:
+            raise ValueError(
+                f"taxonomy.yaml: alerta desconhecido em {classe_id!r}: {alerta!r}"
+            )
+    ids.add(classe_id)
+    codigos.add(codigo)
+    return Classe(
+        id=classe_id,
+        codigo=codigo,
+        nome=nome,
+        grupo=grupo,
+        tarefa=tarefa,
+        alerta=alerta,
+        observacao=str(item.get("observacao", "")),
+    )
 
 
 def validar(dados: dict) -> Taxonomia:
-    """Valida o dicionário bruto do YAML e devolve a Taxonomia. Erro = ValueError."""
+    """Valida o dicionário bruto do YAML canônico. Erro = ValueError/TypeError."""
     if not isinstance(dados, dict):
         raise TypeError("taxonomy.yaml: raiz deve ser um mapeamento")
-    version = dados.get("version")
-    if not isinstance(version, int) or version < 1:
-        raise ValueError("taxonomy.yaml: 'version' deve ser inteiro >= 1")
-    brutas = dados.get("classes")
-    if not isinstance(brutas, list) or not brutas:
-        raise ValueError("taxonomy.yaml: 'classes' deve ser lista não vazia")
+    versao = dados.get("versao")
+    if not isinstance(versao, int) or isinstance(versao, bool) or versao < 1:
+        raise ValueError("taxonomy.yaml: 'versao' deve ser inteiro >= 1")
+    grupos = dados.get("grupos")
+    if not isinstance(grupos, dict) or not grupos:
+        raise ValueError("taxonomy.yaml: 'grupos' deve ser mapeamento não vazio")
+    for grupo in grupos:
+        if grupo not in GRUPOS_ESPERADOS:
+            raise ValueError(f"taxonomy.yaml: grupo desconhecido: {grupo!r}")
 
+    ids: set[str] = set()
+    codigos: set[int] = set()
     classes: list[Classe] = []
-    vistos: set[str] = set()
-    contagem: dict[str, int] = {}
-    for item in brutas:
-        if not isinstance(item, dict):
-            raise TypeError(f"taxonomy.yaml: classe inválida: {item!r}")
-        classe_id = item.get("id")
-        categoria = item.get("categoria")
-        nome = item.get("nome")
-        if not classe_id or not isinstance(classe_id, str):
-            raise ValueError(f"taxonomy.yaml: classe sem id válido: {item!r}")
-        if classe_id in vistos:
-            raise ValueError(f"taxonomy.yaml: id duplicado: {classe_id!r}")
-        if categoria not in CATEGORIAS_ESPERADAS:
+    for grupo, esperado in GRUPOS_ESPERADOS.items():
+        bloco = grupos.get(grupo)
+        brutas = bloco.get("classes") if isinstance(bloco, dict) else None
+        if not isinstance(brutas, list):
+            raise TypeError(f"taxonomy.yaml: grupo {grupo!r} sem lista 'classes'")
+        if len(brutas) != esperado:
             raise ValueError(
-                f"taxonomy.yaml: categoria desconhecida em {classe_id!r}: {categoria!r}"
-            )
-        if not nome or not isinstance(nome, str):
-            raise ValueError(f"taxonomy.yaml: classe sem nome: {classe_id!r}")
-        vistos.add(classe_id)
-        contagem[categoria] = contagem.get(categoria, 0) + 1
-        classes.append(
-            Classe(
-                id=classe_id,
-                categoria=categoria,
-                nome=nome,
-                descricao=str(item.get("descricao", "")),
-                segmentacao=bool(item.get("segmentacao", False)),
-                alerta_critico=bool(item.get("alerta_critico", False)),
-            )
-        )
-
-    for categoria, esperado in CATEGORIAS_ESPERADAS.items():
-        obtido = contagem.get(categoria, 0)
-        if obtido != esperado:
-            raise ValueError(
-                f"taxonomy.yaml: categoria {categoria!r} tem {obtido} classes, "
+                f"taxonomy.yaml: grupo {grupo!r} tem {len(brutas)} classes, "
                 f"esperado {esperado}"
             )
-    return Taxonomia(version=version, classes=tuple(classes))
+        classes.extend(_classe(item, grupo, ids, codigos) for item in brutas)
+
+    brutos_reservados = dados.get("reservados")
+    if not isinstance(brutos_reservados, list):
+        raise TypeError("taxonomy.yaml: 'reservados' deve ser lista")
+    if len(brutos_reservados) != RESERVADOS_ESPERADOS:
+        raise ValueError(
+            f"taxonomy.yaml: 'reservados' tem {len(brutos_reservados)} classes, "
+            f"esperado {RESERVADOS_ESPERADOS}"
+        )
+    reservados = tuple(
+        _classe(item, "reservados", ids, codigos) for item in brutos_reservados
+    )
+    return Taxonomia(versao=versao, classes=tuple(classes), reservados=reservados)
 
 
 def carregar(caminho: str | Path) -> Taxonomia:
