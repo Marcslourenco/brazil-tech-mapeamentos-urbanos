@@ -1,2 +1,50 @@
-# brazil-tech-mapeamentos-urbanos
-Plataforma open source de mapeamento urbano e ambiental com visão computacional (YOLO): captura por celular em carro ou caminhão de coleta, geolocalização de árvores, frutíferas e problemas urbanos (buracos, lixo, postes caídos, fumaça), mapas interativos, relatórios e alertas via WhatsApp. Piloto: Jaú-SP. Em desenvolvimento.
+# Brazil Tech Mapeamentos Urbanos e Ambientais
+
+Mapeamento urbano e ambiental por visão computacional: captura de imagens + GPS
+em rota (carro/caminhão), detecção e geolocalização de árvores, frutíferas e
+problemas urbanos, deduplicação entre passadas, mapa interativo, dashboard,
+relatórios por rua/bairro e alertas.
+
+**Estado atual: Fase F0 (fundação).** Este repositório contém apenas o esqueleto
+mínimo e honesto descrito abaixo. Nada além disso existe ainda — nenhum item
+abaixo deve ser lido como funcionalidade pronta.
+
+## O que existe hoje (F0)
+
+- `taxonomy.yaml` — catálogo de classes (5 portes de árvores, 17 frutíferas,
+  9 problemas urbanos, 4 estados de saúde, 6 classes reservadas), com IDs
+  estáveis e validação automática.
+- `src/brazil_tech_mapeamentos/taxonomy.py` — carrega e valida a taxonomia.
+- `src/brazil_tech_mapeamentos/dedup.py` — chave de deduplicação
+  geohash + classe + janela temporal, com geohash implementado e testado.
+- `tests/` — testes de taxonomia e dedup (pytest).
+- CI (GitHub Actions): `compileall` + `ruff` + `pytest` em push/PR.
+
+## O que NÃO existe ainda
+
+- App Android/PWA de captura (imagens + GPS em rota).
+- Modelo de detecção/segmentação treinado; nenhum dataset incorporado.
+- Mapa interativo, dashboard, relatórios CSV/Excel/PDF.
+- Alertas WhatsApp/Telegram; cadastro colaborativo cidadão.
+- Piloto em Jaú-SP.
+
+Esses itens entram nas fases seguintes, com portões de evidência (teste real,
+log e artefato — placeholder ou simulação não conta como pronto).
+
+## Regras do projeto
+
+- Custo zero: sem cartão, assinatura ou API paga.
+- Licença AGPL-3.0; detector trocável (alternativa RF-DETR, Apache-2.0).
+- LGPD: desfoque de rostos e placas, sem áudio, consentimento.
+- Alertas críticos sempre com foto + confiança +
+  "detecção automática não confirmada".
+
+## Desenvolvimento local
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+python3 -m compileall src tests
+ruff check .
+pytest -q
+```

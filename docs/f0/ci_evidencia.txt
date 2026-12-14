@@ -1,0 +1,25 @@
+=== Ambiente ===
+UTC 2026-12-13T18:31:22Z
+Python 3.12.3
+ruff 0.17.7
+pytest 9.2.0
+Diretório: repo-esqueleto (local, sem push)
+
+=== python -m compileall src tests ===
+Listing 'src'...
+Listing 'src/brazil_tech_mapeamentos'...
+Compiling 'src/brazil_tech_mapeamentos/taxonomy.py'...
+Listing 'tests'...
+exit=0
+
+=== ruff check . ===
+All checks passed!
+exit=0
+
+=== pytest -q (PYTHONPATH=src) ===
+...........                                                              [100%]
+11 passed in 0.06s
+exit=0
+
+=== Resultado ===
+compileall OK; ruff sem erros; pytest 11 passed.

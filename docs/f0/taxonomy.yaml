@@ -1,0 +1,128 @@
+# Taxonomia canônica — Brazil Tech Mapeamentos Urbanos e Ambientais
+# Fonte: MISSAO.md seção 2 (repo Marcslourenco/brazil-tech-mapeamentos-urbanos).
+# IDs estáveis: nunca reutilizar um id para outra classe; expansão usa ids reservados.
+# tarefa: deteccao | segmentacao | classificacao_recorte
+# alerta: critico (dispara alerta imediato) | normal | nenhum
+# Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
+# galhos em fios. Demais classes nao disparam alerta imediato no MVP.
+
+versao: 1
+data: 2026-12-13
+
+grupos:
+  arvores_urbanas:
+    descricao: "Porte da árvore urbana (estimativa monocular com escala local; registrar confiança e fila de revisão)"
+    classes:
+      - id: arbusto
+        codigo: 101
+        nome: Arbusto
+        tarefa: deteccao
+        alerta: nenhum
+      - id: arvore_pequena
+        codigo: 102
+        nome: Árvore pequena
+        tarefa: deteccao
+        alerta: nenhum
+      - id: arvore_media
+        codigo: 103
+        nome: Árvore média
+        tarefa: deteccao
+        alerta: nenhum
+      - id: arvore_grande
+        codigo: 104
+        nome: Árvore grande
+        tarefa: deteccao
+        alerta: nenhum
+      - id: arvore_muito_grande
+        codigo: 105
+        nome: Árvore muito grande
+        tarefa: deteccao
+        alerta: nenhum
+
+  frutiferas:
+    descricao: "Espécies frutíferas (17, ordem alfabética). Identificação em veículo em movimento é difícil: meta gradual por classe, sem prometer acurácia sem evidência"
+    classes:
+      - { id: acerola,        codigo: 201, nome: Acerola,        tarefa: deteccao, alerta: nenhum }
+      - { id: amoreira,       codigo: 202, nome: Amoreira,       tarefa: deteccao, alerta: nenhum }
+      - { id: bananeira,      codigo: 203, nome: Bananeira,      tarefa: deteccao, alerta: nenhum }
+      - { id: carambola,      codigo: 204, nome: Carambola,      tarefa: deteccao, alerta: nenhum }
+      - { id: coqueiro,       codigo: 205, nome: Coqueiro,       tarefa: deteccao, alerta: nenhum }
+      - { id: fruta_do_conde, codigo: 206, nome: Fruta-do-conde, tarefa: deteccao, alerta: nenhum }
+      - { id: goiabeira,      codigo: 207, nome: Goiabeira,      tarefa: deteccao, alerta: nenhum }
+      - { id: jaqueira,       codigo: 208, nome: Jaqueira,       tarefa: deteccao, alerta: nenhum }
+      - { id: laranjeira,     codigo: 209, nome: Laranjeira,     tarefa: deteccao, alerta: nenhum }
+      - { id: limoeiro,       codigo: 210, nome: Limoeiro,       tarefa: deteccao, alerta: nenhum }
+      - { id: mamoeiro,       codigo: 211, nome: Mamoeiro,       tarefa: deteccao, alerta: nenhum }
+      - { id: mangueira,      codigo: 212, nome: Mangueira,      tarefa: deteccao, alerta: nenhum }
+      - { id: maracujazeiro,  codigo: 213, nome: Maracujazeiro,  tarefa: deteccao, alerta: nenhum }
+      - { id: pessegueiro,    codigo: 214, nome: Pessegueiro,    tarefa: deteccao, alerta: nenhum }
+      - { id: pitangueira,    codigo: 215, nome: Pitangueira,    tarefa: deteccao, alerta: nenhum }
+      - { id: roma,           codigo: 216, nome: Romã,           tarefa: deteccao, alerta: nenhum }
+      - { id: tamarindo,      codigo: 217, nome: Tamarindo,      tarefa: deteccao, alerta: nenhum }
+
+  problemas_urbanos:
+    descricao: "Problemas urbanos (9). Classes irregulares são segmentação (máscara + área m² + severidade), conforme ADENDO 2 B2(d)"
+    classes:
+      - id: arvore_caida
+        codigo: 301
+        nome: Árvore caída
+        tarefa: deteccao
+        alerta: critico
+      - id: galhos_fios
+        codigo: 302
+        nome: Galhos em fios
+        tarefa: deteccao
+        alerta: critico
+      - id: poste_caido
+        codigo: 303
+        nome: Poste caído
+        tarefa: deteccao
+        alerta: critico
+      - id: lixo_irregular
+        codigo: 304
+        nome: Lixo irregular
+        tarefa: segmentacao
+        alerta: normal
+      - id: placa_danificada
+        codigo: 305
+        nome: Placa danificada
+        tarefa: deteccao
+        alerta: normal
+      - id: mato_alto
+        codigo: 306
+        nome: Mato alto
+        tarefa: segmentacao
+        alerta: normal
+        observacao: "UMA classe; avenida/praça é atributo de contexto vindo do mapa, não classe separada"
+      - id: entulho_construcao
+        codigo: 307
+        nome: Entulho de construção
+        tarefa: segmentacao
+        alerta: normal
+      - id: buraco_asfalto
+        codigo: 308
+        nome: Buraco no asfalto
+        tarefa: segmentacao
+        alerta: normal
+      - id: fumaca_incendio
+        codigo: 309
+        nome: Fumaça / incêndio
+        tarefa: deteccao
+        alerta: critico
+
+  saude_arvore:
+    descricao: "Saúde da árvore — 2º estágio, classificador sobre recorte da árvore detectada"
+    classes:
+      - { id: saude_boa,               codigo: 401, nome: Boa,                 tarefa: classificacao_recorte, alerta: nenhum }
+      - { id: saude_media,             codigo: 402, nome: Média,               tarefa: classificacao_recorte, alerta: nenhum }
+      - { id: saude_ruim,              codigo: 403, nome: Ruim,                tarefa: classificacao_recorte, alerta: normal }
+      - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro vazio" }
+
+# IDs reservados para expansão — NÃO treinar nem detectar no MVP
+reservados:
+  - { id: alagamento,       codigo: 901, nome: Alagamento }
+  - { id: lampada_queimada, codigo: 902, nome: Lâmpada queimada }
+  - { id: animal_em_via,    codigo: 903, nome: Animal em via }
+  - { id: ciclovia,         codigo: 904, nome: Ciclovia }
+  - { id: nascente,         codigo: 905, nome: Nascente }
+  - { id: mata_ciliar,      codigo: 906, nome: Mata ciliar }

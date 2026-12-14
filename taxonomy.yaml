@@ -1,70 +1,144 @@
-# Brazil Tech Mapeamentos Urbanos e Ambientais
-# Catalogo canonico - RASCUNHO INICIAL (seed) para validacao do Muse na Fase F0.
-# Especificacao de classes/IDs estaveis; nao e resultado de treinamento.
-versao: 0.1.0
-data: 2026-12-14
-status: rascunho_inicial_para_validacao_F0
-convencoes:
-  ids: snake_case_ascii_estaveis_nunca_reutilizar
-  rotulos_exibicao: com_acento_conforme_docs_originais_ex_roma_vira_romã
-  confianca_minima_publicacao: 0.45   # default proposto; ajustar por classe em F1
-  abaixo_limiar_ou_classe_dificil: fila_revisao_humana
-
-tarefas:
-  deteccao: [arvores_urbanas, frutiferas, problemas_discretos]
-  segmentacao: [buraco_asfalto, mato_alto, entulho_construcao]
-  classificacao_segundo_estagio: [saude_arvore]
-
-arvores_urbanas:   # 5 portes; altura estimada por escala local (ADENDO 1 A5)
-  - {id: arbusto,             altura_m: {max: 1.0}}
-  - {id: arvore_pequena,      altura_m: {min: 1.1, max: 2.0}}
-  - {id: arvore_media,        altura_m: {min: 2.1, max: 4.0}}
-  - {id: arvore_grande,       altura_m: {min: 4.1, max: 8.0}}
-  - {id: arvore_muito_grande, altura_m: {min: 8.1}}
-
-frutiferas:   # 17 especies, ordem alfabetica; ID ascii (roma = romã)
-  [acerola, amoreira, bananeira, carambola, coqueiro, fruta_do_conde,
-   goiabeira, jaqueira, laranjeira, limoeiro, mamoeiro, mangueira,
-   maracujazeiro, pessegueiro, pitangueira, roma, tamarindo]
-
-problemas_urbanos:   # 9 classes canonicas (MISSAO.md secao 2)
-  - {id: arvore_caida,       tarefa: deteccao,    critico: true}
-  - {id: galhos_fios,        tarefa: deteccao,    critico: true, severidade: alta}
-  - {id: poste_caido,        tarefa: deteccao,    critico: true}
-  - {id: lixo_irregular,     tarefa: deteccao,    critico: false}
-  - {id: placa_danificada,   tarefa: deteccao,    critico: false}
-  - {id: mato_alto,          tarefa: segmentacao, critico: false,
-     contexto_mapa: [avenida, praca]}   # contexto vem do mapa, nao e classe separada
-  - {id: entulho_construcao, tarefa: segmentacao, critico: false}
-  - {id: buraco_asfalto,     tarefa: segmentacao, critico: false,
-     subtipos: [buraco, fissura], metricas: [area_m2, severidade]}
-  - {id: fumaca_incendio,    tarefa: deteccao,    critico: true}
-
-saude_arvore:   # 2o estagio sobre recorte; cores do mapa conforme doc original
-  - {id: boa,                   cor_mapa: verde}
-  - {id: media,                 cor_mapa: amarelo}
-  - {id: ruim,                  cor_mapa: vermelho}
-  - {id: cortada_sem_replantio, cor_mapa: cinza, inclui: [toco, canteiro_vazio]}
-
-alertas_criticos: [fumaca_incendio, poste_caido, arvore_caida, galhos_fios]
-
-expansao_reservada:   # IDs reservados; NAO treinar antes do MVP aceito
-  [alagamento, lampada_queimada, animal_em_via, ciclovia, nascente, mata_ciliar]
-
-dedup_e_ciclo_de_vida:   # defaults propostos; Muse ajusta com evidencia no piloto
-  geohash_precision: 8
-  raio_match_m: 12
-  janela_supressao_mesmo_evento_dias: 30
-  resolver_por_ausencia_dias: 7   # N configuravel (criterio A3)
-  estados: [novo, confirmado, em_resolucao, resolvido, obsoleto]
-
-escala_local:
-  metodo: referencias_de_tamanho_conhecido
-  referencias: [faixas_tracejadas_CONTRAN, postes, placas]
-  usos: [estimativa_porte_altura, refinamento_posicao_gps_do_objeto]
-  status: avaliar_em_F1_aplicar_em_F3   # ADENDO 1 A5 / ADENDO 2 B2
-
-lgpd:
-  desfoque_obrigatorio: [rostos, placas]
-  audio: proibido
-  retencao_dias_default: 90   # propor politica formal em F3
+# Taxonomia de classes — Brazil Tech Mapeamentos Urbanos e Ambientais
+# IDs estáveis: nunca reutilizar um ID aposentado. Novas classes entram com ID novo.
+# Categorias: porte (5), frutifera (17), problema_urbano (9), saude (4), reservado (6).
+version: 1
+classes:
+  # --- Portes de árvores (5) ---
+  - id: porte_muda
+    categoria: porte
+    nome: "Árvore — muda"
+    descricao: "Altura estimada < 1,5 m"
+  - id: porte_pequeno
+    categoria: porte
+    nome: "Árvore — porte pequeno"
+    descricao: "Altura estimada 1,5–4 m"
+  - id: porte_medio
+    categoria: porte
+    nome: "Árvore — porte médio"
+    descricao: "Altura estimada 4–8 m"
+  - id: porte_grande
+    categoria: porte
+    nome: "Árvore — porte grande"
+    descricao: "Altura estimada 8–15 m"
+  - id: porte_muito_grande
+    categoria: porte
+    nome: "Árvore — porte muito grande"
+    descricao: "Altura estimada > 15 m"
+  # --- Frutíferas (17) ---
+  - id: frutifera_manga
+    categoria: frutifera
+    nome: "Mangueira"
+  - id: frutifera_jabuticaba
+    categoria: frutifera
+    nome: "Jabuticabeira"
+  - id: frutifera_acerola
+    categoria: frutifera
+    nome: "Aceroleira"
+  - id: frutifera_goiaba
+    categoria: frutifera
+    nome: "Goiabeira"
+  - id: frutifera_laranja
+    categoria: frutifera
+    nome: "Laranjeira"
+  - id: frutifera_limao
+    categoria: frutifera
+    nome: "Limoeiro"
+  - id: frutifera_abacate
+    categoria: frutifera
+    nome: "Abacateiro"
+  - id: frutifera_jambo
+    categoria: frutifera
+    nome: "Jamboeiro"
+  - id: frutifera_amora
+    categoria: frutifera
+    nome: "Amoreira"
+  - id: frutifera_pitanga
+    categoria: frutifera
+    nome: "Pitangueira"
+  - id: frutifera_caju
+    categoria: frutifera
+    nome: "Cajueiro"
+  - id: frutifera_jaca
+    categoria: frutifera
+    nome: "Jaqueira"
+  - id: frutifera_tamarindo
+    categoria: frutifera
+    nome: "Tamarindeiro"
+  - id: frutifera_roma
+    categoria: frutifera
+    nome: "Romãzeira"
+  - id: frutifera_figo
+    categoria: frutifera
+    nome: "Figueira"
+  - id: frutifera_coco
+    categoria: frutifera
+    nome: "Coqueiro"
+  - id: frutifera_banana
+    categoria: frutifera
+    nome: "Bananeira"
+  # --- Problemas urbanos (9) ---
+  - id: problema_buraco
+    categoria: problema_urbano
+    nome: "Buraco na via"
+    segmentacao: true
+  - id: problema_fissura
+    categoria: problema_urbano
+    nome: "Fissura/trinca no pavimento"
+    segmentacao: true
+  - id: problema_mato_alto
+    categoria: problema_urbano
+    nome: "Mato alto"
+    segmentacao: true
+  - id: problema_entulho
+    categoria: problema_urbano
+    nome: "Entulho/descarte irregular"
+    segmentacao: true
+  - id: problema_lixo_acumulado
+    categoria: problema_urbano
+    nome: "Lixo acumulado"
+  - id: problema_calcada_danificada
+    categoria: problema_urbano
+    nome: "Calçada danificada"
+  - id: problema_galeria_obstruida
+    categoria: problema_urbano
+    nome: "Boca de lobo/galeria obstruída"
+  - id: problema_poda_necessaria
+    categoria: problema_urbano
+    nome: "Árvore necessitando poda"
+  - id: problema_arvore_risco_queda
+    categoria: problema_urbano
+    nome: "Árvore com risco de queda"
+    alerta_critico: true
+  # --- Saúde da árvore (4) ---
+  - id: saude_saudavel
+    categoria: saude
+    nome: "Saudável"
+  - id: saude_estressada
+    categoria: saude
+    nome: "Estressada"
+  - id: saude_doente
+    categoria: saude
+    nome: "Doente"
+  - id: saude_morta
+    categoria: saude
+    nome: "Morta/seca"
+    alerta_critico: true
+  # --- Reservados (6): IDs guardados, sem uso em detecção até decisão registrada ---
+  - id: reservado_01
+    categoria: reservado
+    nome: "Reservado 01"
+  - id: reservado_02
+    categoria: reservado
+    nome: "Reservado 02"
+  - id: reservado_03
+    categoria: reservado
+    nome: "Reservado 03"
+  - id: reservado_04
+    categoria: reservado
+    nome: "Reservado 04"
+  - id: reservado_05
+    categoria: reservado
+    nome: "Reservado 05"
+  - id: reservado_06
+    categoria: reservado
+    nome: "Reservado 06"
