@@ -219,3 +219,38 @@ B4. REGRA DE REUSO: preferir componente mantido e pronto a reescrever; documenta
 B5. PADRÕES REUTILIZÁVEIS: criar padroes_reutilizaveis.md registrando padrões
     (contagem em esteira/região, segmentação de danos, rastreamento) aplicáveis a
     agro/logística/indústria — APENAS inventário; fora do escopo do MVP.
+## ADENDO 3 (16/12/2026) — Produto de monitoramento contínuo, padrão IBGE e métricas
+C1. FRAMING DE PRODUTO (cláusula, não opinião): o entregável é INVENTÁRIO +
+    MONITORAMENTO CONTÍNUO. Eventos de mudança (novo/caído/removido/podado/
+    resolvido) são deliverable de primeira classe. Dashboard mostra séries por
+    bairro e "idade do dado" por rua/face (freshness). SLA proposto: rotas
+    cobertas atualizadas a cada passada; ruas sem passada recente marcadas
+    como "dado envelhecido", nunca como ausência de árvore.
+C2. SCHEMA (enablers baratos, agora): restaurar em taxonomy.yaml as faixas de
+    altura dos 5 portes (<=1,0 / 1,1-2,0 / 2,1-4,0 / 4,1-8,0 / >8,0 m) como
+    atributo, não só nome; adicionar campos opcionais: altura_estimada_m +
+    incerteza, inclinacao_graus + incerteza, dap_cm e volume_copa_m3 como
+    NULOS até fase com LiDAR; cod_municipio_ibge, setor_censitario, face_quadra;
+    cobertura (ultima_passada, gps_precisao_m) e banda_ibge (0/1-2/3-4/>=5).
+    Export GeoJSON/CSV com esses códigos. Nada disso bloqueia o baseline F1.
+C3. PESQUISA DIRIGIDA (sem download antes de licença): r-lidar/arbor (MLS),
+    SegmentAnyTree, TreeLearn, PDAL/lidR/CloudCompare; google/auto-arborist
+    (termos na página do dataset; licenças por cidade; imagens desfocadas;
+    cidades NA = domain shift, usar como pré-treino/benchmark, não como
+    ground-truth brasileiro); OpenTreeMap/otm-core como referência do módulo
+    colaborativo; Manual técnico de arborização urbana de SP (protocolo de
+    DAP/altura/fitossanitário); awesome-forests. Registrar tudo no registry.
+C4. FASEAMENTO: F1.5 (pós-baseline) = altura e inclinação calibradas por escala
+    local com incerteza + fila de revisão; F8 (parqueado) = DAP/volume via MLS/
+    LiDAR com hardware ou parceiro; validação pontual de amostra com LiDAR de
+    smartphone como ground-truth, sem promessa de acurácia no MVP.
+C5. OFERTA (hipótese a validar, não compromisso): nota de 1 página mapeando
+    nossas saídas para (a) indicador IBGE de entorno (faixas por face) e
+    (b) gestão municipal (poda/risco/plantio). Caso de abertura: Jaú é 10ª
+    concentração urbana mais arborizada do Censo 2022 (95,6%); 8 das 15 primeiras
+    são do interior paulista. comprador-alvo = prefeitura; IBGE = alinhamento
+    metodológico/validação, não contrato prometido.
+C6. GUARDRAILS inalterados: custo zero; MVP antes de expansão; nada simulado
+    como real; métrica sem evidência = PENDENTE; benchmark Metro Cúbico
+    (MMS+LiDAR, 650k árvores/96 distritos/3 anos) é referência de métricas e
+    prazo, não de escopo nosso.
