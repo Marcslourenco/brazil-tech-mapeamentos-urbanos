@@ -68,3 +68,22 @@ def test_contagem_errada_e_rejeitada():
     dados["grupos"]["arvores_urbanas"]["classes"].pop()
     with pytest.raises(ValueError, match="esperado"):
         validar(dados)
+
+
+def test_faixas_altura_dos_portes_adendo3():
+    tax = carregar(RAIZ / "taxonomy.yaml")
+    faixas = {c.id: (c.altura_faixa_min_m, c.altura_faixa_max_m)
+              for c in tax.por_grupo("arvores_urbanas")}
+    assert faixas == {
+        "arbusto": (0.0, 1.0),
+        "arvore_pequena": (1.1, 2.0),
+        "arvore_media": (2.1, 4.0),
+        "arvore_grande": (4.1, 8.0),
+        "arvore_muito_grande": (8.0, None),
+    }
+    # IDs/códigos estáveis, inalterados pelo ADENDO 3.
+    assert [c.codigo for c in tax.por_grupo("arvores_urbanas")] == [101, 102, 103, 104, 105]
+    dados = _dados()
+    del dados["grupos"]["arvores_urbanas"]["classes"][0]["altura_faixa_m"]
+    with pytest.raises(ValueError, match="altura_faixa_m"):
+        validar(dados)

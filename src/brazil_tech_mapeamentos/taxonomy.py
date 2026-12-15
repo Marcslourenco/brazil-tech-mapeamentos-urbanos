@@ -33,6 +33,8 @@ class Classe:
     tarefa: str = ""
     alerta: str = "nenhum"
     observacao: str = ""
+    altura_faixa_min_m: float | None = None
+    altura_faixa_max_m: float | None = None
 
     @property
     def categoria(self) -> str:
@@ -111,6 +113,21 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
             )
     ids.add(classe_id)
     codigos.add(codigo)
+    faixa = item.get("altura_faixa_m")
+    faixa_min = faixa_max = None
+    if grupo == "arvores_urbanas" and not isinstance(faixa, dict):
+        raise ValueError(f"taxonomy.yaml: porte sem altura_faixa_m: {classe_id!r}")
+    if faixa is not None:
+        if not isinstance(faixa, dict):
+            raise TypeError(f"taxonomy.yaml: altura_faixa_m inválida: {classe_id!r}")
+        faixa_min, faixa_max = faixa.get("min"), faixa.get("max")
+        for valor in (faixa_min, faixa_max):
+            if valor is not None and not isinstance(valor, (int, float)):
+                raise TypeError(
+                    f"taxonomy.yaml: altura_faixa_m não numérica: {classe_id!r}"
+                )
+        if faixa_min is not None and faixa_max is not None and faixa_min > faixa_max:
+            raise ValueError(f"taxonomy.yaml: altura_faixa_m invertida: {classe_id!r}")
     return Classe(
         id=classe_id,
         codigo=codigo,
@@ -119,6 +136,8 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
         tarefa=tarefa,
         alerta=alerta,
         observacao=str(item.get("observacao", "")),
+        altura_faixa_min_m=faixa_min,
+        altura_faixa_max_m=faixa_max,
     )
 
 

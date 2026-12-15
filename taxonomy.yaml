@@ -3,6 +3,7 @@
 # IDs estáveis: nunca reutilizar um id para outra classe; expansão usa ids reservados.
 # tarefa: deteccao | segmentacao | classificacao_recorte
 # alerta: critico (dispara alerta imediato) | normal | nenhum
+# ADENDO 3 C2: altura_faixa_m (min/max em metros, max null = sem teto) nos 5 portes.
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
@@ -18,26 +19,31 @@ grupos:
         nome: Arbusto
         tarefa: deteccao
         alerta: nenhum
+        altura_faixa_m: { min: 0.0, max: 1.0 }
       - id: arvore_pequena
         codigo: 102
         nome: Árvore pequena
         tarefa: deteccao
         alerta: nenhum
+        altura_faixa_m: { min: 1.1, max: 2.0 }
       - id: arvore_media
         codigo: 103
         nome: Árvore média
         tarefa: deteccao
         alerta: nenhum
+        altura_faixa_m: { min: 2.1, max: 4.0 }
       - id: arvore_grande
         codigo: 104
         nome: Árvore grande
         tarefa: deteccao
         alerta: nenhum
+        altura_faixa_m: { min: 4.1, max: 8.0 }
       - id: arvore_muito_grande
         codigo: 105
         nome: Árvore muito grande
         tarefa: deteccao
         alerta: nenhum
+        altura_faixa_m: { min: 8.0, max: null }
 
   frutiferas:
     descricao: "Espécies frutíferas (17, ordem alfabética). Identificação em veículo em movimento é difícil: meta gradual por classe, sem prometer acurácia sem evidência"
