@@ -1,0 +1,6 @@
+# Hashes SHA256 — treino baseline F1 (Brazil Tech)
+# Pesos e dataset NÃO são commitados (privados); hashes para verificação.
+best.pt            8d769d8fba1c42a0dcb2226fa63a4d757b2d4250f9e34b137b08906d51fda658
+best.onnx          05f78c04d482c62185300c1d093a7f008a3e75f7cc6a421cec2322c7e89acadf
+best.tflite        d1dc52451022b286dc087df89e15fde69d18ca0e7e9eb13b8383d28003f2ac41
+dataset v3.1 zip   71b505ed6bef86f6d54002ccd9c5dacfb946a98df2a7cb27922d61c15648cdad
