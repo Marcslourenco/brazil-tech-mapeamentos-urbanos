@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import csv
 import io
+import itertools
 import math
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -110,7 +111,7 @@ def espacamento(dispositivos: list[Dispositivo]) -> list[dict]:
     saida = []
     for trecho, itens in sorted(por_trecho.items()):
         ordenados = sorted(itens, key=lambda d: (d.lon, d.lat))
-        for anterior, atual in zip(ordenados, ordenados[1:]):
+        for anterior, atual in itertools.pairwise(ordenados):
             saida.append({
                 "trecho_id": trecho or None,
                 "de": anterior.id_dispositivo,
@@ -194,8 +195,8 @@ def relatorio_defesa_civil(dispositivos: list[Dispositivo],
     cadastro = cadastro or CadastroRedeSubterranea()
     linhas = [
         "# Drenagem — relatório Defesa Civil (1 página)",
-        f"Data: {data_relatorio or 'PENDENTE'} · {ROTULO_NAO_CONFIRMADA} · "
-        "foto/GPS/data por item; revisão humana antes de ação.",
+        (f"Data: {data_relatorio or 'PENDENTE'} · {ROTULO_NAO_CONFIRMADA} · "
+         "foto/GPS/data por item; revisão humana antes de ação."),
         "",
         "## 1. Obstrução — acionável pela limpeza (priorizado)",
         "| rua/trecho | classe | estado | GPS | data | foto | risco derivado |",
