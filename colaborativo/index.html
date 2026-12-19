@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brazil Tech — Confirmar árvore frutífera</title>
+<style>body{font-family:system-ui;margin:16px;max-width:520px}label{display:block;margin:12px 0}
+button{padding:12px 20px}</style></head><body>
+<h2>Confirmar árvore frutífera</h2>
+<p>Registro <b>"confirmado por cidadão"</b> — distinto de "detectado por IA".
+Vai para fila de revisão humana; não entra em treino sem aprovação.</p>
+<form id="f">
+<label>Foto <input type="file" accept="image/*" capture="environment" required></label>
+<label>Espécie (17 do catálogo) <select id="esp" required></select></label>
+<label>Latitude <input id="lat" required inputmode="decimal"></label>
+<label>Longitude <input id="lon" required inputmode="decimal"></label>
+<button type="button" onclick="navigator.geolocation.getCurrentPosition(p=>{lat.value=p.coords.latitude;lon.value=p.coords.longitude})">Usar meu GPS</button>
+<label><input type="checkbox" required> Consentimento LGPD: autorizo uso da foto e localização
+para mapeamento urbano, sem identificação de pessoas/placas (desfoque aplicado).</label>
+<button>Enviar para revisão</button></form>
+<pre id="out"></pre>
+<script>
+const ESPECIES=["acerola","amoreira","bananeira","carambola","coqueiro","fruta_do_conde","goiabeira","jaqueira","laranjeira","limoeiro","mamoeiro","mangueira","maracujazeiro","pessegueiro","pitangueira","roma","tamarindo"];
+ESPECIES.forEach(e=>esp.add(new Option(e,e)));
+f.onsubmit=e=>{e.preventDefault();
+ const reg={origem:"confirmado_por_cidadao",classe_id:esp.value,lat:+lat.value,lon:+lon.value,
+  consentimento_lgpd:true,status:"fila_revisao",criado_em:new Date().toISOString()};
+ out.textContent="Registro pronto para fila de revisão (backend F3):\n"+JSON.stringify(reg,null,2);};
+</script></body></html>

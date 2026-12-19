@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brazil Tech — Dashboard (aguardando rota real)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>body{font-family:system-ui;margin:0}#map{height:55vh}.bar{padding:10px;background:#123;color:#fff}
+.demo{background:#fff3cd;padding:8px}.cards{display:flex;gap:8px;flex-wrap:wrap;padding:10px}
+.card{border:1px solid #ccc;border-radius:8px;padding:10px;min-width:140px}</style></head><body>
+<div class="bar"><b>Brazil Tech — Mapeamento Urbano</b> · estado: <b>aguardando rota real</b> (held-out Jaú pendente)</div>
+<div class="demo">Camada de demonstração <b>SINTÉTICA</b> — não é dado real de Jaú. Sem passada = "dado envelhecido", nunca ausência.</div>
+<div style="padding:10px"><label>Bairro <select id="bairro"><option value="">todos</option></select></label>
+<label>Classe <select id="classe"><option value="">todas</option></select></label>
+<label>Idade do dado <select id="idade"><option value="">todas</option><option value="atual">atual</option><option value="envelhecido">envelhecido</option></select></label></div>
+<div id="map"></div><div class="cards" id="cards"></div>
+<div style="padding:10px"><h3>Série por bairro (sintético)</h3><pre id="serie"></pre></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// Dados SINTÉTICOS rotulados; produção lê GeoJSON do backend F3.
+const DEMO=[{bairro:"Centro (sintético)",classe:"mangueira",lat:-22.296,lon:-48.557,idade:"atual",n:12},
+{bairro:"Centro (sintético)",classe:"arvore_caida",lat:-22.298,lon:-48.555,idade:"envelhecido",n:2},
+{bairro:"Jardim (sintético)",classe:"pitangueira",lat:-22.290,lon:-48.550,idade:"atual",n:7}];
+const map=L.map('map').setView([-22.296,-48.557],13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+let layer=L.layerGroup().addTo(map);
+const fill=(id,vals)=>{const s=document.getElementById(id);[...new Set(vals)].forEach(v=>s.add(new Option(v,v)))};
+fill('bairro',DEMO.map(d=>d.bairro));fill('classe',DEMO.map(d=>d.classe));
+function render(){layer.clearLayers();const b=bairro.value,c=classe.value,i=idade.value;
+ const rows=DEMO.filter(d=>(!b||d.bairro===b)&&(!c||d.classe===c)&&(!i||d.idade===i));
+ rows.forEach(d=>L.marker([d.lat,d.lon]).addTo(layer).bindPopup(`${d.classe} · ${d.bairro}<br>SINTÉTICO · idade: ${d.idade}`));
+ cards.innerHTML=rows.map(d=>`<div class="card"><b>${d.classe}</b><br>${d.bairro}<br>contagem sintética: ${d.n}<br>idade do dado: ${d.idade}</div>`).join('')||'Sem registros neste filtro (não significa ausência).';
+ serie.textContent=rows.map(d=>`${d.bairro}: ${d.n}`).join('\n');}
+[bairro,classe,idade].forEach(s=>s.onchange=render);render();
+</script></body></html>
