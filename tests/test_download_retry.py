@@ -8,6 +8,7 @@ from brazil_tech_mapeamentos.download_retry import (  # noqa: E402
 
 def cliente(respostas, esperas, **kw):
     fila = list(respostas)
+
     def abrir(url, headers):
         return fila.pop(0)
     return ClienteDownload(abrir=abrir, dormir=esperas.append,
