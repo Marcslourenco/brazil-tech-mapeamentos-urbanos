@@ -114,11 +114,13 @@ class ClienteDownload:
             return None
         binp, metap = self._cache_paths(url)
         try:
-            meta = json.load(open(metap))
+            with open(metap) as f:
+                meta = json.load(f)
             idade_ms = (time.time() - meta["gravado_em"]) * 1000
             if idade_ms <= self.cache_ttl_ms and meta.get("status") == 200:
-                return ResultadoDownload(url, 200, open(binp, "rb").read(),
-                                         do_cache=True)
+                with open(binp, "rb") as f:
+                    corpo = f.read()
+                return ResultadoDownload(url, 200, corpo, do_cache=True)
         except (OSError, ValueError, KeyError):
             return None
         return None
@@ -128,11 +130,12 @@ class ClienteDownload:
             return
         os.makedirs(self.cache_dir, exist_ok=True)
         binp, metap = self._cache_paths(url)
-        open(binp, "wb").write(corpo)
+        with open(binp, "wb") as f:
+            f.write(corpo)
         # URL nao gravada: pode conter credencial/assinatura em query.
-        json.dump({"status": status, "gravado_em": time.time(),
-                   "sha256": hashlib.sha256(corpo).hexdigest()},
-                  open(metap, "w"))
+        with open(metap, "w") as f:
+            json.dump({"status": status, "gravado_em": time.time(),
+                       "sha256": hashlib.sha256(corpo).hexdigest()}, f)
 
     def _respeitar_intervalo(self) -> None:
         if self._ultima_requisicao is None:

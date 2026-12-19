@@ -2,8 +2,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from brazil_tech_mapeamentos.download_retry import (  # noqa: E402
-    ClienteDownload, retry_after_ms)
+from brazil_tech_mapeamentos.download_retry import ClienteDownload, retry_after_ms  # noqa: E402
 
 
 def cliente(respostas, esperas, **kw):
