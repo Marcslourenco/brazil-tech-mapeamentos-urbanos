@@ -29,13 +29,18 @@ def freshness(ultima_passada: str | None, referencia: date, limite_dias: int = 3
 @dataclass
 class IndiceOffline:
     """Stub de geocodificação reversa: polígonos sintéticos em memória.
-    Produção: extratos Geofabrik (ruas/bairros) + malha IBGE (setor/face),
+    Produção: OSM + IBGE (setor/distrito/face oficial); bairro só
+    aproximação não oficial rotulada (ADENDO 7, zero dependência de
+    documento por cidade),
     carregados localmente; mesma interface."""
     areas: list = field(default_factory=list)  # (nome, bairro, cod_ibge, setor, bbox)
     def reversa(self, lat: float, lon: float) -> dict | None:
         for nome, bairro, cod, setor, (la0, la1, lo0, lo1) in self.areas:
             if la0 <= lat <= la1 and lo0 <= lon <= lo1:
-                return {"rua": nome, "bairro": bairro, "cod_municipio_ibge": cod,
+                return {"rua": nome, "bairro_aproximacao_nao_oficial": bairro,
+                        "bairro": bairro, "bairro_oficial": False,
+                        "unidade_publicada": "setor_censitario/distrito IBGE",
+                        "cod_municipio_ibge": cod,
                         "setor_censitario": setor, "fonte": "offline-sintetico"}
         return None
 

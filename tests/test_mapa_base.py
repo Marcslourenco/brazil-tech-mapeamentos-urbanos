@@ -34,7 +34,9 @@ def test_mapa_base_sintetico(tmp_path):
     g = geocodificar_reverso(db, -22.30, -48.559)
     assert g["setor_censitario"]["cd_setor"] == "352530005000001"
     assert g["face_quadra_proxy"]["rua"] == "Rua Teste"
-    assert g["bairro"]["nome"] == "Centro"
+    assert g["bairro_aproximacao_nao_oficial"]["nome"] == "Centro"
+    assert g["bairro_aproximacao_nao_oficial"]["oficial"] is False
+    assert "setor" in g["unidade_publicada"]
 
 
 def test_faces_ibge_sintetico(tmp_path):
@@ -53,4 +55,5 @@ def test_faces_ibge_sintetico(tmp_path):
     assert s["faces_ibge_M"] == 1 and s["segmentos_sem_face"] == 1
     d = denominador_cobertura_oficial(db)
     assert d["faces_total_M"] == 1 and d["faces_com_passada_N"] == 0
+    assert "PENDENTE" in d["portao_entorno"]
     assert face_ibge_mais_proxima(db, -22.30, -48.5595)["logradouro"] == "RUA TESTE"

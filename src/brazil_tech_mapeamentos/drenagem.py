@@ -1,7 +1,9 @@
 """Drenagem como camada de infraestrutura + risco hídrico como contexto.
 
-ADENDO 5+6 Blocos 3 e 4. Três camadas, sem confundir:
-(a) dispositivo visível (boca_lobo 501, bueiro_tampa 502) — detectável,
+ADENDO 5+6 Blocos 3/4 + ADENDO 7 itens 2/3. Três camadas:
+(a) dispositivo visível (boca_lobo 501 entrada na guia != bueiro_tampa
+    502 tampa/poço de visita; 503 sarjeta, 504 água parada, 505 erosão
+    reservados; 907-911 anulados) — detectável,
     fora do baseline atual, treino só no ciclo seguinte;
 (b) estado/espaçamento/ausência — derivados, nunca classe nova;
 (c) rede subterrânea — NÃO detectável por câmera; só cadastro oficial,
@@ -21,7 +23,10 @@ import math
 from dataclasses import dataclass, field
 from datetime import date, datetime
 
-CLASSES_DISPOSITIVO = frozenset({"boca_lobo", "bueiro_tampa"})
+CLASSES_DISPOSITIVO = frozenset({"boca_lobo", "bueiro_tampa", "sarjeta_canaleta"})
+CLASSES_DRENAGEM = CLASSES_DISPOSITIVO | {"agua_parada", "erosao_solo"}
+MIN_PASSADAS_DEFAULT = 3  # ADENDO 7: ausência só com >=N passadas c/ cobertura
+FATOR_OCLUSAO = 0.5  # oclusão reduz confiança (fator declarado, calibrar na rota)
 ESTADOS = frozenset({"livre", "obstruida", "soterrada", "danificada", "indeterminado"})
 CLASSES_OBSTRUCAO_PROXIMA = frozenset(
     {"lixo_irregular", "entulho_construcao", "mato_alto"}
@@ -46,9 +51,18 @@ class Dispositivo:
     trecho_id: str | None = None
     face_quadra: str | None = None
     revisado_humano: bool = False
+    n_passadas: int = 1
+    ocluido: bool = False
+
+    @property
+    def confianca_ajustada(self) -> float | None:
+        """Oclusão reduz confiança; nunca binário, nunca inventa confiança."""
+        if self.confianca is None:
+            return None
+        return round(self.confianca * (FATOR_OCLUSAO if self.ocluido else 1.0), 4)
 
     def validar(self) -> None:
-        if self.classe_id not in CLASSES_DISPOSITIVO:
+        if self.classe_id not in CLASSES_DRENAGEM:
             raise ValueError(f"classe de dispositivo inválida: {self.classe_id!r}")
         if self.estado not in ESTADOS:
             raise ValueError(f"estado inválido: {self.estado!r}")
@@ -58,6 +72,8 @@ class Dispositivo:
             raise ValueError("confianca fora de 0–1")
         if self.data_deteccao:
             datetime.fromisoformat(self.data_deteccao)
+        if self.n_passadas < 0:
+            raise ValueError("n_passadas não pode ser negativo")
 
 
 @dataclass
@@ -102,8 +118,15 @@ def _dist_m(a: tuple[float, float], b: tuple[float, float]) -> float:
     return 2 * 6_371_000 * math.asin(math.sqrt(h))
 
 
-def espacamento(dispositivos: list[Dispositivo]) -> list[dict]:
-    """Metros entre dispositivos consecutivos do mesmo trecho (derivado)."""
+def espacamento(dispositivos: list[Dispositivo],
+                referencia: dict | None = None) -> list[dict]:
+    """Espaçamento OBSERVADO (descritivo) entre bocas de lobo do trecho.
+
+    ADENDO 7: sem referência declarada (norma/manual/local) não há
+    limiar nem déficit — deficit="PENDENTE". Não inventar limiar.
+    referencia, se houver: {"fonte": str, "espacamento_max_m": float}.
+    """
+    dispositivos = [d for d in dispositivos if d.classe_id == "boca_lobo"]
     por_trecho: dict[str, list[Dispositivo]] = {}
     for d in dispositivos:
         d.validar()
@@ -118,27 +141,44 @@ def espacamento(dispositivos: list[Dispositivo]) -> list[dict]:
                 "para": atual.id_dispositivo,
                 "distancia_m": round(
                     _dist_m((anterior.lat, anterior.lon), (atual.lat, atual.lon)), 1),
+                "rotulo": "espacamento_observado",
+                "referencia": referencia,
+                "deficit": ("PENDENTE" if not referencia else
+                            "acima_da_referencia" if referencia.get(
+                                "espacamento_max_m") is not None and _dist_m(
+                                (anterior.lat, anterior.lon),
+                                (atual.lat, atual.lon)) > referencia["espacamento_max_m"]
+                            else "dentro_da_referencia"),
             })
     return saida
 
 
 def deficit_microdrenagem(trechos: list[dict],
-                          dispositivos: list[Dispositivo]) -> list[dict]:
-    """Trecho percorrido SEM dispositivo = déficit (derivado, camada b).
+                          dispositivos: list[Dispositivo],
+                          min_passadas: int = MIN_PASSADAS_DEFAULT,
+                          referencia: dict | None = None) -> list[dict]:
+    """Ausência observada por trecho; déficit só com referência declarada.
 
-    Só afirma déficit em trecho com passada registrada; sem passada é
-    "sem_dado", nunca déficit. Déficit não é prova de descumprimento.
+    ADENDO 7: exige >=min_passadas (default 3) passadas com cobertura
+    (trecho["n_passadas"]); ultima_passada sozinha = 1 passada, cobertura
+    insuficiente. Sem referência (norma/manual/local), status é
+    "ausencia_observada" e deficit="PENDENTE" — nunca limiar inventado.
+    Déficit não é prova de descumprimento.
     """
     com_dispositivo = {d.trecho_id for d in dispositivos if d.trecho_id}
     saida = []
     for t in trechos:
-        if not t.get("ultima_passada"):
-            status = "sem_dado"
+        n = t.get("n_passadas", 1 if t.get("ultima_passada") else 0)
+        if n < min_passadas:
+            status, deficit = "cobertura_insuficiente", "PENDENTE"
         elif t.get("trecho_id") in com_dispositivo:
-            status = "com_dispositivo"
+            status, deficit = "com_dispositivo", "nao_aplicavel"
+        elif referencia:
+            status, deficit = "deficit_dispositivo", "declarado_com_referencia"
         else:
-            status = "deficit_dispositivo"
-        saida.append({**t, "status_microdrenagem": status})
+            status, deficit = "ausencia_observada", "PENDENTE"
+        saida.append({**t, "n_passadas": n, "status_microdrenagem": status,
+                      "deficit": deficit, "referencia_deficit": referencia})
     return saida
 
 
@@ -215,12 +255,15 @@ def relatorio_defesa_civil(dispositivos: list[Dispositivo],
     if not obstrucoes:
         linhas.append(
             "| — | sem obstrução detectada na passada | — | — | — | — | — |")
-    linhas += ["", "## 2. Déficit de dispositivo — obra (não é prova de descumprimento)",
-               "| trecho/rua | status | última passada |", "|---|---|---|"]
+    linhas += ["", "## 2. Ausência observada / déficit — obra (não é prova de descumprimento)",
+               "Déficit PENDENTE sem referência declarada (norma/manual/local); "
+               "ausência só com >=3 passadas com cobertura.",
+               "| trecho/rua | status | passadas |", "|---|---|---|"]
     for t in deficit_microdrenagem(trechos, dispositivos):
-        if t["status_microdrenagem"] == "deficit_dispositivo":
-            linhas.append(f"| {t.get('rua') or t.get('trecho_id')} | déficit "
-                          f"| {t.get('ultima_passada')} |")
+        if t["status_microdrenagem"] in {"deficit_dispositivo", "ausencia_observada"}:
+            linhas.append(f"| {t.get('rua') or t.get('trecho_id')} "
+                          f"| {t['status_microdrenagem']} (deficit={t['deficit']}) "
+                          f"| {t['n_passadas']} |")
     linhas += ["", "## 3. Área de risco oficial — contexto (fonte declarada)"]
     com_fonte = [c for c in contextos if c.fonte_do_dado]
     if com_fonte:

@@ -5,22 +5,25 @@ Sintético sempre rotulado. Held-out intacto.
 
 ## Três camadas (não confundir)
 
-- **(a) Dispositivo visível:** `boca_lobo` (501) e `bueiro_tampa` (502),
-  grupo `drenagem_infraestrutura` na taxonomy v2, tarefa detecção, alerta
-  normal, IDs fora dos reservados 901–906. **Não entram no baseline
+- **(a) Dispositivo visível:** `boca_lobo` (501, entrada na guia) !=
+  `bueiro_tampa` (502, tampa/poço de visita); reservados na série
+  `sarjeta_canaleta` 503, `agua_parada` 504, `erosao_solo` 505
+  (taxonomy v3); proposta 907–911 **anulada**; 901 alagamento reservado. **Não entram no baseline
   atual.** Coleta sem custo marginal: keyframes da rota → bootstrap
   YOLOE-26 zero-shot (processo isolado AGPL, só rótulos) + MobileSAM →
   fila de revisão humana → treino só no ciclo seguinte. Não atrasa F1.
 - **(b) Derivado:** estado `livre/obstruida/soterrada/danificada/
-  indeterminado` (atributo, não classe), espaçamento em metros entre
-  dispositivos do trecho, trecho percorrido sem dispositivo =
-  `deficit_dispositivo` (sem passada = `sem_dado`, nunca déficit).
+  indeterminado` (atributo, nunca binário), oclusão reduz confiança
+  (`confianca_ajustada`, fator 0,5 declarado), espaçamento apenas
+  **observado** (descritivo) e ausência só com >=3 passadas com
+  cobertura; **déficit PENDENTE sem referência declarada**
+  (norma/manual/local) — limiar não inventado.
   Cruzamento com `area_risco` e lixo/entulho/mato próximos em
   `risco_obstrucao_drenagem` (derivação, não classe).
 - **(c) Rede subterrânea:** não detectável por câmera. Só cadastro
   oficial (prefeitura/SAEMJA/Águas de Jaú) se existir e for fornecido;
   até lá o registro é **"cadastro ausente"** — achado, nunca inferência.
-  PENDENTE humano: pedir cadastro oficial e mapas de risco.
+  Cadastro/mapas são enriquecimento opcional, fora do caminho crítico.
 
 Código: `src/brazil_tech_mapeamentos/drenagem.py`; testes sintéticos em
 `tests/test_drenagem.py`. Relatório Defesa Civil de 1 página:
@@ -100,7 +103,6 @@ operacional apenas.
 
 ## Pendente
 
-Rota (keyframes/dispositivos reais); download Roboflow pós-429 com
-SHA/versão; CSV CEMADEN mensal de Jaú por humano; cadastro oficial de
-drenagem + mapa de risco da Defesa Civil; revisão humana de qualquer
-rótulo antes de treino.
+Rota (keyframes/dispositivos reais); referência declarada para déficit;
+download Roboflow pós-429; CSV CEMADEN; revisão humana antes de treino.
+Cadastro oficial/mapa de risco: enriquecimento opcional.

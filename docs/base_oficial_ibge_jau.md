@@ -27,7 +27,10 @@ código em `mapa_base.py` (`carregar_faces_ibge`, `denominador_cobertura_oficial
   como Rural; (b) o Entorno foi aplicado em setores selecionados e o
   universo divulgado é de faces com domicílios — denominador comparável
   ao Entorno é o subconjunto residencial (5.925), não as 9.084;
-  (c) geometria é linha de alinhamento, sem lado de calçada deslocado.
+  (c) geometria é linha de alinhamento, sem lado de calçada deslocado;
+  (d) PORTÃO METODOLÓGICO (ADENDO 7): comparar com Entorno/SIDRA 6591
+  exige casar o universo de setores SELECIONADOS da pesquisa, não todos
+  os residenciais — casamento **PENDENTE**, comparação bloqueada até lá.
 - Rótulos distintos mantidos: `face_ibge_oficial` (9.084) e
   `face_quadra_proxy` OSM (7.595). Nunca somar; proxy não é unidade do Censo.
 
@@ -39,9 +42,10 @@ código em `mapa_base.py` (`carregar_faces_ibge`, `denominador_cobertura_oficial
   conferido registro a registro). Contexto: bairros IBGE exigem lei
   municipal; em 2022 são 17.575 bairros em 895 municípios (Quadro
   Geográfico IBGE), não 853 — número do prompt não confirmado.
-- Consequência: métrica por bairro segue PENDENTE de lei/malha da
-  prefeitura (ação humana). Até lá, bairro = nó place OSM mais próximo,
-  rotulado aproximado; setor censitário é a unidade oficial disponível.
+- Consequência (ADENDO 7): unidade publicada = setor censitário e
+  distrito/subdistrito oficial IBGE. Bairro só aproximação não oficial
+  rotulada (setores + OSM). Lei/malha da prefeitura removida do caminho
+  crítico: zero dependência de documento por cidade.
 
 ## 2.3 Denominador recalculado
 - Oficial: **N=0 de M=9.084 faces IBGE** (0,0%); subconjunto residencial

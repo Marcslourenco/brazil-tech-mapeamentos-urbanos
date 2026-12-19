@@ -7,7 +7,7 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 2
+versao: 3
 data: 2026-12-19
 
 grupos:
@@ -125,20 +125,38 @@ grupos:
       - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro vazio" }
 
   drenagem_infraestrutura:
-    descricao: "ADENDO 5+6 Bloco 3: dispositivo visível de microdrenagem. NÃO entra no baseline atual; treino só no ciclo seguinte, após keyframes da rota + revisão humana. Rede subterrânea NÃO é classe (não detectável por câmera)."
+    descricao: "ADENDO 7 item 2: 501/502 mantidos, 503-505 reservados na mesma série; proposta 907-911 ANULADA. Fora do baseline até auditoria de licença; treino só no ciclo seguinte, após keyframes da rota + revisão humana. Rede subterrânea NÃO é classe."
     classes:
       - id: boca_lobo
         codigo: 501
         nome: Boca de lobo
         tarefa: deteccao
         alerta: normal
-        observacao: "Fora do baseline atual; estado livre/obstruida/soterrada/danificada é atributo derivado, não classe"
+        observacao: "Entrada na guia; != tampa/poço de visita. Fora do baseline; estado é atributo derivado"
       - id: bueiro_tampa
         codigo: 502
         nome: Bueiro / tampa de visita
         tarefa: deteccao
         alerta: normal
-        observacao: "Fora do baseline atual; estado é atributo derivado, não classe"
+        observacao: "Tampa/poço de visita (acesso à rede); != boca de lobo. Fora do baseline; estado é atributo"
+      - id: sarjeta_canaleta
+        codigo: 503
+        nome: Sarjeta / canaleta
+        tarefa: deteccao
+        alerta: normal
+        observacao: "Reservado ADENDO 7; fora do baseline até auditoria de licença"
+      - id: agua_parada
+        codigo: 504
+        nome: Água parada
+        tarefa: deteccao
+        alerta: normal
+        observacao: "Reservado ADENDO 7; fora do baseline até auditoria de licença"
+      - id: erosao_solo
+        codigo: 505
+        nome: Erosão do solo
+        tarefa: deteccao
+        alerta: normal
+        observacao: "Reservado ADENDO 7; fora do baseline até auditoria de licença"
 
 # IDs reservados para expansão — NÃO treinar nem detectar no MVP
 reservados:

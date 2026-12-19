@@ -52,12 +52,13 @@ def test_espacamento_e_deficit_so_com_passada():
     d2 = _disp(id_dispositivo="d2", lon=-48.549)  # ~103 m a leste (sintético)
     esp = espacamento([_disp(), d2])
     assert 90 < esp[0]["distancia_m"] < 120
-    trechos = [{"trecho_id": "T1", "ultima_passada": "2026-12-19"},
-               {"trecho_id": "T2", "ultima_passada": "2026-12-19"},
+    trechos = [{"trecho_id": "T1", "n_passadas": 3},
+               {"trecho_id": "T2", "n_passadas": 3},
                {"trecho_id": "T3", "ultima_passada": None}]
     out = deficit_microdrenagem(trechos, [_disp()])
     assert [t["status_microdrenagem"] for t in out] == [
-        "com_dispositivo", "deficit_dispositivo", "sem_dado"]
+        "com_dispositivo", "ausencia_observada", "cobertura_insuficiente"]
+    assert out[1]["deficit"] == "PENDENTE"  # sem referência declarada
 
 
 def test_risco_nulo_sem_fonte_e_derivado_com_fonte():
@@ -85,10 +86,9 @@ def test_schema_risco_nulo_e_validacao():
 
 def test_relatorio_defesa_civil_tres_secoes_e_cadastro_ausente():
     txt = relatorio_defesa_civil(
-        [_disp()], [{"trecho_id": "T2", "rua": "Rua B",
-                     "ultima_passada": "2026-12-19"}],
+        [_disp()], [{"trecho_id": "T2", "rua": "Rua B", "n_passadas": 3}],
         data_relatorio="2026-12-19")
-    assert "## 1. Obstrução" in txt and "## 2. Déficit" in txt
+    assert "## 1. Obstrução" in txt and "## 2. Ausência observada" in txt
     assert "## 3. Área de risco oficial" in txt
     assert "não é prova de descumprimento" in txt
     assert "cadastro ausente" in txt

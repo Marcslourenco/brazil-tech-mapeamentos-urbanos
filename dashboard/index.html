@@ -7,11 +7,11 @@
 .card{border:1px solid #ccc;border-radius:8px;padding:10px;min-width:140px}</style></head><body>
 <div class="bar"><b>Brazil Tech — Mapeamento Urbano</b> · estado: <b>aguardando rota real</b> (held-out Jaú pendente)</div>
 <div class="demo">Camada de demonstração <b>SINTÉTICA</b> — não é dado real de Jaú. Sem passada = "dado envelhecido", nunca ausência.</div>
-<div style="padding:10px"><label>Bairro <select id="bairro"><option value="">todos</option></select></label>
+<div style="padding:10px"><label>Bairro (aproximação não oficial; unidade oficial: setor/distrito IBGE) <select id="bairro"><option value="">todos</option></select></label>
 <label>Classe <select id="classe"><option value="">todas</option></select></label>
 <label>Idade do dado <select id="idade"><option value="">todas</option><option value="atual">atual</option><option value="envelhecido">envelhecido</option></select></label></div>
 <div id="map"></div><div class="cards" id="cards"></div>
-<div style="padding:10px"><h3>Série por bairro (sintético)</h3><pre id="serie"></pre></div>
+<div style="padding:10px"><h3>Série por bairro-aproximação não oficial (sintético)</h3><pre id="serie"></pre></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 // Dados SINTÉTICOS rotulados; produção lê GeoJSON do backend F3.

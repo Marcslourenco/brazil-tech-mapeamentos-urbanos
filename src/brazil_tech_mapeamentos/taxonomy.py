@@ -18,9 +18,10 @@ GRUPOS_ESPERADOS: dict[str, int] = {
     "frutiferas": 17,
     "problemas_urbanos": 9,
     "saude_arvore": 4,
-    "drenagem_infraestrutura": 2,
+    "drenagem_infraestrutura": 5,
 }
 RESERVADOS_ESPERADOS = 6
+CODIGOS_ANULADOS = frozenset(range(907, 912))  # ADENDO 7: proposta anulada
 TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})
 ALERTAS_VALIDOS = frozenset({"critico", "normal", "nenhum"})
 
@@ -97,6 +98,8 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
         raise ValueError(f"taxonomy.yaml: id duplicado: {classe_id!r}")
     if not isinstance(codigo, int) or isinstance(codigo, bool):
         raise TypeError(f"taxonomy.yaml: classe sem código válido: {item!r}")
+    if codigo in CODIGOS_ANULADOS:
+        raise ValueError(f"taxonomy.yaml: código anulado (ADENDO 7): {codigo!r}")
     if codigo in codigos:
         raise ValueError(f"taxonomy.yaml: código duplicado: {codigo!r}")
     if not nome or not isinstance(nome, str):

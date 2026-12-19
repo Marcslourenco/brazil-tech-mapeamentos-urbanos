@@ -23,20 +23,20 @@ Dados brutos e banco ficam FORA do repo público
   687,1 km². Distritos: Jaú e Potunduva.
 - OSM: 4.690 vias highway (2.483 nomeadas); 13 nós place; nenhum polígono
   de bairro (só boundary admin_level 9 dos distritos).
-- Denominador de cobertura: M = 7.595 faces proxy urbanas (trecho de via
-  entre cruzamentos, ponto médio em setor urbano IBGE), 5.778 nomeadas,
-  683,8 km, mediana 29,4 m (fragmentação OSM). N = 0 com passada (rota
-  adiada) → cobertura 0,0%. Sem passada = dado envelhecido, nunca ausência.
+- Denominador PRINCIPAL (ADENDO 7): **N=0 de M=9.084 faces oficiais IBGE**
+  (residencial 5.925; docs/base_oficial_ibge_jau.md). Proxy OSM, camada
+  separada: M=7.595 faces proxy urbanas, 5.778 nomeadas, 683,8 km,
+  mediana 29,4 m. Nunca somar. Sem passada = dado envelhecido.
 - Banco local: `mapa_base_jau.sqlite` (faces/setores/bairros) +
   `setores_jau.geojson` (806 KB).
 
 ## Limites honestos
-- Bairro: NM_BAIRRO do IBGE vazio nos 297 setores de Jaú e OSM sem
-  polígono de bairro (11 nós suburb/neighbourhood/quarter). Bairro no
-  reverso = nó place mais próximo, rotulado aproximado. Fonte oficial de
-  bairros (prefeitura/lei municipal) = PENDENTE.
-- Face de quadra é proxy OSM, não a face IBGE do Censo (não vem na malha
-  de setores). Comparar contagem por face com banda IBGE exige essa
-  ressalva ou a base de faces do IBGE.
+- Bairro (ADENDO 7): unidade publicada = setor censitário e
+  distrito/subdistrito oficial IBGE. Bairro só como **aproximação não
+  oficial** (setores + rótulos OSM), rotulada; Jaú fora da malha oficial
+  de bairros IBGE e documento de prefeitura fora do caminho crítico
+  (zero dependência de documento por cidade).
+- Portão Entorno/SIDRA 6591: **PENDENTE** casar setores selecionados da
+  pesquisa; denominador residencial 5.925 não basta para comparar.
 - Geocodificação reversa testada em ponto real do Centro: setor
   352530005000332, Rua 7 de Setembro a 32,7 m, bairro Centro (nó a 482 m).

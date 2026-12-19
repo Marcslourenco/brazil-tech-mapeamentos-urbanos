@@ -1,11 +1,12 @@
 """Mapa base de Jaú: OSM (ODbL) + malha de setores IBGE 2022.
 
 Geocodificação reversa offline lat/lon -> rua/bairro/setor/face e
-denominador de cobertura (N de M faces). Face de quadra aqui é PROXY:
-trecho de via urbana OSM entre cruzamentos/extremos (a malha IBGE de
-setores não traz faces). Bairro: IBGE não nomeia bairro em Jaú
-(NM_BAIRRO vazio nos 297 setores) e OSM não tem polígono de bairro;
-usa-se o nó place suburb/neighbourhood mais próximo, rotulado aproximado.
+denominador de cobertura. Denominador PRINCIPAL = faces oficiais IBGE
+(Jaú 9.084, residencial 5.925; ver docs/base_oficial_ibge_jau.md);
+proxy OSM (7.595) é camada separada, nunca somar. ADENDO 7 item 4:
+unidade publicada = setor censitário e distrito/subdistrito oficial
+IBGE; bairro só APROXIMAÇÃO NÃO OFICIAL (agregação de setores + rótulos
+OSM), fora do caminho crítico — nada de pedir documento a prefeitura.
 Dados brutos ficam fora do repo; este módulo só lê arquivos locais.
 """
 import json
@@ -14,6 +15,10 @@ import sqlite3
 from collections import Counter
 
 COD_MUN_JAU = "3525300"  # verificado API localidades IBGE 19/12/2026
+# Contagens reais Jaú 19/12/2026 (docs/base_oficial_ibge_jau.md)
+JAU_FACES_IBGE_M = 9084
+JAU_FACES_RESIDENCIAIS_M = 5925
+JAU_FACES_PROXY_OSM_M = 7595
 CLASSES_FACE = {"residential", "unclassified", "tertiary", "secondary",
                 "primary", "living_street", "pedestrian"}
 
@@ -122,9 +127,11 @@ def denominador_cobertura(db_path):
     con = sqlite3.connect(db_path)
     m, n = con.execute("SELECT COUNT(*), COUNT(ultima_passada) FROM faces").fetchone()
     con.close()
-    return {"faces_com_passada_N": n, "faces_total_M": m,
+    return {"base": "face_quadra_proxy OSM (camada separada, não principal)",
+            "faces_com_passada_N": n, "faces_total_M": m,
             "cobertura_pct": round(100 * n / m, 2) if m else None,
-            "nota": "sem passada = dado envelhecido/ausente de cobertura, nunca ausência de árvore"}
+            "nota": "proxy não é unidade do Censo; principal é face_ibge_oficial "
+                    "(Jaú M=9.084, residencial 5.925); nunca somar as bases"}
 
 
 def geocodificar_reverso(db_path, lat, lon):
@@ -151,10 +158,14 @@ def geocodificar_reverso(db_path, lat, lon):
         d = _dist_m(lat, lon, blat, blon)
         if bairro is None or d < bairro["distancia_m"]:
             bairro = {"nome": nome, "tipo": tipo, "distancia_m": round(d),
-                      "metodo": "nó place OSM mais próximo (aproximado; sem polígono de bairro)"}
+                      "oficial": False,
+                      "rotulo": "bairro_aproximacao_nao_oficial",
+                      "metodo": "nó place OSM mais próximo (aproximado; sem polígono)"}
     con.close()
     return {"lat": lat, "lon": lon, "cod_municipio_ibge": COD_MUN_JAU,
-            "setor_censitario": setor, "face_quadra_proxy": melhor, "bairro": bairro}
+            "unidade_publicada": "setor_censitario/distrito oficial IBGE",
+            "setor_censitario": setor, "face_quadra_proxy": melhor,
+            "bairro_aproximacao_nao_oficial": bairro, "bairro": bairro}
 
 
 def carregar_faces_ibge(db_path, faces_json_path):
@@ -207,6 +218,9 @@ def denominador_cobertura_oficial(db_path):
             "faces_com_passada_N": n, "faces_total_M": m,
             "faces_residenciais_M": mres,
             "cobertura_pct": round(100 * n / m, 2) if m else None,
+            "portao_entorno": ("PENDENTE: comparar com Entorno/SIDRA 6591 exige "
+                               "casar o universo de setores SELECIONADOS da "
+                               "pesquisa; residencial (5.925 em Jaú) não basta"),
             "nota": "sem passada = dado envelhecido, nunca ausência de árvore"}
 
 
