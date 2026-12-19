@@ -101,6 +101,8 @@ class RegistroEvento:
         props = asdict(self)
         props.pop("extras", None)
         props["banda_ibge"] = self.banda
+        props["banda_ibge_ge3"] = (None if self.contagem_face is None
+                                   else self.contagem_face >= 3)
         props["idade_dado_dias"] = self.idade_dado_dias(referencia)
         props.update(self.extras)
         return props
@@ -131,6 +133,7 @@ def export_csv(registros: list[RegistroEvento],
         "inclinacao_incerteza_graus", "dap_cm", "volume_copa_m3",
         "cod_municipio_ibge", "setor_censitario", "face_quadra",
         "ultima_passada", "gps_precisao_m", "contagem_face", "banda_ibge",
+        "banda_ibge_ge3",
         "idade_dado_dias",
     ]
     escritor = csv.DictWriter(saida, fieldnames=campos, extrasaction="ignore")
