@@ -254,3 +254,36 @@ C6. GUARDRAILS inalterados: custo zero; MVP antes de expansão; nada simulado
     como real; métrica sem evidência = PENDENTE; benchmark Metro Cúbico
     (MMS+LiDAR, 650k árvores/96 distritos/3 anos) é referência de métricas e
     prazo, não de escopo nosso.
+## ADENDO 4 (16/12/2026) — Reuso dirigido do ecossistema YOLO/SAM (ganhar tempo)
+D1. TRACKING (P0): substituir Kalman/Hungarian artesanal por model.track()
+    (Ultralytics Tracker >=8.4.244, recuperação de caixas suprimidas por NMS em
+    sobreposição + detecções fracas atualizando tracks). Medir ID-switch e HOTA/IDF1
+    no vídeo da rota; reportar delta vs abordagem anterior. Objetivo: cada árvore/
+    poste contado UMA vez por passada sob oclusão (critério A3).
+D2. BOOTSTRAP ZERO-SHOT (P0): rodar YOLOE-26 LOCAL (Colab/Kaggle grátis, pesos HF)
+    com prompts de texto/visual nos keyframes da rota + recortes de plant/Tree para
+    gerar hipóteses de rótulo de: 17 frutíferas, 4 estados de saúde, poste_caido
+    (semântica caído-no-solo), toco/canteiro vazio. Fila de revisão humana obrigatória;
+    só entra em treino após aprovação. VLM da API Ultralytics só dentro de créditos
+    grátis; preferir YOLOE local. Nada de API paga.
+D3. ESCALA/GEORREFINO (P1): resolver o link do Match Review Studio (Faraz Shafique)
+    e reaproveitar o módulo de homografia/marcos -> vista de cima métrica para
+    (a) escala local além das faixas tracejadas e (b) offset GPS do objeto em relação
+    à câmera. Registrar licença no registry antes de copiar código.
+D4. FEW-FRAME (P1): receita de fine-tune com dezenas de frames (precedente RF-DETR
+    Keypoint em 47 frames) para classes raras; manter RF-DETR (Apache-2.0) como
+    detector trocável no ADR; filtro alpha-beta como alternativa leve ao Kalman.
+D5. SAM 3 LOCAL (P1): usar SAM 3/3.1 para anotação assistida open-vocabulary sob a
+    SAM License (comercial permitido, restrições militar/armas; pesos grátis).
+    Registrar licença+versão no registry; NÃO redistribuir pesos no repo público.
+D6. INVENTÁRIO DIRIGIDO: github.com/Dairus01, RizwanMunawar, repositório do Faraz
+    (resolver lnkd.in/dYvPYtCa), repositório do Erik Kokalj (digital twin RF-DETR),
+    vietnh1009. Registrar licença/proveniência de cada componente antes de copiar;
+    rejeitar NC/ND e qualquer coisa sem licença clara.
+D7. NÃO ADOTAR como dependência: YOLOvX/Wiserli (comercial; LGPD de streaming para
+    nuvem de terceiro; controle da relação comercial). Usar só como referência do
+    loop captura->sync->anota->retreino, que já é nosso desenho com ferramentas abertas.
+D8. GUARDRAILS: custo zero; nada de novo escopo antes do MVP (D1-D5 são melhorias de
+    F1/F3, não produtos novos); F8 segue parqueado; cada mudança = commit + CI verde +
+    delta de métrica; held-out real de Jaú continua o portão de aceitação; nada
+    simulado como real.
