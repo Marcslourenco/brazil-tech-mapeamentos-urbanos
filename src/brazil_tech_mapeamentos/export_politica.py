@@ -24,7 +24,8 @@ from .schema_evento import BANDAS_IBGE, banda_ibge
 
 REFERENCIAS = {
     "planau_portaria": "Portaria GM/MMA nº 1.639, de 12/03/2026 (DOU)",
-    "planau_url": "https://www.in.gov.br/web/dou/-/portaria-gm/mma-n-1.639-de-12-de-marco-de-2026-692415392",
+    "planau_url": ("https://www.in.gov.br/web/dou/-/"
+                   "portaria-gm/mma-n-1.639-de-12-de-marco-de-2026-692415392"),
     "planau_meta_2045_pct_moradores_ge3": 65.0,
     "planau_baseline_pct": None,  # 45,5% = INDÍCIO secundário, não verificado na Portaria
     "pmva_url": "https://semil.sp.gov.br/verdeazuldigital/o-projeto/",
