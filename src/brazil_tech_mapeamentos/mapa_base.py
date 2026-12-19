@@ -155,3 +155,74 @@ def geocodificar_reverso(db_path, lat, lon):
     con.close()
     return {"lat": lat, "lon": lon, "cod_municipio_ibge": COD_MUN_JAU,
             "setor_censitario": setor, "face_quadra_proxy": melhor, "bairro": bairro}
+
+
+def carregar_faces_ibge(db_path, faces_json_path):
+    """Base de Faces de Logradouros IBGE 2022 (oficial) em tabela própria.
+
+    Rótulo distinto do proxy OSM: face_ibge_oficial = CD_SETOR(P)+CD_QUADRA+
+    CD_FACE, mesma identificação da face da Pesquisa Urbanística do Entorno
+    (lado da quadra). Segmentos sem CD_FACE (4.466 em Jaú) NÃO são faces:
+    ficam fora do denominador, contados à parte. CD_SETOR traz sufixo P
+    (malha preliminar); nem todo setor casa com a malha final de setores.
+    """
+    with open(faces_json_path, encoding="utf-8") as fh:
+        feats = json.load(fh)["features"]
+    com = [f for f in feats if f["properties"].get("CD_FACE")]
+    con = sqlite3.connect(db_path)
+    con.executescript("""DROP TABLE IF EXISTS faces_ibge;
+      CREATE TABLE faces_ibge(face_id TEXT PRIMARY KEY, cd_setor TEXT,
+        cd_quadra TEXT, cd_face TEXT, logradouro TEXT, tot_res INTEGER,
+        tot_geral INTEGER, comprimento_m REAL, pontos TEXT,
+        ultima_passada TEXT);""")
+    linhas = []
+    for f in com:
+        p = f["properties"]
+        pts = [(c[1], c[0]) for c in f["geometry"]["coordinates"]]
+        comp = sum(_dist_m(*pts[k], *pts[k + 1]) for k in range(len(pts) - 1))
+        logr = " ".join(x for x in (p.get("NM_TIP_LOG"), p.get("NM_TIT_LOG"),
+                                    p.get("NM_LOG")) if x)
+        linhas.append((f"{p['CD_SETOR']}-{p['CD_QUADRA']}-{p['CD_FACE']}",
+                       p["CD_SETOR"], p["CD_QUADRA"], p["CD_FACE"], logr,
+                       int(p.get("TOT_RES") or 0), int(p.get("TOT_GERAL") or 0),
+                       round(comp, 1), json.dumps(pts)))
+    con.executemany("INSERT INTO faces_ibge VALUES (?,?,?,?,?,?,?,?,?,NULL)", linhas)
+    con.commit()
+    stats = {"segmentos_total": len(feats), "faces_ibge_M": len(com),
+             "segmentos_sem_face": len(feats) - len(com),
+             "faces_tot_res_maior_0": sum(1 for r in linhas if r[5] > 0),
+             "km_faces_ibge": round(sum(r[7] for r in linhas) / 1000, 1)}
+    con.close()
+    return stats
+
+
+def denominador_cobertura_oficial(db_path):
+    """N de M na base oficial, ao lado do proxy OSM (nunca somar os dois)."""
+    con = sqlite3.connect(db_path)
+    m, n, mres = con.execute(
+        "SELECT COUNT(*), COUNT(ultima_passada),"
+        " SUM(tot_res>0) FROM faces_ibge").fetchone()
+    con.close()
+    return {"base": "face_ibge_oficial (Base de Faces IBGE 2022)",
+            "faces_com_passada_N": n, "faces_total_M": m,
+            "faces_residenciais_M": mres,
+            "cobertura_pct": round(100 * n / m, 2) if m else None,
+            "nota": "sem passada = dado envelhecido, nunca ausência de árvore"}
+
+
+def face_ibge_mais_proxima(db_path, lat, lon):
+    con = sqlite3.connect(db_path)
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='faces_ibge'").fetchone():
+        con.close()
+        return None
+    melhor = None
+    for fid, setor, logr, comp, pontos in con.execute(
+            "SELECT face_id,cd_setor,logradouro,comprimento_m,pontos FROM faces_ibge"):
+        pts = [tuple(p) for p in json.loads(pontos)]
+        d = min(_seg_dist_m(lat, lon, pts[k], pts[k + 1]) for k in range(len(pts) - 1))
+        if melhor is None or d < melhor["distancia_m"]:
+            melhor = {"face_id": fid, "cd_setor": setor, "logradouro": logr,
+                      "comprimento_m": comp, "distancia_m": round(d, 1),
+                      "base": "face_ibge_oficial"}
+    con.close()
+    return melhor

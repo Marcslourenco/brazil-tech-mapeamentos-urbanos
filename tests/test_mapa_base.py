@@ -32,3 +32,24 @@ def test_mapa_base_sintetico(tmp_path):
     assert g["setor_censitario"]["cd_setor"] == "352530005000001"
     assert g["face_quadra_proxy"]["rua"] == "Rua Teste"
     assert g["bairro"]["nome"] == "Centro"
+
+
+def test_faces_ibge_sintetico(tmp_path):
+    from brazil_tech_mapeamentos.mapa_base import (
+        carregar_faces_ibge, denominador_cobertura_oficial, face_ibge_mais_proxima)
+    faces = {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"CD_SETOR": "352530005000001P",
+         "CD_QUADRA": "001", "CD_FACE": "001", "NM_TIP_LOG": "RUA",
+         "NM_TIT_LOG": None, "NM_LOG": "TESTE", "TOT_RES": "3", "TOT_GERAL": "5"},
+         "geometry": {"type": "LineString", "coordinates":
+                      [[-48.56, -22.30], [-48.559, -22.30]]}},
+        {"type": "Feature", "properties": {"CD_SETOR": "352530005000001P"},
+         "geometry": {"type": "LineString", "coordinates":
+                      [[-48.56, -22.31], [-48.559, -22.31]]}}]}
+    (tmp_path / "f.json").write_text(json.dumps(faces))
+    db = str(tmp_path / "b.sqlite")
+    s = carregar_faces_ibge(db, str(tmp_path / "f.json"))
+    assert s["faces_ibge_M"] == 1 and s["segmentos_sem_face"] == 1
+    d = denominador_cobertura_oficial(db)
+    assert d["faces_total_M"] == 1 and d["faces_com_passada_N"] == 0
+    assert face_ibge_mais_proxima(db, -22.30, -48.5595)["logradouro"] == "RUA TESTE"
