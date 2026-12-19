@@ -256,8 +256,8 @@ def relatorio_defesa_civil(dispositivos: list[Dispositivo],
         linhas.append(
             "| — | sem obstrução detectada na passada | — | — | — | — | — |")
     linhas += ["", "## 2. Ausência observada / déficit — obra (não é prova de descumprimento)",
-               "Déficit PENDENTE sem referência declarada (norma/manual/local); "
-               "ausência só com >=3 passadas com cobertura.",
+               ("Déficit PENDENTE sem referência declarada (norma/manual/local); "
+                "ausência só com >=3 passadas com cobertura."),
                "| trecho/rua | status | passadas |", "|---|---|---|"]
     for t in deficit_microdrenagem(trechos, dispositivos):
         if t["status_microdrenagem"] in {"deficit_dispositivo", "ausencia_observada"}:
