@@ -33,6 +33,11 @@ log e artefato — placeholder ou simulação não conta como pronto).
 
 ## Regras do projeto
 
+- **R-GOV (cláusula permanente, [`docs/governanca_r_gov.md`](docs/governanca_r_gov.md)):**
+  nunca enviar e-mail nem preparar rascunho; nunca contato com terceiros em
+  nome do contratante; nunca pagar, inserir cartão ou aceitar trial com
+  cartão; contato externo humano é ação exclusiva do contratante. Exceção
+  delimitada: alertas ao próprio contratante nos canais autorizados.
 - Custo zero: sem cartão, assinatura ou API paga.
 - Licença AGPL-3.0; detector trocável (alternativa RF-DETR, Apache-2.0).
 - LGPD: desfoque de rostos e placas, sem áudio, consentimento.
