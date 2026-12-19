@@ -1,0 +1,155 @@
+"""Mapa base de Jaú: OSM (ODbL) + malha de setores IBGE 2022.
+
+Geocodificação reversa offline lat/lon -> rua/bairro/setor/face e
+denominador de cobertura (N de M faces). Face de quadra aqui é PROXY:
+trecho de via urbana OSM entre cruzamentos/extremos (a malha IBGE de
+setores não traz faces). Bairro: IBGE não nomeia bairro em Jaú
+(NM_BAIRRO vazio nos 297 setores) e OSM não tem polígono de bairro;
+usa-se o nó place suburb/neighbourhood mais próximo, rotulado aproximado.
+Dados brutos ficam fora do repo; este módulo só lê arquivos locais.
+"""
+import json
+import math
+import sqlite3
+from collections import Counter, defaultdict
+
+COD_MUN_JAU = "3525300"  # verificado API localidades IBGE 19/12/2026
+CLASSES_FACE = {"residential", "unclassified", "tertiary", "secondary",
+                "primary", "living_street", "pedestrian"}
+
+
+def _dist_m(lat1, lon1, lat2, lon2):
+    return math.hypot((lat2 - lat1) * 111320,
+                      (lon2 - lon1) * 111320 * math.cos(math.radians(lat1)))
+
+
+def _seg_dist_m(lat, lon, a, b):
+    """Distância ponto-segmento em metros (aprox. local). a,b=(lat,lon)."""
+    kx = 111320 * math.cos(math.radians(lat))
+    px, py = lon * kx, lat * 111320
+    ax, ay = a[1] * kx, a[0] * 111320
+    bx, by = b[1] * kx, b[0] * 111320
+    dx, dy = bx - ax, by - ay
+    t = 0 if dx == dy == 0 else max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _pip(lat, lon, ring):
+    """Point-in-polygon; ring = [(lon,lat),...] GeoJSON."""
+    dentro = False
+    j = len(ring) - 1
+    for i in range(len(ring)):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / (yj - yi) + xi:
+            dentro = not dentro
+        j = i
+    return dentro
+
+
+def extrair_faces(osm):
+    """Trechos entre cruzamentos (grau!=2) das vias urbanas = faces proxy."""
+    vias = [e for e in osm["elements"] if e.get("tags", {}).get("highway") in CLASSES_FACE
+            and e.get("geometry") and e.get("nodes")]
+    grau = Counter()
+    for v in vias:
+        for n in v["nodes"]:
+            grau[n] += 1
+    faces = []
+    for v in vias:
+        ini = 0
+        for i in range(1, len(v["nodes"])):
+            if grau[v["nodes"][i]] != 2 or i == len(v["nodes"]) - 1:
+                pts = [(g["lat"], g["lon"]) for g in v["geometry"][ini:i + 1]]
+                comp = sum(_dist_m(*pts[k], *pts[k + 1]) for k in range(len(pts) - 1))
+                if comp >= 5:
+                    faces.append({"face_id": f"osmway{v['id']}_{ini}_{i}",
+                                  "rua": v["tags"].get("name"), "classe_via": v["tags"]["highway"],
+                                  "comprimento_m": round(comp, 1), "pontos": pts})
+                ini = i
+    return faces
+
+
+def construir_banco(db_path, osm_path, setores_geojson_path):
+    osm = json.load(open(osm_path, encoding="utf-8"))
+    setores = json.load(open(setores_geojson_path, encoding="utf-8"))["features"]
+    faces = extrair_faces(osm)
+    # Denominador urbano: só faces cujo ponto médio cai em setor IBGE Urbano
+    # (exclui estradas rurais unclassified do município inteiro).
+    urbanos = []
+    for s in setores:
+        if s["properties"]["SITUACAO"] == "Urbana":
+            g = s["geometry"]
+            urbanos += g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+    def _urbana(f):
+        lat, lon = f["pontos"][len(f["pontos"]) // 2]
+        return any(_pip(lat, lon, p[0]) for p in urbanos)
+    faces = [f for f in faces if _urbana(f)]
+    bairros = [{"nome": e["tags"]["name"], "tipo": e["tags"]["place"],
+                "lat": e["lat"], "lon": e["lon"]}
+               for e in osm["elements"] if e.get("tags", {}).get("place")
+               in ("suburb", "neighbourhood", "quarter")]
+    con = sqlite3.connect(db_path)
+    con.executescript("""DROP TABLE IF EXISTS faces; DROP TABLE IF EXISTS setores;
+      DROP TABLE IF EXISTS bairros; DROP TABLE IF EXISTS cobertura;
+      CREATE TABLE faces(face_id TEXT PRIMARY KEY, rua TEXT, classe_via TEXT,
+        comprimento_m REAL, pontos TEXT, ultima_passada TEXT);
+      CREATE TABLE setores(cd_setor TEXT PRIMARY KEY, situacao TEXT, nm_dist TEXT,
+        nm_bairro_ibge TEXT, geometria TEXT);
+      CREATE TABLE bairros(nome TEXT, tipo TEXT, lat REAL, lon REAL);""")
+    con.executemany("INSERT INTO faces VALUES (?,?,?,?,?,NULL)",
+                    [(f["face_id"], f["rua"], f["classe_via"], f["comprimento_m"],
+                      json.dumps(f["pontos"])) for f in faces])
+    con.executemany("INSERT INTO setores VALUES (?,?,?,?,?)",
+                    [(s["properties"]["CD_SETOR"], s["properties"]["SITUACAO"],
+                      s["properties"]["NM_DIST"], s["properties"]["NM_BAIRRO"] or None,
+                      json.dumps(s["geometry"])) for s in setores])
+    con.executemany("INSERT INTO bairros VALUES (?,?,?,?)",
+                    [(b["nome"], b["tipo"], b["lat"], b["lon"]) for b in bairros])
+    con.commit()
+    stats = {"faces_total_M": len(faces),
+             "faces_nomeadas": sum(1 for f in faces if f["rua"]),
+             "km_faces": round(sum(f["comprimento_m"] for f in faces) / 1000, 1),
+             "setores": len(setores), "bairros_nos_osm": len(bairros),
+             "osm_timestamp": osm.get("osm3s", {}).get("timestamp_osm_base")}
+    con.close()
+    return stats
+
+
+def denominador_cobertura(db_path):
+    con = sqlite3.connect(db_path)
+    m, n = con.execute("SELECT COUNT(*), COUNT(ultima_passada) FROM faces").fetchone()
+    con.close()
+    return {"faces_com_passada_N": n, "faces_total_M": m,
+            "cobertura_pct": round(100 * n / m, 2) if m else None,
+            "nota": "sem passada = dado envelhecido/ausente de cobertura, nunca ausência de árvore"}
+
+
+def geocodificar_reverso(db_path, lat, lon):
+    con = sqlite3.connect(db_path)
+    setor = None
+    for cd, sit, dist, bairro_ibge, geom in con.execute(
+            "SELECT cd_setor,situacao,nm_dist,nm_bairro_ibge,geometria FROM setores"):
+        g = json.loads(geom)
+        polys = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+        if any(_pip(lat, lon, poly[0]) for poly in polys):
+            setor = {"cd_setor": cd, "situacao": sit, "distrito": dist,
+                     "bairro_ibge": bairro_ibge}
+            break
+    melhor = None
+    for fid, rua, classe, comp, pontos in con.execute(
+            "SELECT face_id,rua,classe_via,comprimento_m,pontos FROM faces"):
+        pts = [tuple(p) for p in json.loads(pontos)]
+        d = min(_seg_dist_m(lat, lon, pts[k], pts[k + 1]) for k in range(len(pts) - 1))
+        if melhor is None or d < melhor["distancia_m"]:
+            melhor = {"face_id": fid, "rua": rua, "classe_via": classe,
+                      "comprimento_m": comp, "distancia_m": round(d, 1)}
+    bairro = None
+    for nome, tipo, blat, blon in con.execute("SELECT nome,tipo,lat,lon FROM bairros"):
+        d = _dist_m(lat, lon, blat, blon)
+        if bairro is None or d < bairro["distancia_m"]:
+            bairro = {"nome": nome, "tipo": tipo, "distancia_m": round(d),
+                      "metodo": "nó place OSM mais próximo (aproximado; sem polígono de bairro)"}
+    con.close()
+    return {"lat": lat, "lon": lon, "cod_municipio_ibge": COD_MUN_JAU,
+            "setor_censitario": setor, "face_quadra_proxy": melhor, "bairro": bairro}
