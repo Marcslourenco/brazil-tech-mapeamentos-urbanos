@@ -212,7 +212,8 @@ def relatorio_defesa_civil(dispositivos: list[Dispositivo],
             f"| {d.lat:.6f},{d.lon:.6f} | {d.data_deteccao or 'PENDENTE'} "
             f"| {d.foto_ref or 'PENDENTE'} | {risco['risco_obstrucao_drenagem']} |")
     if not obstrucoes:
-        linhas.append("| — | sem obstrução detectada na passada | — | — | — | — | — |")
+        linhas.append(
+            "| — | sem obstrução detectada na passada | — | — | — | — | — |")
     linhas += ["", "## 2. Déficit de dispositivo — obra (não é prova de descumprimento)",
                "| trecho/rua | status | última passada |", "|---|---|---|"]
     for t in deficit_microdrenagem(trechos, dispositivos):
