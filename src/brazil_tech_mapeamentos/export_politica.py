@@ -98,12 +98,12 @@ def relatorio_instrumento(agregado: dict, municipio: str = "Jaú-SP") -> str:
         linhas.append(f"| {banda} | {v['faces']} | {v['moradores']} |")
     linhas += [
         f"| **>=3 (3-4 + >=5)** | **{g['faces']}** | **{g['moradores']}** |",
-        f"| sem dado (sem passada) | {agregado['sem_dado']['faces']} | "
-        f"{agregado['sem_dado']['moradores']} |",
+        (f"| sem dado (sem passada) | {agregado['sem_dado']['faces']} | "
+        f"{agregado['sem_dado']['moradores']} |"),
         "",
-        f"Denominador: {agregado['denominador_faces_com_dado']} faces com dado; "
+        (f"Denominador: {agregado['denominador_faces_com_dado']} faces com dado; "
         f"{agregado['denominador_moradores_com_dado']} moradores com dado. "
-        f">=3 = {g['pct_faces']}% das faces; {g['pct_moradores']}% dos moradores.",
+        f">=3 = {g['pct_faces']}% das faces; {g['pct_moradores']}% dos moradores."),
         "",
         "**Não comparar com o índice nacional** sem confirmar definição e",
         "denominador (moradores no entorno do domicílio x faces de quadra).",
