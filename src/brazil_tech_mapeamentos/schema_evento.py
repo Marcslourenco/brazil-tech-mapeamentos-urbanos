@@ -61,6 +61,12 @@ class RegistroEvento:
     ultima_passada: str | None = None  # ISO 8601 (data ou datetime)
     gps_precisao_m: float | None = None
     contagem_face: int | None = None  # árvores na face, para banda_ibge
+    # Risco hídrico como contexto (ADENDO 5+6 Bloco 4.1): NULO sem fonte
+    # oficial (mapa_oficial/registro_cidadao); nunca inferir risco.
+    area_risco_inundacao: bool | None = None
+    historico_alagamento: tuple[str, ...] = ()  # datas ISO
+    fonte_do_dado: str | None = None
+    data_fonte: str | None = None
     extras: dict = field(default_factory=dict)
 
     @property
@@ -96,6 +102,15 @@ class RegistroEvento:
             datetime.fromisoformat(self.ultima_passada)  # valida ISO 8601
         if self.contagem_face is not None:
             banda_ibge(self.contagem_face)  # valida >= 0
+        if self.area_risco_inundacao is not None and not self.fonte_do_dado:
+            raise ValueError("area_risco_inundacao exige fonte_do_dado")
+        if self.fonte_do_dado is not None and self.fonte_do_dado not in (
+                "mapa_oficial", "registro_cidadao"):
+            raise ValueError(f"fonte_do_dado inválida: {self.fonte_do_dado!r}")
+        for d in self.historico_alagamento:
+            date.fromisoformat(d)
+        if self.data_fonte:
+            date.fromisoformat(self.data_fonte)
 
     def propriedades(self, referencia: date | None = None) -> dict:
         props = asdict(self)
@@ -134,7 +149,8 @@ def export_csv(registros: list[RegistroEvento],
         "cod_municipio_ibge", "setor_censitario", "face_quadra",
         "ultima_passada", "gps_precisao_m", "contagem_face", "banda_ibge",
         "banda_ibge_ge3",
-        "idade_dado_dias",
+        "idade_dado_dias", "area_risco_inundacao",
+        "historico_alagamento", "fonte_do_dado", "data_fonte",
     ]
     escritor = csv.DictWriter(saida, fieldnames=campos, extrasaction="ignore")
     escritor.writeheader()

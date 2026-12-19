@@ -18,6 +18,7 @@ GRUPOS_ESPERADOS: dict[str, int] = {
     "frutiferas": 17,
     "problemas_urbanos": 9,
     "saude_arvore": 4,
+    "drenagem_infraestrutura": 2,
 }
 RESERVADOS_ESPERADOS = 6
 TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})

@@ -7,8 +7,8 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 1
-data: 2026-12-13
+versao: 2
+data: 2026-12-19
 
 grupos:
   arvores_urbanas:
@@ -123,6 +123,22 @@ grupos:
       - { id: saude_media,             codigo: 402, nome: Média,               tarefa: classificacao_recorte, alerta: nenhum }
       - { id: saude_ruim,              codigo: 403, nome: Ruim,                tarefa: classificacao_recorte, alerta: normal }
       - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro vazio" }
+
+  drenagem_infraestrutura:
+    descricao: "ADENDO 5+6 Bloco 3: dispositivo visível de microdrenagem. NÃO entra no baseline atual; treino só no ciclo seguinte, após keyframes da rota + revisão humana. Rede subterrânea NÃO é classe (não detectável por câmera)."
+    classes:
+      - id: boca_lobo
+        codigo: 501
+        nome: Boca de lobo
+        tarefa: deteccao
+        alerta: normal
+        observacao: "Fora do baseline atual; estado livre/obstruida/soterrada/danificada é atributo derivado, não classe"
+      - id: bueiro_tampa
+        codigo: 502
+        nome: Bueiro / tampa de visita
+        tarefa: deteccao
+        alerta: normal
+        observacao: "Fora do baseline atual; estado é atributo derivado, não classe"
 
 # IDs reservados para expansão — NÃO treinar nem detectar no MVP
 reservados:

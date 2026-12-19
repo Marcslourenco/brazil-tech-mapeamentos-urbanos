@@ -20,8 +20,8 @@ def _dados() -> dict:
 def test_taxonomy_yaml_da_raiz_e_valida():
     tax = carregar(RAIZ / "taxonomy.yaml")
     assert tax.versao >= 1
-    # 31 treináveis (5+17+9) + 4 saúde 2º estágio; reservados fora do treino.
-    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 35
+    # 31 baseline (5+17+9) + 4 saúde + 2 drenagem fora do baseline; reservados fora do treino.
+    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 37
     assert len(tax.reservados) == RESERVADOS_ESPERADOS == 6
     for grupo, esperado in GRUPOS_ESPERADOS.items():
         assert len(tax.por_grupo(grupo)) == esperado
@@ -30,7 +30,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
 
 def test_ids_canonicos_unicos_e_consultaveis():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 41
+    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 43
     assert tax.por_id("arbusto").codigo == 101
     assert tax.por_id("mangueira").grupo == "frutiferas"
     assert tax.por_id("buraco_asfalto").segmentacao is True
