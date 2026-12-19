@@ -1,7 +1,10 @@
 import json
 
 from brazil_tech_mapeamentos.mapa_base import (
-    construir_banco, denominador_cobertura, geocodificar_reverso)
+    construir_banco,
+    denominador_cobertura,
+    geocodificar_reverso,
+)
 
 OSM = {"osm3s": {"timestamp_osm_base": "2026-12-19T00:00:00Z"}, "elements": [
     {"type": "way", "id": 1, "nodes": [10, 11, 12],

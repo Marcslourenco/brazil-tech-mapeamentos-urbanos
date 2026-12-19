@@ -11,7 +11,7 @@ Dados brutos ficam fora do repo; este módulo só lê arquivos locais.
 import json
 import math
 import sqlite3
-from collections import Counter, defaultdict
+from collections import Counter
 
 COD_MUN_JAU = "3525300"  # verificado API localidades IBGE 19/12/2026
 CLASSES_FACE = {"residential", "unclassified", "tertiary", "secondary",
@@ -71,8 +71,10 @@ def extrair_faces(osm):
 
 
 def construir_banco(db_path, osm_path, setores_geojson_path):
-    osm = json.load(open(osm_path, encoding="utf-8"))
-    setores = json.load(open(setores_geojson_path, encoding="utf-8"))["features"]
+    with open(osm_path, encoding="utf-8") as fh:
+        osm = json.load(fh)
+    with open(setores_geojson_path, encoding="utf-8") as fh:
+        setores = json.load(fh)["features"]
     faces = extrair_faces(osm)
     # Denominador urbano: só faces cujo ponto médio cai em setor IBGE Urbano
     # (exclui estradas rurais unclassified do município inteiro).
