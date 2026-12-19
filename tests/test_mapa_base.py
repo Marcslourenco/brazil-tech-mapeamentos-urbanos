@@ -1,8 +1,11 @@
 import json
 
 from brazil_tech_mapeamentos.mapa_base import (
+    carregar_faces_ibge,
     construir_banco,
     denominador_cobertura,
+    denominador_cobertura_oficial,
+    face_ibge_mais_proxima,
     geocodificar_reverso,
 )
 
@@ -35,8 +38,6 @@ def test_mapa_base_sintetico(tmp_path):
 
 
 def test_faces_ibge_sintetico(tmp_path):
-    from brazil_tech_mapeamentos.mapa_base import (
-        carregar_faces_ibge, denominador_cobertura_oficial, face_ibge_mais_proxima)
     faces = {"type": "FeatureCollection", "features": [
         {"type": "Feature", "properties": {"CD_SETOR": "352530005000001P",
          "CD_QUADRA": "001", "CD_FACE": "001", "NM_TIP_LOG": "RUA",
