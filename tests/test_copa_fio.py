@@ -28,7 +28,7 @@ from brazil_tech_mapeamentos.homografia import HomografiaBEV, MarcoVia
 
 
 def _obs(id_="o1", trecho="T1", copa=None, fio=None, **kw):
-    base = dict(confianca=0.9, rua="Rua Sintética", bairro="Centro")
+    base = {"confianca": 0.9, "rua": "Rua Sintética", "bairro": "Centro"}
     base.update(kw)
     return ObservacaoCopaFio(
         id_observacao=id_, trecho_id=trecho, lat=-22.2965, lon=-48.5579,

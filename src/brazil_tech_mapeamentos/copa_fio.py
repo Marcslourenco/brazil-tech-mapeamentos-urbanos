@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import csv
 import io
+import itertools
 import json
 import math
 from dataclasses import asdict, dataclass, field
@@ -131,7 +132,7 @@ def _dist_ponto_segmento(p: Ponto, a: Ponto, b: Ponto) -> tuple[float, Ponto]:
 
 
 def _segmentos(pontos: list[Ponto], fechar: bool) -> list[tuple[Ponto, Ponto]]:
-    segs = list(zip(pontos, pontos[1:], strict=False))
+    segs = list(itertools.pairwise(pontos))
     if fechar and len(pontos) > 2:
         segs.append((pontos[-1], pontos[0]))
     return segs
