@@ -1,6 +1,7 @@
 # Export alinhado a política federal/estadual — verificação 19/12/2026
 
-## PlaNAU — VERIFICADO (fonte primária)
+## PlaNAU — VERIFICADO, narrativa (não obrigação legal)
+Correção 20/12/2026: Portaria lida integralmente, sem sanção/prazo/condicionalidade. Export banda >=3 mantido por alinhamento ao indicador IBGE quesito 4.01 + diretriz 3-30-300, NÃO por obrigação legal. Resolução SEMIL 36: PENDENTE, não perseguir.
 - Portaria GM/MMA nº 1.639, de 12/03/2026, DOU:
   https://www.in.gov.br/web/dou/-/portaria-gm/mma-n-1.639-de-12-de-marco-de-2026-692415392
   (acessada em 19/12/2026; texto via índice do DOU)

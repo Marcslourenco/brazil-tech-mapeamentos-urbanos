@@ -38,6 +38,7 @@ log e artefato — placeholder ou simulação não conta como pronto).
   nome do contratante; nunca pagar, inserir cartão ou aceitar trial com
   cartão; contato externo humano é ação exclusiva do contratante. Exceção
   delimitada: alertas ao próprio contratante nos canais autorizados.
+- **Estável × hipótese ([`docs/governanca_estavel_hipoteses.md`](docs/governanca_estavel_hipoteses.md)):** fato verificado fica no estável; hipótese comercial em `docs/hipoteses/`, não vinculante, fora dos critérios de aceitação, não executar. Foco: o que a rota destrava.
 - Custo zero: sem cartão, assinatura ou API paga.
 - Licença AGPL-3.0; detector trocável (alternativa RF-DETR, Apache-2.0).
 - LGPD: desfoque de rostos e placas, sem áudio, consentimento.
