@@ -29,20 +29,20 @@ from dataclasses import dataclass, field
 
 # finalidade: plantio | manejo_risco | pendente
 CLASSIFICACAO_7 = {
-    "pitangueira": ("plantio", "nativa fruto pequeno; CPFL 4.2.2 praças/"
-                    "parques 10 m — plantio com porte/espaço, não sob rede"),
-    "mangueira": ("manejo_risco", "Portaria SP 05/02 item 1.2.5 não plantar "
-                  "em passeios; CPFL 4.2.2 praças/parques 12 m"),
-    "abacateiro": ("manejo_risco", "Portaria SP 05/02 item 1.2.5 não plantar "
-                   "em passeios (Persea americana)"),
-    "roma": ("plantio", "CPFL 4.2.1 lado oposto à rede, exótica, 5 m; "
-             "frutífera comestível exige projeto específico (SP 1.3)"),
-    "amoreira": ("manejo_risco", "CPFL 4.2.3 exótica invasora, evitar em "
-                 "passeio/rede, 9 m"),
-    "goiabeira": ("manejo_risco", "CPFL 4.2.3 exótica invasora, evitar em "
-                  "passeio/rede, 7 m"),
-    "mamoeiro": ("pendente", "ausente do guia CPFL e da Portaria SP "
-                 "consultados; não presumir"),
+    "pitangueira": ("plantio", ("nativa fruto pequeno; CPFL 4.2.2 praças/"
+                    "parques 10 m — plantio com porte/espaço, não sob rede")),
+    "mangueira": ("manejo_risco", ("Portaria SP 05/02 item 1.2.5 não plantar "
+                  "em passeios; CPFL 4.2.2 praças/parques 12 m")),
+    "abacateiro": ("manejo_risco", ("Portaria SP 05/02 item 1.2.5 não plantar "
+                   "em passeios (Persea americana)")),
+    "roma": ("plantio", ("CPFL 4.2.1 lado oposto à rede, exótica, 5 m; "
+             "frutífera comestível exige projeto específico (SP 1.3)")),
+    "amoreira": ("manejo_risco", ("CPFL 4.2.3 exótica invasora, evitar em "
+                 "passeio/rede, 9 m")),
+    "goiabeira": ("manejo_risco", ("CPFL 4.2.3 exótica invasora, evitar em "
+                  "passeio/rede, 7 m")),
+    "mamoeiro": ("pendente", ("ausente do guia CPFL e da Portaria SP "
+                 "consultados; não presumir")),
 }
 # 11 oportunistas: mesma classificação só quando aparecerem, com fonte.
 OPORTUNISTAS_PENDENTES = (
