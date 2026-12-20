@@ -36,3 +36,30 @@ UFPR-ALPR/RodoSol (placa de veículo, fora de escopo).
 ## Gap declarado
 Dano brasileiro real vem da rota + confirmação cidadã. Sem promessa de acurácia
 antes de held-out real. Igual a frutíferas/saúde: gap com plano, não placeholder.
+
+## Indices, cota e alternativos R7 (20/12/2026)
+- ID de catalogo != indice de treino: modulo `modelo_indices.py` + manifesto
+  `docs/f1/manifesto_modelo_f12.json` pareando data.yaml (SHA256) com
+  best.pt/ONNX/TFLite. Atual (F1.2, 13): 0 arbusto, 1 arvore_pequena,
+  2 arvore_media, 3 arvore_grande, 4 arvore_muito_grande, 5 arvore_caida,
+  6 galhos_fios, 7 poste_caido, 8 lixo_irregular, 9 mato_alto,
+  10 entulho_construcao, 11 buraco_asfalto, 12 fumaca_incendio (o data.yaml
+  original de 14 tinha placa_danificada no 9; exclusao+remapeamento foi
+  pre-treino e fica congelado/declarado). Proximo: append 13
+  placa_sinalizacao (310). Remapeamento silencioso proibido por validador.
+- 311/312 classificacao_recorte validados em codigo: nunca detector, so 310
+  detecta; placa_integra = hard negative do E2 (indices locais E2: 0 dano,
+  1 integra).
+- Cota nomeada: Roboflow, `foreign_export_weekly_limit_exceeded` — workspace
+  com <30 dias limitado a 20 exports/semana de outros workspaces. Retry-After
+  registrado 177.597 s em 20/12/2026; "~22/12 a noite" e ESTIMATIVA derivada
+  desse Retry-After, nao verificada (hora exata da tentativa nao registrada).
+- R7 alternativos: (a) projetos/brazilian-traffic-signs — API 20/12/2026:
+  MIT e 657 imgs (diverge de ~3.013/CC BY citado), versoes 1-3; export 429
+  mesma cota. (b) Zenodo Basic Traffic Sign Detection Dataset
+  (DOI 10.5281/zenodo.17900512) CC BY 4.0 no deposito: BAIXADO, 2.265 imgs,
+  6 classes de regulamentacao, SHA256
+  0341380081427670ea26f97c2d567ed51747075fff8a569b04b163f86badcabb;
+  derivado de 4 datasets Roboflow + augmentation, licencas upstream nao
+  verificadas = risco de proveniencia; uso E1 so apos revisao.
+  BTSW fora, BRTSD encerrado, Placas BR candidato pos-cota.

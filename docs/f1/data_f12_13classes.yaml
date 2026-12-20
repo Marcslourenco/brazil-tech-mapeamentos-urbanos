@@ -1,0 +1,18 @@
+path: .
+train: images/train
+val: images/val
+nc: 13
+names:
+  0: arbusto
+  1: arvore_pequena
+  2: arvore_media
+  3: arvore_grande
+  4: arvore_muito_grande
+  5: arvore_caida
+  6: galhos_fios
+  7: poste_caido
+  8: lixo_irregular
+  9: mato_alto
+  10: entulho_construcao
+  11: buraco_asfalto
+  12: fumaca_incendio

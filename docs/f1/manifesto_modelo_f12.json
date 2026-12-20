@@ -1,0 +1,36 @@
+{
+ "indices_detector": [
+  "arbusto",
+  "arvore_pequena",
+  "arvore_media",
+  "arvore_grande",
+  "arvore_muito_grande",
+  "arvore_caida",
+  "galhos_fios",
+  "poste_caido",
+  "lixo_irregular",
+  "mato_alto",
+  "entulho_construcao",
+  "buraco_asfalto",
+  "fumaca_incendio"
+ ],
+ "indices_recorte": {
+  "placa_e2": [
+   "placa_dano",
+   "placa_integra"
+  ],
+  "saude_arvore": [
+   "saude_boa",
+   "saude_media",
+   "saude_ruim",
+   "cortada_sem_replantio"
+  ]
+ },
+ "sha256_data_yaml": "f6a41d35c96baa1257c7bf684bd56f002ba04351840bf1b9028d9c5354ca2882",
+ "sha256_pesos": {
+  "best.onnx": "b147b8ff5ef78e1dd46fec54139d547eea775800a3d262a88da3ba31941f8e49",
+  "best.pt": "7ec9adfb687735fedae7bbcb3c7d03997b41799bbf741606ac108277b9d52df0",
+  "best.tflite": "8f210c70612233e2a1c189e9b548746088470219f4a50c1cee909a6b60479f64"
+ },
+ "versao": 1
+}
