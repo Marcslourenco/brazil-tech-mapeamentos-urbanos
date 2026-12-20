@@ -20,8 +20,8 @@ def _dados() -> dict:
 def test_taxonomy_yaml_da_raiz_e_valida():
     tax = carregar(RAIZ / "taxonomy.yaml")
     assert tax.versao >= 1
-    # 31 baseline + 4 saúde + 5 drenagem fora do baseline (ADENDO 7).
-    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 40
+    # 31 baseline -1 placa aposentada +2 E1/E2 extra + 4 saúde + 5 drenagem (v4).
+    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 42
     assert len(tax.reservados) == RESERVADOS_ESPERADOS == 6
     for grupo, esperado in GRUPOS_ESPERADOS.items():
         assert len(tax.por_grupo(grupo)) == esperado
@@ -30,7 +30,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
 
 def test_ids_canonicos_unicos_e_consultaveis():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 46
+    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 48
     assert tax.por_id("arbusto").codigo == 101
     assert tax.por_id("mangueira").grupo == "frutiferas"
     assert tax.por_id("buraco_asfalto").segmentacao is True
@@ -86,4 +86,18 @@ def test_faixas_altura_dos_portes_adendo3():
     dados = _dados()
     del dados["grupos"]["arvores_urbanas"]["classes"][0]["altura_faixa_m"]
     with pytest.raises(ValueError, match="altura_faixa_m"):
+        validar(dados)
+
+
+def test_placa_dois_estagios_e_305_aposentado():
+    tax = carregar(RAIZ / "taxonomy.yaml")
+    assert tax.por_codigo(310).id == "placa_sinalizacao"
+    assert tax.por_id("placa_sinalizacao").tarefa == "deteccao"
+    assert tax.por_id("placa_dano").tarefa == "classificacao_recorte"
+    assert tax.por_id("placa_integra").codigo == 312
+    with pytest.raises(KeyError):
+        tax.por_id("placa_danificada")
+    dados = _dados()
+    dados["grupos"]["problemas_urbanos"]["classes"][0]["codigo"] = 305
+    with pytest.raises(ValueError, match="aposentado"):
         validar(dados)

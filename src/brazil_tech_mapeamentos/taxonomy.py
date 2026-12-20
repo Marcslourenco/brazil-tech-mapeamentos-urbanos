@@ -16,12 +16,14 @@ import yaml
 GRUPOS_ESPERADOS: dict[str, int] = {
     "arvores_urbanas": 5,
     "frutiferas": 17,
-    "problemas_urbanos": 9,
+    "problemas_urbanos": 11,
     "saude_arvore": 4,
     "drenagem_infraestrutura": 5,
 }
 RESERVADOS_ESPERADOS = 6
 CODIGOS_ANULADOS = frozenset(range(907, 912))  # ADENDO 7: proposta anulada
+CODIGOS_APOSENTADOS = frozenset({305})  # 20/12/2026: placa_danificada rejeitada em lote; nunca reutilizar
+IDS_APOSENTADOS = frozenset({"placa_danificada"})
 TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})
 ALERTAS_VALIDOS = frozenset({"critico", "normal", "nenhum"})
 
@@ -100,6 +102,8 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
         raise TypeError(f"taxonomy.yaml: classe sem código válido: {item!r}")
     if codigo in CODIGOS_ANULADOS:
         raise ValueError(f"taxonomy.yaml: código anulado (ADENDO 7): {codigo!r}")
+    if codigo in CODIGOS_APOSENTADOS or classe_id in IDS_APOSENTADOS:
+        raise ValueError(f"taxonomy.yaml: id/código aposentado: {classe_id!r}/{codigo!r}")
     if codigo in codigos:
         raise ValueError(f"taxonomy.yaml: código duplicado: {codigo!r}")
     if not nome or not isinstance(nome, str):

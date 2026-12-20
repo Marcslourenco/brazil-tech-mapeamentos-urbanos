@@ -7,8 +7,8 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 3
-data: 2026-12-19
+versao: 4
+data: 2026-12-20
 
 grupos:
   arvores_urbanas:
@@ -67,7 +67,7 @@ grupos:
       - { id: tamarindo,      codigo: 217, nome: Tamarindo,      tarefa: deteccao, alerta: nenhum }
 
   problemas_urbanos:
-    descricao: "Problemas urbanos (9). Classes irregulares são segmentação (máscara + área m² + severidade), conforme ADENDO 2 B2(d)"
+    descricao: "Problemas urbanos (11, v4 20/12/2026: placa em 2 estagios E1 deteccao 310 + E2 classificacao_recorte 311/312; codigo 305 placa_danificada APOSENTADO, nunca reutilizar). Classes irregulares são segmentação (máscara + área m² + severidade), conforme ADENDO 2 B2(d)"
     classes:
       - id: arvore_caida
         codigo: 301
@@ -88,11 +88,6 @@ grupos:
         codigo: 304
         nome: Lixo irregular
         tarefa: segmentacao
-        alerta: normal
-      - id: placa_danificada
-        codigo: 305
-        nome: Placa danificada
-        tarefa: deteccao
         alerta: normal
       - id: mato_alto
         codigo: 306
@@ -115,6 +110,24 @@ grupos:
         nome: Fumaça / incêndio
         tarefa: deteccao
         alerta: critico
+      - id: placa_sinalizacao
+        codigo: 310
+        nome: Placa de sinalização (E1 detecção)
+        tarefa: deteccao
+        alerta: nenhum
+        observacao: "E1: detectar placa brasileira (bbox). Fora do baseline atual; treino só com licença registrada + revisão"
+      - id: placa_dano
+        codigo: 311
+        nome: Placa com dano (E2 recorte)
+        tarefa: classificacao_recorte
+        alerta: normal
+        observacao: "E2: classificar dano no recorte E1; dado brasileiro real da rota + confirmação cidadã (gap declarado)"
+      - id: placa_integra
+        codigo: 312
+        nome: Placa íntegra (E2 recorte)
+        tarefa: classificacao_recorte
+        alerta: nenhum
+        observacao: "E2 negativo/hard negative; placas brasileiras saudáveis licenciadas"
 
   saude_arvore:
     descricao: "Saúde da árvore — 2º estágio, classificador sobre recorte da árvore detectada"
