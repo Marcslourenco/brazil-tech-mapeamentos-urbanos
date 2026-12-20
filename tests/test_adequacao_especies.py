@@ -1,6 +1,9 @@
 from brazil_tech_mapeamentos.adequacao_especies import (
-    CLASSIFICACAO_7, CONFIG_JAU_ADEQUACAO, indicador_risco_composto,
-    lista_substituicao_utility)
+    CLASSIFICACAO_7,
+    CONFIG_JAU_ADEQUACAO,
+    indicador_risco_composto,
+    lista_substituicao_utility,
+)
 
 
 def test_sete_classificadas_mamoeiro_pendente():
