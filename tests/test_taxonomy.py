@@ -21,7 +21,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
     tax = carregar(RAIZ / "taxonomy.yaml")
     assert tax.versao >= 1
     # 31 baseline -1 placa aposentada +2 E1/E2 extra + 4 saúde + 5 drenagem (v4).
-    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 42
+    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 43
     assert len(tax.reservados) == RESERVADOS_ESPERADOS == 6
     for grupo, esperado in GRUPOS_ESPERADOS.items():
         assert len(tax.por_grupo(grupo)) == esperado
@@ -30,7 +30,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
 
 def test_ids_canonicos_unicos_e_consultaveis():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 48
+    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 49
     assert tax.por_id("arbusto").codigo == 101
     assert tax.por_id("mangueira").grupo == "frutiferas"
     assert tax.por_id("buraco_asfalto").segmentacao is True
@@ -101,3 +101,16 @@ def test_placa_dois_estagios_e_305_aposentado():
     dados["grupos"]["problemas_urbanos"]["classes"][0]["codigo"] = 305
     with pytest.raises(ValueError, match="aposentado"):
         validar(dados)
+
+
+def test_frutiferas_alvo_mvp_7_e_oportunistas_11():
+    tax = carregar(RAIZ / "taxonomy.yaml")
+    frut = tax.por_grupo("frutiferas")
+    alvo = {c.id: c.codigo for c in frut if c.escopo_mvp == "alvo"}
+    assert alvo == {"amoreira": 202, "goiabeira": 207, "mamoeiro": 211,
+                    "mangueira": 212, "pitangueira": 215, "roma": 216, "abacateiro": 218}
+    assert sum(c.escopo_mvp == "oportunista" for c in frut) == 11
+    ab = tax.por_id("abacateiro")
+    assert (ab.nome_cientifico, ab.familia) == ("Persea americana", "Lauraceae")
+    assert all(c.nome_cientifico and c.familia and c.origem for c in frut if c.escopo_mvp == "alvo")
+    assert "Rubus" in tax.por_id("amoreira").observacao

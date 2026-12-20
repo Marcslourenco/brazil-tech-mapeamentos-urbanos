@@ -15,7 +15,7 @@ import yaml
 
 GRUPOS_ESPERADOS: dict[str, int] = {
     "arvores_urbanas": 5,
-    "frutiferas": 17,
+    "frutiferas": 18,  # 17 originais + abacateiro 218 (alvo MVP=7)
     "problemas_urbanos": 11,
     "saude_arvore": 4,
     "drenagem_infraestrutura": 5,
@@ -26,6 +26,8 @@ CODIGOS_APOSENTADOS = frozenset({305})  # 20/12/2026: placa_danificada rejeitada
 IDS_APOSENTADOS = frozenset({"placa_danificada"})
 TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})
 ALERTAS_VALIDOS = frozenset({"critico", "normal", "nenhum"})
+ESCOPOS_MVP_VALIDOS = frozenset({"alvo", "oportunista"})
+FRUTIFERAS_ALVO_MVP = frozenset({"amoreira", "goiabeira", "mamoeiro", "mangueira", "pitangueira", "roma", "abacateiro"})
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,11 @@ class Classe:
     observacao: str = ""
     altura_faixa_min_m: float | None = None
     altura_faixa_max_m: float | None = None
+    escopo_mvp: str = ""
+    nome_cientifico: str = ""
+    familia: str = ""
+    origem: str = ""
+    porte_tipico: str = ""
 
     @property
     def categoria(self) -> str:
@@ -119,6 +126,14 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
             raise ValueError(
                 f"taxonomy.yaml: alerta desconhecido em {classe_id!r}: {alerta!r}"
             )
+    escopo_mvp = str(item.get("escopo_mvp", ""))
+    if grupo == "frutiferas":
+        if escopo_mvp not in ESCOPOS_MVP_VALIDOS:
+            raise ValueError(f"taxonomy.yaml: escopo_mvp invalido em {classe_id!r}")
+        if escopo_mvp == "alvo" and classe_id not in FRUTIFERAS_ALVO_MVP:
+            raise ValueError(f"taxonomy.yaml: frutifera alvo fora das 7: {classe_id!r}")
+        if escopo_mvp == "alvo" and not all(item.get(k) for k in ("nome_cientifico", "familia", "origem")):
+            raise ValueError(f"taxonomy.yaml: alvo sem metadado cientifico/familia/origem: {classe_id!r}")
     ids.add(classe_id)
     codigos.add(codigo)
     faixa = item.get("altura_faixa_m")
@@ -146,6 +161,11 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
         observacao=str(item.get("observacao", "")),
         altura_faixa_min_m=faixa_min,
         altura_faixa_max_m=faixa_max,
+        escopo_mvp=escopo_mvp,
+        nome_cientifico=str(item.get("nome_cientifico", "")),
+        familia=str(item.get("familia", "")),
+        origem=str(item.get("origem", "")),
+        porte_tipico=str(item.get("porte_tipico", "")),
     )
 
 

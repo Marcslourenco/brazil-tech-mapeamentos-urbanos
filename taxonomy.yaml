@@ -7,7 +7,7 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 4
+versao: 5
 data: 2026-12-20
 
 grupos:
@@ -46,25 +46,92 @@ grupos:
         altura_faixa_m: { min: 8.0, max: null }
 
   frutiferas:
-    descricao: "Espécies frutíferas (17, ordem alfabética). Identificação em veículo em movimento é difícil: meta gradual por classe, sem prometer acurácia sem evidência"
+    descricao: "Decisao 20/12/2026: alvo MVP reduzido de 17 para 7 (6 existentes + abacateiro 218 novo, sem reutilizar ID); outras 11 OPORTUNISTAS, IDs estaveis, sem meta de acuracia, so com evidencia na rota. Busca externa/GigaDB/ampliacao iNaturalist CANCELADAS; 560 iNat so pre-treino/sinal auxiliar. Caminho unico: rota video -> keyframes -> SAM/YOLOE propoem -> revisao contratante -> treino. Alvo tambem alimenta portes: pitanga/goiaba/roma pequenas, amora media, manga/abacate grandes; mamoeiro priorizar (visual distinto)."
     classes:
-      - { id: acerola,        codigo: 201, nome: Acerola,        tarefa: deteccao, alerta: nenhum }
-      - { id: amoreira,       codigo: 202, nome: Amoreira,       tarefa: deteccao, alerta: nenhum }
-      - { id: bananeira,      codigo: 203, nome: Bananeira,      tarefa: deteccao, alerta: nenhum }
-      - { id: carambola,      codigo: 204, nome: Carambola,      tarefa: deteccao, alerta: nenhum }
-      - { id: coqueiro,       codigo: 205, nome: Coqueiro,       tarefa: deteccao, alerta: nenhum }
-      - { id: fruta_do_conde, codigo: 206, nome: Fruta-do-conde, tarefa: deteccao, alerta: nenhum }
-      - { id: goiabeira,      codigo: 207, nome: Goiabeira,      tarefa: deteccao, alerta: nenhum }
-      - { id: jaqueira,       codigo: 208, nome: Jaqueira,       tarefa: deteccao, alerta: nenhum }
-      - { id: laranjeira,     codigo: 209, nome: Laranjeira,     tarefa: deteccao, alerta: nenhum }
-      - { id: limoeiro,       codigo: 210, nome: Limoeiro,       tarefa: deteccao, alerta: nenhum }
-      - { id: mamoeiro,       codigo: 211, nome: Mamoeiro,       tarefa: deteccao, alerta: nenhum }
-      - { id: mangueira,      codigo: 212, nome: Mangueira,      tarefa: deteccao, alerta: nenhum }
-      - { id: maracujazeiro,  codigo: 213, nome: Maracujazeiro,  tarefa: deteccao, alerta: nenhum }
-      - { id: pessegueiro,    codigo: 214, nome: Pessegueiro,    tarefa: deteccao, alerta: nenhum }
-      - { id: pitangueira,    codigo: 215, nome: Pitangueira,    tarefa: deteccao, alerta: nenhum }
-      - { id: roma,           codigo: 216, nome: Romã,           tarefa: deteccao, alerta: nenhum }
-      - { id: tamarindo,      codigo: 217, nome: Tamarindo,      tarefa: deteccao, alerta: nenhum }
+      - { id: acerola, codigo: 201, nome: Acerola, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - id: amoreira
+        codigo: 202
+        nome: Amoreira
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Morus nigra / Morus alba"
+        familia: Moraceae
+        origem: exotica
+        porte_tipico: media
+        observacao: "ARMADILHA: amora de arvore e Morus nigra/alba; amora-preta de arbusto e Rubus, nao confundir na rotulagem"
+      - { id: bananeira, codigo: 203, nome: Bananeira, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: carambola, codigo: 204, nome: Carambola, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: coqueiro, codigo: 205, nome: Coqueiro, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: fruta_do_conde, codigo: 206, nome: Fruta-do-conde, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - id: goiabeira
+        codigo: 207
+        nome: Goiabeira
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Psidium guajava"
+        familia: Myrtaceae
+        origem: exotica
+        porte_tipico: pequena
+      - { id: jaqueira, codigo: 208, nome: Jaqueira, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: laranjeira, codigo: 209, nome: Laranjeira, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: limoeiro, codigo: 210, nome: Limoeiro, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - id: mamoeiro
+        codigo: 211
+        nome: Mamoeiro
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Carica papaya"
+        familia: Caricaceae
+        origem: exotica
+        porte_tipico: pequena
+        observacao: "Priorizar: visualmente distinto"
+      - id: mangueira
+        codigo: 212
+        nome: Mangueira
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Mangifera indica"
+        familia: Anacardiaceae
+        origem: exotica
+        porte_tipico: grande
+      - { id: maracujazeiro, codigo: 213, nome: Maracujazeiro, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - { id: pessegueiro, codigo: 214, nome: Pessegueiro, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - id: pitangueira
+        codigo: 215
+        nome: Pitangueira
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Eugenia uniflora"
+        familia: Myrtaceae
+        origem: nativa
+        porte_tipico: pequena
+      - id: roma
+        codigo: 216
+        nome: Romã
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Punica granatum"
+        familia: Lythraceae
+        origem: exotica
+        porte_tipico: pequena
+      - { id: tamarindo, codigo: 217, nome: Tamarindo, tarefa: deteccao, alerta: nenhum, escopo_mvp: oportunista }
+      - id: abacateiro
+        codigo: 218
+        nome: Abacateiro
+        tarefa: deteccao
+        alerta: nenhum
+        escopo_mvp: alvo
+        nome_cientifico: "Persea americana"
+        familia: Lauraceae
+        origem: exotica
+        porte_tipico: grande
+        observacao: "Novo 20/12/2026, codigo 218 livre, sem reutilizar ID; reducao 17->7 alvo, nao expansao de meta"
 
   problemas_urbanos:
     descricao: "Problemas urbanos (11, v4 20/12/2026: placa em 2 estagios E1 deteccao 310 + E2 classificacao_recorte 311/312; codigo 305 placa_danificada APOSENTADO, nunca reutilizar). Classes irregulares são segmentação (máscara + área m² + severidade), conforme ADENDO 2 B2(d)"

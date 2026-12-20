@@ -8,7 +8,7 @@ button{padding:12px 20px}</style></head><body>
 Vai para fila de revisão humana; não entra em treino sem aprovação.</p>
 <form id="f">
 <label>Foto <input type="file" accept="image/*" capture="environment" required></label>
-<label>Espécie (17 do catálogo) <select id="esp" required></select></label>
+<label>Espécie (7 alvo MVP + 11 oportunistas) <select id="esp" required></select></label>
 <label>Latitude <input id="lat" required inputmode="decimal"></label>
 <label>Longitude <input id="lon" required inputmode="decimal"></label>
 <button type="button" onclick="navigator.geolocation.getCurrentPosition(p=>{lat.value=p.coords.latitude;lon.value=p.coords.longitude})">Usar meu GPS</button>
@@ -17,7 +17,7 @@ para mapeamento urbano, sem identificação de pessoas/placas (desfoque aplicado
 <button>Enviar para revisão</button></form>
 <pre id="out"></pre>
 <script>
-const ESPECIES=["acerola","amoreira","bananeira","carambola","coqueiro","fruta_do_conde","goiabeira","jaqueira","laranjeira","limoeiro","mamoeiro","mangueira","maracujazeiro","pessegueiro","pitangueira","roma","tamarindo"];
+const ESPECIES=["acerola","amoreira","bananeira","carambola","coqueiro","fruta_do_conde","goiabeira","jaqueira","laranjeira","limoeiro","mamoeiro","mangueira","maracujazeiro","pessegueiro","pitangueira","roma","tamarindo","abacateiro"];
 ESPECIES.forEach(e=>esp.add(new Option(e,e)));
 f.onsubmit=e=>{e.preventDefault();
  const reg={origem:"confirmado_por_cidadao",classe_id:esp.value,lat:+lat.value,lon:+lon.value,
