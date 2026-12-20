@@ -7,7 +7,7 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 5
+versao: 6
 data: 2026-12-20
 
 grupos:
@@ -246,3 +246,9 @@ reservados:
   - { id: ciclovia,         codigo: 904, nome: Ciclovia }
   - { id: nascente,         codigo: 905, nome: Nascente }
   - { id: mata_ciliar,      codigo: 906, nome: Mata ciliar }
+
+# Campo posicao (20/12/2026): atributo por arvore/deteccao, nao classe.
+# Dois denominadores nunca misturados: so-calcada (Fatec UDP 01,
+# 1.870/34km/2.107 so-calcada) vs calcada+canteiro_central (IBGE
+# Entorno). praca/outra_area_publica fora dos dois; ausente=PENDENTE.
+posicoes: [calcada, canteiro_central, praca, outra_area_publica]

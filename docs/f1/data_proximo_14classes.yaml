@@ -1,0 +1,51 @@
+# data.yaml versionado v2 — mapa codigo<->indice embutido
+# ID de catalogo != indice de treino; remapeamento silencioso proibido
+path: .
+train: images/train
+val: images/val
+nc: 14
+names:
+  0: arbusto  # codigo 101
+  1: arvore_pequena  # codigo 102
+  2: arvore_media  # codigo 103
+  3: arvore_grande  # codigo 104
+  4: arvore_muito_grande  # codigo 105
+  5: arvore_caida  # codigo 301
+  6: galhos_fios  # codigo 302
+  7: poste_caido  # codigo 303
+  8: lixo_irregular  # codigo 304
+  9: mato_alto  # codigo 306
+  10: entulho_construcao  # codigo 307
+  11: buraco_asfalto  # codigo 308
+  12: fumaca_incendio  # codigo 309
+  13: placa_sinalizacao  # codigo 310
+mapa_codigo_catalogo:  # indice_treino: codigo_catalogo
+  0: 101
+  1: 102
+  2: 103
+  3: 104
+  4: 105
+  5: 301
+  6: 302
+  7: 303
+  8: 304
+  9: 306
+  10: 307
+  11: 308
+  12: 309
+  13: 310
+mapa_id_catalogo:  # codigo_catalogo: id
+  101: arbusto
+  102: arvore_pequena
+  103: arvore_media
+  104: arvore_grande
+  105: arvore_muito_grande
+  301: arvore_caida
+  302: galhos_fios
+  303: poste_caido
+  304: lixo_irregular
+  306: mato_alto
+  307: entulho_construcao
+  308: buraco_asfalto
+  309: fumaca_incendio
+  310: placa_sinalizacao

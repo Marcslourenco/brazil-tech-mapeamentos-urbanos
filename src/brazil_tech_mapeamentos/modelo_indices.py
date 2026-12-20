@@ -83,3 +83,33 @@ def validar_evolucao(anterior: tuple[str, ...], novo: tuple[str, ...]) -> None:
             "remapeamento silencioso proibido: indices existentes mudaram; "
             "classe nova entra no fim ou declara-se nova versao maior"
         )
+
+
+def mapa_codigo_indice(indices: tuple[str, ...], tax: Taxonomia) -> dict[int, int]:
+    """Mapa indice de treino -> codigo de catalogo (ex.: 13 -> 310)."""
+    validar_indices(indices, tax)
+    return {i: tax.por_id(c).codigo for i, c in enumerate(indices)}
+
+
+def gerar_data_yaml(indices: tuple[str, ...], tax: Taxonomia,
+                    versao: int) -> str:
+    """data.yaml versionado COM o mapa codigo<->indice gravado no arquivo.
+
+    Alem de `names` (indice: id), grava `mapa_codigo_catalogo`
+    (indice: codigo) e `mapa_id_catalogo` (codigo: id). Nao e so a lista:
+    quem le o YAML ve 13: 310 sem consultar outro arquivo. O data.yaml
+    do modelo atual (F1.2, hash pareado no manifesto) NAO e reescrito.
+    """
+    mapa = mapa_codigo_indice(indices, tax)
+    linhas = [
+        f"# data.yaml versionado v{versao} — mapa codigo<->indice embutido",
+        "# ID de catalogo != indice de treino; remapeamento silencioso proibido",
+        "path: .", "train: images/train", "val: images/val",
+        f"nc: {len(indices)}", "names:",
+    ]
+    linhas += [f"  {i}: {c}  # codigo {mapa[i]}" for i, c in enumerate(indices)]
+    linhas.append("mapa_codigo_catalogo:  # indice_treino: codigo_catalogo")
+    linhas += [f"  {i}: {mapa[i]}" for i in range(len(indices))]
+    linhas.append("mapa_id_catalogo:  # codigo_catalogo: id")
+    linhas += [f"  {mapa[i]}: {c}" for i, c in enumerate(indices)]
+    return "\n".join(linhas) + "\n"

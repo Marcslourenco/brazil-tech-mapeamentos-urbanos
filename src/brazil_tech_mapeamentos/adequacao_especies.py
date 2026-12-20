@@ -109,3 +109,56 @@ def lista_substituicao_utility(registros: list[dict],
                           "acao": "lista_substituicao_preventiva",
                           "claim": "triagem; revisão humana antes de claim"})
     return saida
+
+
+# Biodiversidade: HIPOTESE registrada, nao fato. Censo Fatec UDP 01:
+# 64% dos individuos de especies exoticas; reseda+alfeneiro =
+# 764/1.870 = 40,9%. Mecanismo em literatura (recursos florais/
+# frutiferos para fauna em nativas indicadas), mas SEM levantamento
+# de aves/polinizadores em Jau: causalidade NAO afirmada. Indicador
+# de nativas frutiferas por face = POS-MVP (depende de ID de especie).
+BIODIVERSIDADE_HIPOTESE = {
+    "status": "HIPOTESE",
+    "exoticas_pct_individuos": 64,
+    "reseda_alfeneiro": "764/1870 = 40,9%",
+    "causalidade": "NAO afirmada sem levantamento de fauna em Jau",
+    "indicador_nativas_frutiferas_face": "POS-MVP",
+    # Ressalva do artigo: origem por especie soma 120 vs 118 declarado;
+    # registrar a divergencia ao citar, nao propagar nenhum dos dois
+    # como exato sem a ressalva.
+    "ressalva_origem": "soma 120 vs 118 especies declarado (divergencia)",
+}
+# Convergencia de plantio: nativas de fruto pequeno. Goiaba consta
+# manejo_risco na classificacao das 7 (CPFL 4.2.3 invasora) — a
+# convergencia abaixo e direcao declarada do contratante, nao
+# recomendacao automatica; nunca manga/abacate em calcada.
+PLANTIO_NATIVAS_FRUTO_PEQUENO = {
+    "mvp": ("pitanga", "goiaba"),
+    "pos_mvp": ("jabuticaba", "araca", "uvaia"),  # mirtaceas
+    "nunca_calcada": ("mangueira", "abacateiro"),
+}
+
+
+def risco_por_posicao(especie: str, posicao: str | None) -> dict:
+    """Posicao muda a classe de risco, nao so a contagem.
+
+    Manga/abacate (fruto grande): calcada = risco pedestre;
+    canteiro_central = risco pedestre menor, mas fruto em pista =
+    risco de derrapagem. Sem posicao = PENDENTE.
+    """
+    if posicao is None:
+        return {"especie": especie, "posicao": None,
+                "classe_risco": "PENDENTE"}
+    if especie in ("mangueira", "abacateiro"):
+        classe = {
+            "calcada": "risco_pedestre_queda_fruto",
+            "canteiro_central": "risco_derrapagem_fruto_em_pista",
+            "praca": "manejo_risco_area_publica",
+            "outra_area_publica": "manejo_risco_area_publica",
+        }.get(posicao)
+        if classe is None:
+            raise ValueError(f"posicao desconhecida: {posicao!r}")
+        return {"especie": especie, "posicao": posicao,
+                "classe_risco": classe}
+    return {"especie": especie, "posicao": posicao,
+            "classe_risco": "sem_risco_fruto_grande_declarado"}

@@ -20,6 +20,15 @@ TIPOS_EVENTO = frozenset(
     {"novo", "caido", "removido", "podado", "resolvido", "persistente"}
 )
 BANDAS_IBGE = ("0", "1-2", "3-4", ">=5")
+# Posicao da arvore/deteccao (20/12/2026). Dois denominadores, NUNCA
+# misturados: so-calcada (comparavel ao censo Fatec UDP 01, que contou
+# apenas calcadas: alvo 1.870 arvores / 34 por km / deficit 2.107 e
+# SO-CALCADA, exclui canteiro) e calcada+canteiro_central (comparavel
+# ao IBGE Entorno, face de quadra + canteiro central). praca e
+# outra_area_publica ficam fora dos dois. Sem posicao = PENDENTE,
+# nao entra em nenhum denominador.
+POSICOES = frozenset(
+    {"calcada", "canteiro_central", "praca", "outra_area_publica"})
 
 
 def banda_ibge(contagem_face: int) -> str:
@@ -61,6 +70,7 @@ class RegistroEvento:
     ultima_passada: str | None = None  # ISO 8601 (data ou datetime)
     gps_precisao_m: float | None = None
     contagem_face: int | None = None  # árvores na face, para banda_ibge
+    posicao: str | None = None  # POSICOES; None = PENDENTE
     # Risco hídrico como contexto (ADENDO 5+6 Bloco 4.1): NULO sem fonte
     # oficial (mapa_oficial/registro_cidadao); nunca inferir risco.
     area_risco_inundacao: bool | None = None
@@ -102,6 +112,8 @@ class RegistroEvento:
             datetime.fromisoformat(self.ultima_passada)  # valida ISO 8601
         if self.contagem_face is not None:
             banda_ibge(self.contagem_face)  # valida >= 0
+        if self.posicao is not None and self.posicao not in POSICOES:
+            raise ValueError(f"posicao desconhecida: {self.posicao!r}")
         if self.area_risco_inundacao is not None and not self.fonte_do_dado:
             raise ValueError("area_risco_inundacao exige fonte_do_dado")
         if self.fonte_do_dado is not None and self.fonte_do_dado not in (
@@ -147,7 +159,8 @@ def export_csv(registros: list[RegistroEvento],
         "altura_estimada_m", "altura_incerteza_m", "inclinacao_graus",
         "inclinacao_incerteza_graus", "dap_cm", "volume_copa_m3",
         "cod_municipio_ibge", "setor_censitario", "face_quadra",
-        "ultima_passada", "gps_precisao_m", "contagem_face", "banda_ibge",
+        "ultima_passada", "gps_precisao_m", "contagem_face", "posicao",
+        "banda_ibge",
         "banda_ibge_ge3",
         "idade_dado_dias", "area_risco_inundacao",
         "historico_alagamento", "fonte_do_dado", "data_fonte",
@@ -182,3 +195,31 @@ def classificar_freshness(faces: list[dict], limiar_dias: int = 90,
             item["freshness"] = "atual" if idade <= limiar_dias else "envelhecido"
         resultado.append(item)
     return resultado
+
+
+def denominadores_posicao(registros: list[RegistroEvento]) -> dict:
+    """Dois denominadores separados; nunca somar/misturar.
+
+    so_calcada: comparavel ao censo Fatec UDP 01 (1.870/34 km/2.107,
+    so calcada, exclui canteiro). calcada_canteiro: comparavel ao IBGE
+    Entorno (face + canteiro central). praca/outra_area_publica fora
+    dos dois; sem posicao = PENDENTE fora dos dois.
+    """
+    cont = {p: 0 for p in sorted(POSICOES)}
+    sem = 0
+    for r in registros:
+        r.validar()
+        if r.posicao is None:
+            sem += 1
+        else:
+            cont[r.posicao] += 1
+    return {
+        "por_posicao": cont,
+        "sem_posicao_pendente": sem,
+        "denominador_so_calcada_fatec": cont["calcada"],
+        "denominador_calcada_canteiro_ibge": (
+            cont["calcada"] + cont["canteiro_central"]),
+        "fora_dos_dois": cont["praca"] + cont["outra_area_publica"],
+        "regra": ("nunca misturar: alvo Fatec 1870/34km/2107 e "
+                  "so-calcada; IBGE Entorno e calcada+canteiro"),
+    }
