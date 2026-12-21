@@ -191,7 +191,7 @@ def medir(obs: ObservacaoCopaFio,
           escala_m_por_px: float | None = None,
           incerteza_relativa_escala: float = 0.25,
           erro_pixel_px: float = 3.0,
-          limiares: LimiaresSeveridade = LimiaresSeveridade(),
+          limiares: LimiaresSeveridade | None = None,
           confianca_minima: float = 0.50) -> MedidaCopaFio:
     """Mede clearance aparente + severidade, aplicando o portão semântico.
 
@@ -200,6 +200,7 @@ def medir(obs: ObservacaoCopaFio,
     indeterminado — nunca estimar em silêncio.
     """
     obs.validar()
+    limiares = limiares or LimiaresSeveridade()
     limiares.validar()
     if incerteza_relativa_escala < 0 or erro_pixel_px < 0:
         raise ValueError("incertezas não podem ser negativas")

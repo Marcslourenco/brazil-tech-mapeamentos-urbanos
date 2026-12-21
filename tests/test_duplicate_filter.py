@@ -131,7 +131,7 @@ def test_chave_evento_integra_com_dedup():
 
 
 def test_timestamp_naive_e_tratado_como_utc():
-    a = det("a", quando=datetime(2026, 12, 14, 8, 0))  # naive
+    a = det("a", quando=datetime(2026, 12, 14, 8, 0))  # noqa: DTZ001
     b = det("b", quando=T0 + timedelta(hours=1))  # aware
     assert len(filtrar_duplicados([a, b]).duplicados) == 1
 

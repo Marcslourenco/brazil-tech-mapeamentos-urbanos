@@ -104,7 +104,7 @@ def ler_srt_dashcam(caminho: Path, inicio_video: datetime | None = None) -> list
             continue
         m_dh = _RE_DATAHORA.search(bloco)
         if m_dh:
-            ts = _aware(datetime(*(int(g) for g in m_dh.groups())))
+            ts = _aware(datetime(*(int(g) for g in m_dh.groups()), tzinfo=timezone.utc))
         elif inicio_video is not None:
             desloc = timedelta(
                 hours=int(m_tempo.group(1)), minutes=int(m_tempo.group(2)),

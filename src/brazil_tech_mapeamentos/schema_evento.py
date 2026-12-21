@@ -14,7 +14,7 @@ import csv
 import io
 import json
 from dataclasses import asdict, dataclass, field
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 TIPOS_EVENTO = frozenset(
     {"novo", "caido", "removido", "podado", "resolvido", "persistente"}
@@ -96,7 +96,7 @@ class RegistroEvento:
         if not self.ultima_passada:
             return None
         passada = datetime.fromisoformat(self.ultima_passada).date()
-        return ((referencia or date.today()) - passada).days
+        return ((referencia or datetime.now(tz=timezone.utc).date()) - passada).days
 
     def validar(self) -> None:
         if not self.id_evento or not self.classe_id:
@@ -192,7 +192,7 @@ def classificar_freshness(faces: list[dict], limiar_dias: int = 90,
     árvore (ADENDO 3 C1). Cada face: dict com ao menos ultima_passada
     (ISO ou None); devolve cópias com idade_dado_dias e freshness.
     """
-    hoje = referencia or date.today()
+    hoje = referencia or datetime.now(tz=timezone.utc).date()
     resultado = []
     for face in faces:
         item = dict(face)
