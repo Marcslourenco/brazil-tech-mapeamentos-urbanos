@@ -21,7 +21,7 @@ melhor que ~2 m nos trechos amostrados.
 leitura da faixa não-asfalto entre pistas em perfil de brilho mediano de
 transectos perpendiculares e em recorte com grade de 5,53 m
 (`adendo10/figuras/*_crop_grade.png`, `*_overlay_osm.png`). Classificador de
-cor automático foi tentado e **descartado**: copa das árvores do canteiro
+cor automático foi tentado e **descartado**: copa das árvores do canteiro_central
 cobre o asfalto nas três avenidas e o perfil vira "vegetação" de ponta a
 ponta (`adendo10/medir_canteiro.py`, registro da falha).
 
@@ -37,20 +37,20 @@ Amostragem: 2 pontos por avenida, não a avenida inteira — largura pode variar
 por trecho (a João Franceschi varia de fato). **Comparação com o declarado
 pelo contratante (2–4 m):** compatível com a Dudu Ferraz (3–5 m, dentro da
 incerteza); **não** descreve a João Franceschi leste (≈9–11 m) nem
-necessariamente a Anna Claudina. Ou seja: "canteiro de 2–4 m" é propriedade
+necessariamente a Anna Claudina. Ou seja: "canteiro_central de 2–4 m" é propriedade
 de trecho, não da cidade — o schema deve guardar largura por trecho, nunca
 constante global. Fecho da medição: trena/laser em 2–3 pontos na rota de
 23/12 (protocolo C7, item 9) — aí vira VERIFICADO.
 
-**Consequência para a captura:** com canteiro de 3–5 m (Dudu), a árvore do
-canteiro está a ~10–14 m da câmera na pista adjacente e a ~17–21 m da pista
+**Consequência para a captura:** com canteiro_central de 3–5 m (Dudu), a árvore do
+canteiro_central está a ~10–14 m da câmera na pista adjacente e a ~17–21 m da pista
 oposta; com 9–11 m (João leste), até ~25 m. É essa geometria que motiva C3.
 
 ## C2. (implícito em C1/C3) Posição transversal
 
-Erro transversal de homografia/GPS é da ordem da largura do canteiro estreito
+Erro transversal de homografia/GPS é da ordem da largura do canteiro_central estreito
 (3–5 m): coordenada contínua não separa beirada de centro com segurança.
-Decisão: faixa discreta (C3), com largura do canteiro por trecho como
+Decisão: faixa discreta (C3), com largura do canteiro_central por trecho como
 metadado (C1), não como constante.
 
 ## C3. Fusão por faixas discretas — implementada e testada
@@ -89,9 +89,9 @@ velocidade média declarada, sem trânsito/sinaleiros — estimativa, não prome
 
 | opção | distância | a 25 km/h | cobre | não cobre |
 |---|---|---|---|---|
-| **A (recomendada)** centro → Dudu Ferraz → retorno residencial | 5,80 km | ~14 min | UDP 01 vizinha/grade densa sem canteiro; canteiro_central estreito (3–5 m) + drenagem (boca_lobo) na Dudu; rua sem canteiro no retorno (Paulo Botelho/Sta. Luzia/São Norberto) | arborização rala; galhos_fios forte |
-| B João Franceschi leste | 5,19 km | ~12 min | canteiro largo (9–11 m); arborização **rala** de loteamento novo; retorno residencial novo | centro/UDP 01; densa |
-| C centro/UDP 01 + Anna Claudina | 6,22 km | ~15 min | grade densa do centro (Saldanha Marinho/Marechal Bitencourt); copa sobre fiação na Anna Claudina (galhos_fios) | canteiro estreito tipo Dudu; rala |
+| **A (recomendada)** centro → Dudu Ferraz → retorno residencial | 5,80 km | ~14 min | UDP 01 vizinha/grade densa sem canteiro_central; canteiro_central estreito (3–5 m) + drenagem (boca_lobo) na Dudu; rua sem canteiro_central no retorno (Paulo Botelho/Sta. Luzia/São Norberto) | arborização rala; galhos_fios forte |
+| B João Franceschi leste | 5,19 km | ~12 min | canteiro_central largo (9–11 m); arborização **rala** de loteamento novo; retorno residencial novo | centro/UDP 01; densa |
+| C centro/UDP 01 + Anna Claudina | 6,22 km | ~15 min | grade densa do centro (Saldanha Marinho/Marechal Bitencourt); copa sobre fiação na Anna Claudina (galhos_fios) | canteiro_central estreito tipo Dudu; rala |
 
 Sequências de ruas por opção estão no HTML do mapa (geradas do roteamento).
 **Alta tensão: NÃO VERIFICADA em nenhuma opção.** O extrato OSM local não tem
@@ -101,8 +101,8 @@ visível na imagem (INDÍCIO de galhos_fios), sem afirmar tensão da rede.
 Confirmar visualmente na rota e registrar onde houver torre/poste de
 transmissão — vira dado de campo, não premissa.
 
-Recomendação: **A** na quarta (é a que junta UDP 01 vizinha + canteiro
-estreito + drenagem + rua sem canteiro num giro só); B e C ficam como segunda
+Recomendação: **A** na quarta (é a que junta UDP 01 vizinha + canteiro_central
+estreito + drenagem + rua sem canteiro_central num giro só); B e C ficam como segunda
 e terceira passadas quando houver janela, sem redesenhar.
 
 ## C6. UDP 01 georreferenciada (aproximada)
@@ -133,7 +133,7 @@ Antes de sair (5 min, parado):
    conferir fix de GPS na tela.
 3. Câmera: vídeo 1080p (ou a maior resolução estável), **sem áudio** (LGPD),
    lente limpa, celular fixo no para-brisa apontando para frente, levemente
-   para a direita (calçada direita + canteiro à esquerda no mesmo quadro).
+   para a direita (calçada direita + canteiro_central à esquerda no mesmo quadro).
 4. Foto do painel/relógio do celular no início (sincronia vídeo × GPX) e
    anotação da hora de saída.
 
@@ -149,11 +149,11 @@ Durante (~15 min, opção A):
 
 Paradas curtas permitidas (só onde estacionar é seguro e legal):
 8. Início e fim: foto do ponto de partida/chegada.
-9. **Trena do canteiro:** 2–3 pontos na Av. Dudu Ferraz (e 1 na Anna Claudina
+9. **Trena do canteiro_central:** 2–3 pontos na Av. Dudu Ferraz (e 1 na Anna Claudina
    se opção C): medir a largura do canteiro_central entre meios-fios, foto da
    trena no chão + foto do entorno com referência de rua/esquina. É o fecho
    VERIFICADO do C1.
-10. Boca_lobo visível junto ao canteiro: foto rápida com referência de
+10. Boca_lobo visível junto ao canteiro_central: foto rápida com referência de
     esquina (drenagem, sem abrir tampa, sem entrar na pista).
 
 Ao voltar:
@@ -167,7 +167,7 @@ Ao voltar:
 ## Pendências que esta passada não fecha
 
 - Data de aquisição da imagem Esri por tile: PENDENTE (serviço não expõe).
-- Largura do canteiro por trecho além dos 2 pontos/avenida: PENDENTE da trena
+- Largura do canteiro_central por trecho além dos 2 pontos/avenida: PENDENTE da trena
   (C7.9) e de amostragem maior se o produto exigir.
 - Alta tensão georreferenciada em Jaú: PENDENTE (sem camada no OSM local;
   arruamento oficial sem georreferência). Não afirmar trecho de alta tensão

@@ -1,9 +1,9 @@
 """ADENDO10 C3 — fusão entre passadas com faixas discretas do canteiro_central.
 
 Problema: em avenida com canteiro_central, a mesma árvore pode ser vista na
-ida (câmera à direita, canteiro à esquerda, longe) e na volta (canteiro à
+ida (câmera à direita, canteiro_central à esquerda, longe) e na volta (canteiro_central à
 direita, perto), e a posição transversal estimada por homografia/GPS tem erro
-da ordem da largura do canteiro (medido 21/12/2026: ~3–5 m na Av. Dudu
+da ordem da largura do canteiro_central (medido 21/12/2026: ~3–5 m na Av. Dudu
 Ferraz; ver docs/adendo10_c1_c7_canteiro_rota_udp01.md). Coordenada contínua
 funde/separa errado. A faixa discreta troca precisão falsa por incerteza
 declarada:
@@ -13,7 +13,7 @@ declarada:
   pelo lado da câmera — a mesma beirada muda de lado entre ida e volta);
 - candidato a mesmo objeto entre passadas: mesma faixa (compatível) ou faixas
   adjacentes (beirada↔centro, incerto); beirada_a↔beirada_b NUNCA é candidato
-  (exigiria erro transversal maior que a largura do canteiro);
+  (exigiria erro transversal maior que a largura do canteiro_central);
 - saída é intervalo piso/teto no espírito B5 (fusao_contagem.py), sem fila
   humana: PISO = fundir o máximo de candidatos (emparelhamento máximo);
   TETO = fundir só pares certos (mesma faixa e prob ≥ limiar_certo);
