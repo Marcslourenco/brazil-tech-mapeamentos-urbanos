@@ -20,8 +20,10 @@ def test_dedup_e_export():
 
 def test_ciclo_vida():
     assert transicao_valida("novo", "caido") and not transicao_valida("removido", "novo")
-    inv = Inventario(); inv.ingerir(reg(), date(2026, 12, 2))
-    chave = next(iter(inv.registros)); inv.aplicar_transicao(chave, "podado")
+    inv = Inventario()
+    inv.ingerir(reg(), date(2026, 12, 2))
+    chave = next(iter(inv.registros))
+    inv.aplicar_transicao(chave, "podado")
     with pytest.raises(ValueError):
         inv.aplicar_transicao(chave, "resolvido")
 

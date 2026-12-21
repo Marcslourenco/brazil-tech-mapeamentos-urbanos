@@ -84,9 +84,9 @@ def test_dois_ledgers_denominador_em_metros():
     assert "PENDENTE" in d["censo_fatec_ano_campo"]
     # Sem metros: densidade PENDENTE, nunca estimada.
     d2 = denominadores_posicao(regs)
-    l = d2["ledgers"]["ledger_so_calcada_fatec"]
-    assert l["densidade_status"] == "PENDENTE"
-    assert l["arvores_por_km"] is None
+    ledger = d2["ledgers"]["ledger_so_calcada_fatec"]
+    assert ledger["densidade_status"] == "PENDENTE"
+    assert ledger["arvores_por_km"] is None
     with pytest.raises(ValueError):
         denominadores_posicao(regs, metros_so_calcada=0)
     # Termo isolado nao e posicao; area negativa rejeitada.
