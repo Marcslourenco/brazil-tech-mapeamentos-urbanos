@@ -7,8 +7,8 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 6
-data: 2026-12-20
+versao: 7
+data: 2026-12-21
 
 grupos:
   arvores_urbanas:
@@ -197,12 +197,25 @@ grupos:
         observacao: "E2 negativo/hard negative; placas brasileiras saudáveis licenciadas"
 
   saude_arvore:
-    descricao: "Saúde da árvore — 2º estágio, classificador sobre recorte da árvore detectada"
+    descricao: "Saúde da árvore — 2º estágio, classificador sobre recorte (401-403). P4 21/12/2026: o antigo 404 fundia ESTADO observável com EVENTO longitudinal; 404 aposentado, nunca reutilizar. 405 = estado da cova; 406 = evento derivado entre passadas, nunca classe de detector/recorte"
     classes:
       - { id: saude_boa,               codigo: 401, nome: Boa,                 tarefa: classificacao_recorte, alerta: nenhum }
       - { id: saude_media,             codigo: 402, nome: Média,               tarefa: classificacao_recorte, alerta: nenhum }
       - { id: saude_ruim,              codigo: 403, nome: Ruim,                tarefa: classificacao_recorte, alerta: normal }
-      - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro_calcada vazio" }
+      - id: canteiro_calcada_vazio
+        codigo: 405
+        nome: Cova de calçada vazia (oportunidade de plantio)
+        tarefa: classificacao_recorte
+        natureza: estado_observavel
+        alerta: normal
+        observacao: "ESTADO observável numa passada: cova (canteiro_calcada) sem árvore, oportunidade de plantio; posicao=calcada. Não afirma que houve árvore nem remoção. Toco presente não é cova vazia: é evidência a acompanhar entre passadas"
+      - id: arvore_removida_sem_replantio
+        codigo: 406
+        nome: Árvore removida sem replantio (evento)
+        tarefa: evento_derivado
+        natureza: evento
+        alerta: normal
+        observacao: "EVENTO longitudinal derivado, não observável num recorte: árvore antes registrada ausente e sem replantio, confirmado em N passadas com cobertura (default N=3, mesma regra da drenagem/ADR). Ausência/oclusão em menos de N passadas = nao_observado, nunca remoção"
 
   drenagem_infraestrutura:
     descricao: "ADENDO 7 item 2: 501/502 mantidos, 503-505 reservados na mesma série; proposta 907-911 ANULADA. Fora do baseline até auditoria de licença; treino só no ciclo seguinte, após keyframes da rota + revisão humana. Rede subterrânea NÃO é classe."
@@ -250,6 +263,9 @@ reservados:
 # Vocabulario ADENDO 10: termo isolado sem sufixo PROIBIDO.
 # canteiro_calcada = area/cova na calcada (m2, atributo, nao posicao);
 # canteiro_central = faixa entre pistas (posicao).
+# P4: canteiro_calcada_vazio (405, estado) != arvore_removida_sem_replantio
+# (406, evento com N=3 passadas); o rotulo fundido antigo e o codigo 404
+# estao aposentados, nunca reutilizar.
 # Campo posicao: atributo por arvore/deteccao, nao classe. Dois
 # ledgers nunca misturados, denominador em metros por ledger:
 # so-calcada (Fatec UDP 01, 1.870/deficit 2.107) vs

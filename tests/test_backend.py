@@ -34,3 +34,23 @@ def test_freshness_e_geocod_stub():
                                 (-22.30, -22.29, -48.56, -48.55))])
     assert idx.reversa(-22.296, -48.557)["bairro"] == "Centro"
     assert idx.reversa(0, 0) is None
+
+
+def test_p4_ausencia_nao_observado_antes_de_remocao_confirmada():
+    assert transicao_valida("persistente", "nao_observado")
+    assert transicao_valida("nao_observado", "persistente")  # era oclusao
+    assert transicao_valida("nao_observado", "arvore_removida_sem_replantio")
+    assert not transicao_valida("arvore_removida_sem_replantio", "novo")
+    inv = Inventario()
+    inv.ingerir(reg(), date(2026, 12, 2))
+    chave = next(iter(inv.registros))
+    inv.aplicar_transicao(chave, "persistente")
+    inv.aplicar_transicao(chave, "nao_observado")
+    # Sem N=3 passadas de confirmacao, a transicao e recusada e revertida.
+    with pytest.raises(ValueError, match="nao_observado"):
+        inv.aplicar_transicao(chave, "arvore_removida_sem_replantio",
+                              passadas_confirmacao_remocao=2)
+    assert inv.registros[chave].tipo_evento == "nao_observado"
+    inv.aplicar_transicao(chave, "arvore_removida_sem_replantio",
+                          passadas_confirmacao_remocao=3)
+    assert inv.registros[chave].tipo_evento == "arvore_removida_sem_replantio"

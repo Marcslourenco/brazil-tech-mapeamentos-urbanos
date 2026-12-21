@@ -6,8 +6,12 @@ SHA256 de best.pt/exports. Remapear indice existente para outro id, reutilizar
 indice de classe aposentada (305 placa_danificada) ou inserir classe no meio
 da lista e PROIBIDO sem nova versao maior declarada do manifesto: classe nova
 de detector entra no FIM (append). Classes classificacao_recorte (saude
-401-404, placa 311/312) NUNCA sao classes do detector; vivem em classificador
-de recorte proprio, com indices locais declarados a parte.
+401-403, canteiro_calcada_vazio 405, placa 311/312) NUNCA sao classes do
+detector; vivem em classificador de recorte proprio, com indices locais
+declarados a parte. arvore_removida_sem_replantio (406, evento_derivado)
+tambem nunca e classe de detector nem de recorte: e evento longitudinal
+confirmado em N=3 passadas (P4). O rotulo fundido antigo (404) esta
+aposentado; o manifesto historico F1.2 nao e reescrito.
 """
 from __future__ import annotations
 
@@ -71,6 +75,11 @@ def validar_indices(indices: tuple[str, ...], tax: Taxonomia) -> None:
         if classe.tarefa == "classificacao_recorte":
             raise ValueError(
                 f"{classe_id} e classificacao_recorte, nunca classe de detector"
+            )
+        if classe.tarefa == "evento_derivado":
+            raise ValueError(
+                f"{classe_id} e evento_derivado longitudinal, "
+                "nunca classe de detector"
             )
         if classe.grupo == "reservados":
             raise ValueError(f"{classe_id} e reservado, fora do detector")

@@ -12,10 +12,24 @@ from datetime import date
 from .dedup import chave_dedup
 from .schema_evento import RegistroEvento, export_csv, export_geojson
 
-TRANSICOES = {"novo": {"persistente", "podado", "caido", "removido"},
-              "persistente": {"persistente", "podado", "caido", "removido", "resolvido"},
-              "podado": {"persistente", "caido", "removido"},
-              "caido": {"removido", "resolvido"}, "removido": set(), "resolvido": {"novo"}}
+# P4: ausencia vira nao_observado primeiro (oclusao != remocao); so com
+# N=3 passadas de confirmacao (validado no RegistroEvento) vira o evento
+# arvore_removida_sem_replantio, terminal como removido. Replantio e um
+# registro novo da muda, nao transicao de volta da arvore removida.
+TRANSICOES = {
+    "novo": {"persistente", "podado", "caido", "removido", "nao_observado"},
+    "persistente": {"persistente", "podado", "caido", "removido",
+                    "resolvido", "nao_observado",
+                    "arvore_removida_sem_replantio"},
+    "podado": {"persistente", "caido", "removido", "nao_observado",
+               "arvore_removida_sem_replantio"},
+    "caido": {"removido", "resolvido", "nao_observado"},
+    "nao_observado": {"persistente", "podado", "caido", "removido",
+                      "nao_observado", "arvore_removida_sem_replantio"},
+    "removido": set(),
+    "arvore_removida_sem_replantio": set(),
+    "resolvido": {"novo"},
+}
 
 def transicao_valida(de: str, para: str) -> bool:
     return para in TRANSICOES.get(de, set())
@@ -55,11 +69,24 @@ class Inventario:
             return "duplicado"
         self.registros[chave] = r
         return "novo"
-    def aplicar_transicao(self, chave: str, novo_tipo: str) -> None:
-        atual = self.registros[chave].tipo_evento
+    def aplicar_transicao(self, chave: str, novo_tipo: str,
+                          passadas_confirmacao_remocao: int | None = None
+                          ) -> None:
+        registro = self.registros[chave]
+        atual = registro.tipo_evento
         if not transicao_valida(atual, novo_tipo):
             raise ValueError(f"transição inválida {atual} -> {novo_tipo}")
-        self.registros[chave].tipo_evento = novo_tipo
+        passadas_anteriores = registro.passadas_confirmacao_remocao
+        registro.tipo_evento = novo_tipo
+        if passadas_confirmacao_remocao is not None:
+            registro.passadas_confirmacao_remocao = (
+                passadas_confirmacao_remocao)
+        try:
+            registro.validar()  # P4: remocao sem replantio exige N>=3
+        except ValueError:
+            registro.tipo_evento = atual
+            registro.passadas_confirmacao_remocao = passadas_anteriores
+            raise
     def exportar(self, referencia: date) -> tuple[str, str]:
         regs = list(self.registros.values())
         return export_geojson(regs, referencia), export_csv(regs, referencia)

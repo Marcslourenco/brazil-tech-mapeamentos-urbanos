@@ -17,14 +17,20 @@ GRUPOS_ESPERADOS: dict[str, int] = {
     "arvores_urbanas": 5,
     "frutiferas": 18,  # 17 originais + abacateiro 218 (alvo MVP=7)
     "problemas_urbanos": 11,
-    "saude_arvore": 4,
+    "saude_arvore": 5,  # 401-403 + 405 estado + 406 evento (404 aposentado)
     "drenagem_infraestrutura": 5,
 }
 RESERVADOS_ESPERADOS = 6
 CODIGOS_ANULADOS = frozenset(range(907, 912))  # ADENDO 7: proposta anulada
-CODIGOS_APOSENTADOS = frozenset({305})  # 20/12/2026: placa_danificada rejeitada em lote; nunca reutilizar
-IDS_APOSENTADOS = frozenset({"placa_danificada"})
-TAREFAS_VALIDAS = frozenset({"deteccao", "segmentacao", "classificacao_recorte"})
+# 305 placa_danificada (20/12); 404 rotulo fundido estado+evento
+# (P4 21/12). Aposentado nunca reutilizar.
+CODIGOS_APOSENTADOS = frozenset({305, 404})
+IDS_APOSENTADOS = frozenset({"placa_danificada", "cortada_sem_replantio"})
+TAREFAS_VALIDAS = frozenset(
+    {"deteccao", "segmentacao", "classificacao_recorte", "evento_derivado"})
+# P4: estado observavel (405) != evento longitudinal (406). Evento derivado
+# nao e detectavel num recorte/frame: exige N passadas (schema_evento).
+NATUREZAS_VALIDAS = frozenset({"estado_observavel", "evento"})
 ALERTAS_VALIDOS = frozenset({"critico", "normal", "nenhum"})
 ESCOPOS_MVP_VALIDOS = frozenset({"alvo", "oportunista"})
 FRUTIFERAS_ALVO_MVP = frozenset({"amoreira", "goiabeira", "mamoeiro", "mangueira", "pitangueira", "roma", "abacateiro"})
@@ -46,6 +52,7 @@ class Classe:
     familia: str = ""
     origem: str = ""
     porte_tipico: str = ""
+    natureza: str = ""  # estado_observavel | evento | "" (classe comum)
 
     @property
     def categoria(self) -> str:
@@ -126,6 +133,15 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
             raise ValueError(
                 f"taxonomy.yaml: alerta desconhecido em {classe_id!r}: {alerta!r}"
             )
+    natureza = str(item.get("natureza", ""))
+    if natureza and natureza not in NATUREZAS_VALIDAS:
+        raise ValueError(
+            f"taxonomy.yaml: natureza desconhecida em {classe_id!r}: "
+            f"{natureza!r}")
+    if (tarefa == "evento_derivado") != (natureza == "evento"):
+        raise ValueError(
+            f"taxonomy.yaml: {classe_id!r}: tarefa evento_derivado exige "
+            "natureza=evento (e vice-versa); estado observavel nao e evento")
     escopo_mvp = str(item.get("escopo_mvp", ""))
     if grupo == "frutiferas":
         if escopo_mvp not in ESCOPOS_MVP_VALIDOS:
@@ -166,6 +182,7 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
         familia=str(item.get("familia", "")),
         origem=str(item.get("origem", "")),
         porte_tipico=str(item.get("porte_tipico", "")),
+        natureza=natureza,
     )
 
 

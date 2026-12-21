@@ -43,6 +43,9 @@ Premissas explícitas (módulo `edge_volume.py`, testado):
 - "Sumiu numa passada" ≠ removido/resolvido: exige N passadas com cobertura
   (default 3, mesma regra da drenagem) antes de declarar remoção/resolução.
   Uma ausência é `nao_observado`, com oclusão reduzindo confiança.
+  P4: o evento confirmado é `arvore_removida_sem_replantio` (406);
+  `canteiro_calcada_vazio` (405) é só o estado da cova sem árvore
+  (oportunidade de plantio), sem afirmar remoção.
 - Formaliza o desenho já existente (backend/ciclo de vida, fusão B5
   piso/teto): contagem com intervalo, sem fila humana por árvore.
 

@@ -20,8 +20,9 @@ def _dados() -> dict:
 def test_taxonomy_yaml_da_raiz_e_valida():
     tax = carregar(RAIZ / "taxonomy.yaml")
     assert tax.versao >= 1
-    # 31 baseline -1 placa aposentada +2 E1/E2 extra + 4 saúde + 5 drenagem (v4).
-    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 43
+    # 31 baseline -1 placa aposentada +2 E1/E2 + saúde 401-403/405/406
+    # (404 aposentado P4) + 5 drenagem.
+    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 44
     assert len(tax.reservados) == RESERVADOS_ESPERADOS == 6
     for grupo, esperado in GRUPOS_ESPERADOS.items():
         assert len(tax.por_grupo(grupo)) == esperado
@@ -30,7 +31,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
 
 def test_ids_canonicos_unicos_e_consultaveis():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 49
+    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 50
     assert tax.por_id("arbusto").codigo == 101
     assert tax.por_id("mangueira").grupo == "frutiferas"
     assert tax.por_id("buraco_asfalto").segmentacao is True
@@ -114,3 +115,31 @@ def test_frutiferas_alvo_mvp_7_e_oportunistas_11():
     assert (ab.nome_cientifico, ab.familia) == ("Persea americana", "Lauraceae")
     assert all(c.nome_cientifico and c.familia and c.origem for c in frut if c.escopo_mvp == "alvo")
     assert "Rubus" in tax.por_id("amoreira").observacao
+
+
+def test_p4_estado_cova_separado_de_evento_remocao():
+    tax = carregar(RAIZ / "taxonomy.yaml")
+    estado = tax.por_id("canteiro_calcada_vazio")
+    evento = tax.por_id("arvore_removida_sem_replantio")
+    assert (estado.codigo, estado.tarefa, estado.natureza) == (
+        405, "classificacao_recorte", "estado_observavel")
+    assert (evento.codigo, evento.tarefa, evento.natureza) == (
+        406, "evento_derivado", "evento")
+    assert "oportunidade de plantio" in estado.observacao
+    assert "N=3" in evento.observacao and "nao_observado" in evento.observacao
+    # Rotulo fundido e codigo 404 aposentados, nunca reutilizados.
+    with pytest.raises(KeyError):
+        tax.por_id("cortada_sem_replantio")
+    with pytest.raises(KeyError):
+        tax.por_codigo(404)
+    dados = _dados()
+    dados["grupos"]["saude_arvore"]["classes"][0]["codigo"] = 404
+    with pytest.raises(ValueError, match="aposentado"):
+        validar(dados)
+    # Evento nao pode ser rebaixado a recorte (nem estado promovido a evento).
+    dados = _dados()
+    for classe in dados["grupos"]["saude_arvore"]["classes"]:
+        if classe["id"] == "arvore_removida_sem_replantio":
+            classe["tarefa"] = "classificacao_recorte"
+    with pytest.raises(ValueError, match="evento_derivado"):
+        validar(dados)

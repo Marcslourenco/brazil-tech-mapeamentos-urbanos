@@ -17,8 +17,25 @@ from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 
 TIPOS_EVENTO = frozenset(
-    {"novo", "caido", "removido", "podado", "resolvido", "persistente"}
+    {"novo", "caido", "removido", "podado", "resolvido", "persistente",
+     "nao_observado", "arvore_removida_sem_replantio"}
 )
+# P4 (21/12/2026): dois conceitos antes fundidos num rotulo aposentado.
+# canteiro_calcada_vazio (405) e ESTADO observavel numa passada: cova de
+# calcada sem arvore, oportunidade de plantio; vai em classe_id, com
+# posicao=calcada, e nao afirma que houve arvore/remocao.
+# arvore_removida_sem_replantio (406) e EVENTO longitudinal: vai em
+# tipo_evento (classe_id segue a arvore removida), confirmado so apos
+# N passadas com cobertura sem a arvore e sem replantio. Default N=3,
+# mesma regra ja usada na drenagem (MIN_PASSADAS_DEFAULT) e no ADR
+# edge-first. Antes disso a ausencia e nao_observado: oclusao ou
+# falha de deteccao numa passada nunca e remocao.
+ESTADO_CANTEIRO_CALCADA_VAZIO = "canteiro_calcada_vazio"
+EVENTO_ARVORE_REMOVIDA_SEM_REPLANTIO = "arvore_removida_sem_replantio"
+MIN_PASSADAS_CONFIRMAR_REMOCAO = 3
+# Rotulo fundido aposentado (codigo 404): rejeitar com migracao explicita,
+# nunca aceitar silenciosamente nem reutilizar.
+CLASSES_APOSENTADAS = frozenset({"cortada_sem_replantio"})
 BANDAS_IBGE = ("0", "1-2", "3-4", ">=5")
 # Vocabulario ADENDO 10 (21/12/2026): o termo isolado, sem sufixo, e
 # PROIBIDO em codigo/docs principais. canteiro_calcada = area/cova de
@@ -77,6 +94,9 @@ class RegistroEvento:
     gps_precisao_m: float | None = None
     contagem_face: int | None = None  # árvores na face, para banda_ibge
     posicao: str | None = None  # POSICOES; None = PENDENTE
+    # Passadas com cobertura confirmando ausencia sem replantio (P4);
+    # so o evento arvore_removida_sem_replantio o exige >= 3.
+    passadas_confirmacao_remocao: int = 0
     # Area da cova na calcada (ADENDO 10); None = PENDENTE, nunca 0.
     canteiro_calcada_m2: float | None = None
     # Risco hídrico como contexto (ADENDO 5+6 Bloco 4.1): NULO sem fonte
@@ -105,6 +125,37 @@ class RegistroEvento:
             raise ValueError(f"coordenadas inválidas: {self.lat}, {self.lon}")
         if self.tipo_evento not in TIPOS_EVENTO:
             raise ValueError(f"tipo_evento desconhecido: {self.tipo_evento!r}")
+        if self.classe_id in CLASSES_APOSENTADAS:
+            raise ValueError(
+                f"classe_id aposentada: {self.classe_id!r}; separar "
+                "canteiro_calcada_vazio (estado, classe_id) de "
+                "arvore_removida_sem_replantio (evento, tipo_evento)")
+        if self.classe_id == EVENTO_ARVORE_REMOVIDA_SEM_REPLANTIO:
+            raise ValueError(
+                "arvore_removida_sem_replantio e evento, nao classe_id: "
+                "usar em tipo_evento, mantendo a classe da arvore")
+        if (isinstance(self.passadas_confirmacao_remocao, bool)
+                or not isinstance(self.passadas_confirmacao_remocao, int)
+                or self.passadas_confirmacao_remocao < 0):
+            raise ValueError(
+                "passadas_confirmacao_remocao deve ser inteiro >= 0")
+        if (self.tipo_evento == EVENTO_ARVORE_REMOVIDA_SEM_REPLANTIO
+                and self.passadas_confirmacao_remocao
+                < MIN_PASSADAS_CONFIRMAR_REMOCAO):
+            raise ValueError(
+                "arvore_removida_sem_replantio exige "
+                f">={MIN_PASSADAS_CONFIRMAR_REMOCAO} passadas com cobertura "
+                "confirmando ausencia sem replantio; antes disso e "
+                "nao_observado (oclusao != remocao)")
+        if self.classe_id == ESTADO_CANTEIRO_CALCADA_VAZIO:
+            if self.posicao != "calcada":
+                raise ValueError(
+                    "canteiro_calcada_vazio e cova na calcada: exige "
+                    "posicao='calcada' (canteiro_central e outra coisa)")
+            if self.tipo_evento == EVENTO_ARVORE_REMOVIDA_SEM_REPLANTIO:
+                raise ValueError(
+                    "canteiro_calcada_vazio (estado da cova) nao e o "
+                    "evento arvore_removida_sem_replantio")
         if self.confianca is not None and not (0 <= self.confianca <= 1):
             raise ValueError("confianca fora de 0–1")
         for nome in ("altura_incerteza_m", "inclinacao_incerteza_graus",
@@ -170,6 +221,7 @@ def export_csv(registros: list[RegistroEvento],
         "inclinacao_incerteza_graus", "dap_cm", "volume_copa_m3",
         "cod_municipio_ibge", "setor_censitario", "face_quadra",
         "ultima_passada", "gps_precisao_m", "contagem_face", "posicao",
+        "passadas_confirmacao_remocao",
         "canteiro_calcada_m2",
         "banda_ibge",
         "banda_ibge_ge3",
@@ -271,3 +323,28 @@ def denominadores_posicao(registros: list[RegistroEvento], *,
                   "so-calcada, IBGE Entorno e "
                   "calcada+canteiro_central"),
     }
+
+
+def classificar_ausencia_arvore(
+        passadas_confirmacao: int, *, replantio_observado: bool = False,
+        min_passadas: int = MIN_PASSADAS_CONFIRMAR_REMOCAO) -> str:
+    """Deriva o rotulo de uma ausencia entre passadas (P4).
+
+    Menos de ``min_passadas`` (default 3) passadas com cobertura sem a
+    arvore = "nao_observado" (oclusao/falha nao e remocao). Com N
+    passadas e sem replantio = evento
+    "arvore_removida_sem_replantio". Replantio observado encerra a
+    ausencia: o registro novo e da muda (tipo_evento="novo"), nao um
+    evento de remocao sem replantio.
+    """
+    for nome, valor in (("passadas_confirmacao", passadas_confirmacao),
+                        ("min_passadas", min_passadas)):
+        if isinstance(valor, bool) or not isinstance(valor, int):
+            raise ValueError(f"{nome} deve ser inteiro")
+    if passadas_confirmacao < 0 or min_passadas < 1:
+        raise ValueError("passadas_confirmacao >= 0 e min_passadas >= 1")
+    if replantio_observado:
+        return "novo"
+    if passadas_confirmacao >= min_passadas:
+        return EVENTO_ARVORE_REMOVIDA_SEM_REPLANTIO
+    return "nao_observado"

@@ -16,7 +16,9 @@ de riqueza de espécies (d) por bairro/cidade; fotos digitais.
 Divergências nossas (registradas, não escondidas): unidade publicada é
 setor/distrito IBGE e face oficial (bairro só aproximação não oficial);
 medição é por visão com confiança/incerteza e cobertura (passadas),
-não ficha manual; saúde é classificador de recorte (4 estados), não a
+não ficha manual; saúde é classificador de recorte (401-403, mais
+canteiro_calcada_vazio 405, estado da cova; o evento 406 de remoção
+sem replantio é longitudinal N=3, não recorte), não a
 escala ótimo..morta; PAP vira dap_cm nulo até LiDAR; Iir/valoração e
 ações de manejo ficam fora do MVP (sem preço inventado); diversidade
 nossa = Shannon+riqueza declarados, não o índice (d) deles.
@@ -33,7 +35,7 @@ MAPEAMENTO = {
     "dap_cm": ("II", "PAP/DAP", "nulo até LiDAR; não estimar silenciosamente"),
     "volume_copa_m3": ("II", "diâmetro da copa", "nulo até LiDAR; copa 2D não é volume"),
     "saude_arvore": ("III", "estado geral/fitossanidade",
-                     "4 estados por recorte, não ótimo..morta manual"),
+                     "401-403 por recorte + 405 estado da cova; 406 evento, não ótimo..morta"),
     "galhos_fios": ("IV", "fiação atual/potencial",
                     "classe detectada + clearance aparente, não contato afirmado"),
     "tipo_evento": ("V", "ações (poda/substituição)",

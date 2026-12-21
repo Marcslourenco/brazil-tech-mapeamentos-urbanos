@@ -19,19 +19,52 @@ RAIZ = Path(__file__).resolve().parents[1]
 TERMO = "cante" + "iro"  # isolado, sem sufixo: proibido
 
 
+# P4: rotulo fundido aposentado. So pode aparecer onde e nomeado como
+# aposentado/rejeitado (registro em taxonomy.py, rejeicao em
+# schema_evento.py, testes) ou no manifesto historico F1.2 pareado com
+# pesos (docs/f1/manifesto_modelo_f12.json, nao reescrito). Fora disso,
+# estado e evento usam os ids separados.
+ROTULO_APOSENTADO = "cortada_sem" + "_replantio"
+OCORRENCIAS_JUSTIFICADAS = {
+    "src/brazil_tech_mapeamentos/taxonomy.py",
+    "src/brazil_tech_mapeamentos/schema_evento.py",
+    "docs/f1/manifesto_modelo_f12.json",
+}
+
+
 def test_vocabulario_sem_termo_isolado_nos_artefatos_principais():
     padrao = re.compile(rf"\b{TERMO}s?\b(?!_calcada|_central)")
+    # Grafia fundida antiga: id aposentado ou "canteiro_calcada vazio"
+    # (com espaco) no lugar do estado canteiro_calcada_vazio.
+    padrao_fundido = re.compile(
+        rf"{ROTULO_APOSENTADO}|canteiro_calcada vazio")
     alvos = [RAIZ / "README.md", RAIZ / "taxonomy.yaml"]
     for pasta, exts in (("src", "*.py"), ("docs", "*.md"),
-                        ("docs", "*.csv"), ("tests", "*.py")):
+                        ("docs", "*.csv"), ("docs", "*.json"),
+                        ("tests", "*.py")):
         alvos += sorted((RAIZ / pasta).rglob(exts))
     ofensas = []
     for arq in alvos:
+        rel = str(arq.relative_to(RAIZ))
         for n, linha in enumerate(
                 arq.read_text(encoding="utf-8").splitlines(), 1):
             if padrao.search(linha):
-                ofensas.append(f"{arq.relative_to(RAIZ)}:{n}:{linha.strip()}")
+                ofensas.append(f"{rel}:{n}:{linha.strip()}")
+            if (padrao_fundido.search(linha)
+                    and rel not in OCORRENCIAS_JUSTIFICADAS
+                    and not rel.startswith("tests/")):
+                ofensas.append(f"{rel}:{n}:{linha.strip()}")
     assert ofensas == []
+
+
+def test_p4_vocabulario_estado_vs_evento_no_doc():
+    doc = (RAIZ / "docs/adendo10_a_b_vocabulario_reguas.md").read_text()
+    for trecho in ("canteiro_calcada_vazio", "estado observável",
+                   "oportunidade de plantio",
+                   "arvore_removida_sem_replantio",
+                   "evento longitudinal", "N=3", "nao_observado",
+                   "oclusão", "404"):
+        assert trecho in doc, trecho
 
 
 def test_conformidade_jau_valores_verificados():

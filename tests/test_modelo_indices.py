@@ -49,3 +49,12 @@ def test_manifesto_pareado_hash():
     m = ManifestoModelo(1, INDICES_MODELO_ATUAL, sha256_bytes(b"data.yaml"),
                         {"best.pt": "7ec9adfb"}, {"placa_e2": INDICES_E2_RECORTE})
     assert '"placa_e2"' in m.para_json()
+
+
+def test_p4_estado_e_evento_nunca_detector():
+    tax = carregar(RAIZ / "taxonomy.yaml")
+    with pytest.raises(ValueError, match="classificacao_recorte"):
+        validar_indices(INDICES_MODELO_ATUAL + ("canteiro_calcada_vazio",), tax)
+    with pytest.raises(ValueError, match="evento_derivado"):
+        validar_indices(
+            INDICES_MODELO_ATUAL + ("arvore_removida_sem_replantio",), tax)

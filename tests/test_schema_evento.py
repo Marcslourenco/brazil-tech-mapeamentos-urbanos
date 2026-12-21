@@ -3,9 +3,12 @@ from datetime import date
 
 import pytest
 
+from brazil_tech_mapeamentos.drenagem import MIN_PASSADAS_DEFAULT
 from brazil_tech_mapeamentos.schema_evento import (
+    MIN_PASSADAS_CONFIRMAR_REMOCAO,
     RegistroEvento,
     banda_ibge,
+    classificar_ausencia_arvore,
     classificar_freshness,
     export_csv,
     export_geojson,
@@ -78,3 +81,43 @@ def test_freshness_nunca_ausencia():
     assert [f["freshness"] for f in out] == ["atual", "envelhecido", "envelhecido"]
     assert out[2]["idade_dado_dias"] is None
     assert all("ausencia" not in f["freshness"] for f in out)
+
+
+def test_p4_cova_vazia_estado_e_remocao_evento_n3():
+    # Mesmo default N=3 ja usado na drenagem; nao inventar outro limiar.
+    assert MIN_PASSADAS_CONFIRMAR_REMOCAO == MIN_PASSADAS_DEFAULT == 3
+    # Estado: cova sem arvore, oportunidade de plantio, numa passada.
+    _registro(classe_id="canteiro_calcada_vazio", posicao="calcada",
+              tipo_evento="persistente").validar()
+    with pytest.raises(ValueError, match="posicao='calcada'"):
+        _registro(classe_id="canteiro_calcada_vazio",
+                  posicao="canteiro_central").validar()
+    with pytest.raises(ValueError, match="posicao='calcada'"):
+        _registro(classe_id="canteiro_calcada_vazio").validar()
+    # Evento: exige N passadas; antes e nao_observado (oclusao != remocao).
+    assert [classificar_ausencia_arvore(n) for n in (0, 1, 2)] == [
+        "nao_observado"] * 3
+    assert classificar_ausencia_arvore(3) == "arvore_removida_sem_replantio"
+    assert classificar_ausencia_arvore(
+        5, replantio_observado=True) == "novo"
+    _registro(tipo_evento="nao_observado",
+              passadas_confirmacao_remocao=1).validar()
+    with pytest.raises(ValueError, match="nao_observado"):
+        _registro(tipo_evento="arvore_removida_sem_replantio",
+                  passadas_confirmacao_remocao=2).validar()
+    _registro(tipo_evento="arvore_removida_sem_replantio",
+              passadas_confirmacao_remocao=3).validar()
+    # Naturezas nao se trocam: evento nao e classe_id, estado nao e evento,
+    # rotulo fundido aposentado e rejeitado com migracao.
+    with pytest.raises(ValueError, match="evento, nao classe_id"):
+        _registro(classe_id="arvore_removida_sem_replantio").validar()
+    with pytest.raises(ValueError):
+        _registro(tipo_evento="canteiro_calcada_vazio").validar()
+    with pytest.raises(ValueError, match="aposentada"):
+        _registro(classe_id="cortada_sem_replantio").validar()
+    with pytest.raises(ValueError):
+        _registro(passadas_confirmacao_remocao=-1).validar()
+    csv_ = export_csv([_registro(
+        tipo_evento="arvore_removida_sem_replantio",
+        passadas_confirmacao_remocao=3)], REF)
+    assert "passadas_confirmacao_remocao" in csv_.splitlines()[0]

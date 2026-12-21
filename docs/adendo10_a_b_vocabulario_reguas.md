@@ -18,6 +18,17 @@ Confundir os dois mistura conformidade legal (área mínima) com
 denominador de contagem (posição). `posicao` com o termo isolado é
 rejeitada na validação com instrução de escolha.
 
+P4 (21/12/2026) — estado ≠ evento, antes fundidos num rótulo
+aposentado (código 404, nunca reutilizar):
+
+| termo | natureza | definição |
+|---|---|---|
+| `canteiro_calcada_vazio` (405) | estado observável numa passada | cova de calçada sem árvore, oportunidade de plantio; `classe_id` com `posicao=calcada`; não afirma que houve árvore nem remoção; toco presente não é cova vazia |
+| `arvore_removida_sem_replantio` (406) | evento longitudinal derivado | árvore antes registrada ausente e sem replantio, confirmado em N passadas com cobertura (default N=3); vai em `tipo_evento`, nunca classe de detector/recorte |
+
+Ausência/oclusão em menos de N passadas é `nao_observado` — oclusão
+não é remoção.
+
 ## A2. Conformidade Jaú — Lei 3.830/2003 consolidada
 
 VERIFICADO: texto consolidado lido em 21/12/2026 na Câmara de Jaú,
