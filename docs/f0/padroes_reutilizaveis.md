@@ -40,7 +40,7 @@ a camada de detector trocável protege a rota Apache (RF-DETR).
 | Object Counting (`ObjectCounter`) | Contagem por linha/polígono com rastreamento: cada objeto contado uma vez ao cruzar/entrar — base da contagem por passada | F3 | AGPL-3.0 |
 | Region Counting (`RegionCounter`) | Ocupação por zonas nomeadas (ponto-em-polígono por caixa rastreada) — contagem por trecho/quadra | F3 | AGPL-3.0 |
 | Speed Estimation (`SpeedEstimator`) | Escala pixel→metro (`meter_per_pixel`) e deslocamento de trilha — padrão para escala local por faixas tracejadas e refinamento de posição | F1/F3 | AGPL-3.0 |
-| Parking Management | Padrão de zonas com estado ocupado/livre e analytics por zona — analogia para canteiro vazio/cortada_sem_replantio e vagas | F3/F4 | AGPL-3.0 |
+| Parking Management | Padrão de zonas com estado ocupado/livre e analytics por zona — analogia para canteiro_calcada vazio/cortada_sem_replantio e vagas | F3/F4 | AGPL-3.0 |
 | Blur (solutions) | Desfoque de rostos/placas no pipeline — apoio LGPD | F2/F3 | AGPL-3.0 |
 | Track mode (tracker embutido) | IDs persistentes entre frames; associação Kalman+Hungarian conforme ADENDO 2 B2(c) | F3 | AGPL-3.0 |
 
