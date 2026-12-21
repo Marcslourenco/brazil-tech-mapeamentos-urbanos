@@ -14,8 +14,11 @@ def test_sete_classificadas_mamoeiro_pendente():
     assert CLASSIFICACAO_7["pitangueira"][0] == "plantio"
 
 
-def test_jau_lei_local_pendente_integral():
-    assert CONFIG_JAU_ADEQUACAO.verificacao_lei_local == "PENDENTE"
+def test_jau_lei_local_art19_verificado_parcial():
+    assert CONFIG_JAU_ADEQUACAO.verificacao_lei_local == \
+        "VERIFICADO_2026-12-21_parcial_art19"
+    assert CONFIG_JAU_ADEQUACAO.finalidade("leucena")[0] == "proibida"
+    assert CONFIG_JAU_ADEQUACAO.finalidade("tulipa_africana")[0] == "proibida"
     assert CONFIG_JAU_ADEQUACAO.finalidade("acerola")[0] == "pendente"
 
 

@@ -74,3 +74,23 @@ def test_comparacao_dias() -> None:
     assert comp.resumo() == {"novos": 1, "persistentes": 1, "resolvidos": 1}
     assert comp.novos[0].classe_id == "mato_alto"
     assert comp.resolvidos[0].classe_id == "lixo_irregular"
+
+
+class DetectorDoisMesmaClasse:
+    """Dois objetos da mesma classe no mesmo frame (regressão dry-run C5:
+    ids de detecção colidiam e o dedup levantava ValueError)."""
+
+    rotulo = "stub-teste-rotulado"
+
+    def detectar(self, frame: Path) -> list[CaixaDeteccao]:
+        return [
+            CaixaDeteccao("buraco_asfalto", 0.9, 0.3, 0.7, 0.2, 0.1),
+            CaixaDeteccao("buraco_asfalto", 0.8, 0.8, 0.7, 0.2, 0.1),
+        ]
+
+
+def test_ids_unicos_dois_objetos_mesma_classe_mesmo_frame() -> None:
+    resultado = processar_rota(_frames(6), _trilha(), INICIO,
+                               DetectorDoisMesmaClasse())
+    assert resultado.objetos_contados == 2
+    assert len({e.id for e in resultado.eventos}) == len(resultado.eventos)

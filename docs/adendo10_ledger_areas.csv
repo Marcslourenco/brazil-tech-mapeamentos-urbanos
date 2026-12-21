@@ -1,0 +1,4 @@
+categoria,area_ha,ano_colecao,fonte,licenca,metodo,incerteza,status
+mata_ciliar,PENDENTE,PENDENTE,MapBiomas Brasil+hidrografia ANA,CONFLITO CC BY 4.0 x CC-BY-SA nao baixar,vegetacao nativa intersecao buffer APP declarado,pixel 30m e largura APP a declarar,PENDENTE
+remanescente_nativo,PENDENTE,PENDENTE,MapBiomas Brasil,CONFLITO CC BY 4.0 x CC-BY-SA nao baixar,vegetacao nativa fora praca/bosque,erro classificacao por classe a citar,PENDENTE
+praca_bosque,PENDENTE,PENDENTE,cadastro municipal fragmentado+OSM,PENDENTE,poligono por item com fonte,94 pracas e 6 bosques sem lista nominal,PENDENTE

@@ -2,9 +2,9 @@ componente,fonte_url,licenca,data_verificacao,veredito,uso_no_projeto
 RizwanMunawar/cvflow,https://github.com/RizwanMunawar/cvflow,MIT,2026-12-19,APROVADO,linter YOLO/COCO e split anti-vazamento (ferramenta dev)
 roboflow/rf-detr,https://github.com/roboflow/rf-detr,Apache-2.0 (plus PML-1.0),2026-12-19,APROVADO_COM_TRAVA,detector trocavel; nunca rfdetr[plus]
 Ultralytics Solutions object_counter,https://docs.ultralytics.com/guides/object-counting,AGPL-3.0,2026-12-19,APROVADO_AGPL,referencia contagem por linha; repo ja AGPL
-Ultralytics Solutions region_counter,https://docs.ultralytics.com/guides/region-counting,AGPL-3.0,2026-12-19,APROVADO_AGPL,contagem por regiao (canteiro/face)
+Ultralytics Solutions region_counter,https://docs.ultralytics.com/guides/region-counting,AGPL-3.0,2026-12-19,APROVADO_AGPL,contagem por regiao (canteiro_central/face)
 Ultralytics Solutions speed_estimation,https://docs.ultralytics.com/guides/speed-estimation,AGPL-3.0,2026-12-19,APROVADO_AGPL,velocidade veiculo da rota (escala BEV)
-Ultralytics Solutions parking_management,https://docs.ultralytics.com/guides/parking-management,AGPL-3.0,2026-12-19,APROVADO_AGPL,ocupacao de vagas/canteiros (referencia)
+Ultralytics Solutions parking_management,https://docs.ultralytics.com/guides/parking-management,AGPL-3.0,2026-12-19,APROVADO_AGPL,ocupacao de vagas/canteiro_calcada (referencia)
 YOLOE-26,https://docs.ultralytics.com/models/yoloe,AGPL-3.0 ou Enterprise,2026-12-19,PROCESSO_ISOLADO,so anotacao gerando arquivo de rotulos; treino RF-DETR nunca importa codigo YOLOE; pesos nao embarcados
 SAM 3/3.1,https://github.com/facebookresearch/sam3,SAM License,2026-12-19,ADIADO,opcional; usar YOLOE+MobileSAM; nunca redistribuir pesos
 OpenCV,https://github.com/opencv/opencv,Apache-2.0,2026-12-19,APROVADO_EXTRA_OPCIONAL,warping BEV opcional; homografia propria em Python puro

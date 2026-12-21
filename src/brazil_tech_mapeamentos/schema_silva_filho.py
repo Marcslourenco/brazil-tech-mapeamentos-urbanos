@@ -9,7 +9,7 @@ altura 1ª ramificação, diâmetro copa, PAP); III Biologia (estado geral
 local de ataque, injúrias); IV Entorno/Interferências (posição na
 calçada, tráfego, paisagem, fiação/posteamento/iluminação/sinalização/
 muro: atual/potencial/ausente); V Definição de ações (poda/reparos/
-substituição/canteiro + qualidade). Relacional: espécie x indivíduo
+substituição/canteiro_calcada + qualidade). Relacional: espécie x indivíduo
 separados; Iir (valor espécie/condição/localização/biométrico) e índice
 de riqueza de espécies (d) por bairro/cidade; fotos digitais.
 

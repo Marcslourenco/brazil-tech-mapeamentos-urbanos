@@ -58,7 +58,7 @@ Premissas explícitas (módulo `edge_volume.py`, testado):
 - **Primeiro teste:** 15 min, ruas variadas, câmera para frente, 1080p30
   horizontal, sem áudio, loop desligado, .gpx antes/depois, teste de 30 s.
   SEM anotação durante a direção; anotação é pós-hoc na página de revisão.
-- **Segundo teste:** ida e volta na mesma avenida (caso do canteiro central
+- **Segundo teste:** ida e volta na mesma avenida (caso do canteiro_central
   à esquerda). Não misturar os dois objetivos no primeiro teste.
 - A passada é held-out: nunca entra em treino.
 

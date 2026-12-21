@@ -47,9 +47,11 @@ def test_drenagem_3_passadas_oclusao_e_deficit_pendente():
 def test_denominador_oficial_e_conformidade_config():
     assert (JAU_FACES_IBGE_M, JAU_FACES_RESIDENCIAIS_M) == (9084, 5925)
     r = avaliar_conformidade(CONFIG_JAU)
-    assert r["fuste_altura"]["status"] == "PENDENTE"
-    assert r["verificacao_fonte"] == "PENDENTE"
-    r2 = avaliar_conformidade(CONFIG_JAU, fuste_altura_m=1.9, canteiro_m2=0.5)
-    assert r2["fuste_altura"]["status"] == "conforme"
-    assert r2["canteiro"]["status"] == "abaixo_do_limiar"
+    assert r["tronco_unico_altura"]["status"] == "PENDENTE"
+    assert r["verificacao_fonte"] == "VERIFICADO_2026-12-21"
+    # ADENDO 10: 0,5 m2 >= 0,25 legal; tronco 1,9 < 2,00 preferencial
+    r2 = avaliar_conformidade(CONFIG_JAU, tronco_unico_altura_m=1.9,
+                              canteiro_calcada_m2=0.5)
+    assert r2["tronco_unico_altura"]["status"] == "abaixo_do_preferencial"
+    assert r2["canteiro_calcada"]["status"] == "conforme"
     assert "iir_valoracao" in MAPEAMENTO

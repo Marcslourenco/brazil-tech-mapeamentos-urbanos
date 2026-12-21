@@ -2,9 +2,12 @@
 
 Jurisdição: SVMA/SP é referência técnica da capital, NÃO lei de Jaú.
 Adequação entra como config por cidade: default técnico SVMA/CPFL +
-lei local quando verificada no texto integral. Compilado de Jaú
-(maio/2023, p.22-23) é índice de ementas: Lei 3.830/2003 consta só
-pela ementa; adequação de espécies em Jaú = PENDENTE do integral.
+lei local. Lei 3.830/2003 consolidada de Jaú LIDA em 21/12/2026
+(Câmara, URL em conformidade.py): art. 19 lista proibições de
+plantio em vias e veda tulipa-africana e leucena também em área
+particular urbana. Leitura do trecho 'vias' quanto a
+canteiro_central = PENDENTE (não afirmar alcance). Demais espécies:
+adequação local além do art. 19 segue PENDENTE.
 
 Fontes (acessadas 20/12/2026):
 - Portaria Intersecretarial 05/SMMA-SIS/02 (SP capital), itens
@@ -59,8 +62,12 @@ class ConfigAdequacao:
     lei_local: str | None = None
     verificacao_lei_local: str = "PENDENTE"  # integral não lido
     classificacao: dict = field(default_factory=lambda: dict(CLASSIFICACAO_7))
+    # Lei local verificada (Jaú art. 19); vazio noutras cidades.
+    proibidas_lei_local: dict = field(default_factory=dict)
 
     def finalidade(self, especie: str) -> tuple[str, str]:
+        if especie in self.proibidas_lei_local:
+            return ("proibida", self.proibidas_lei_local[especie])
         if especie in self.classificacao:
             return self.classificacao[especie]
         return ("pendente", "sem fonte/página registrada; não presumir")
@@ -68,9 +75,15 @@ class ConfigAdequacao:
 
 CONFIG_JAU_ADEQUACAO = ConfigAdequacao(
     municipio="Jaú/SP",
-    lei_local=("Lei 3.830/2003 disciplina arborização (ementa no "
-               "compilado oficial maio/2023 p.22-23); texto integral "
-               "PENDENTE — adequação de espécies não afirmada"),
+    lei_local=("Lei 3.830/2003 consolidada lida 21/12/2026 (Câmara); "
+               "art. 19 proibições em vias, tulipa-africana/leucena "
+               "também em área particular urbana; alcance de 'vias' "
+               "sobre canteiro_central PENDENTE"),
+    verificacao_lei_local="VERIFICADO_2026-12-21_parcial_art19",
+    proibidas_lei_local={
+        "tulipa_africana": "Lei 3.830/2003 art. 19 (vias e área particular urbana)",
+        "leucena": "Lei 3.830/2003 art. 19 (vias e área particular urbana)",
+    },
 )
 
 

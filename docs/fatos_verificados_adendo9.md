@@ -21,7 +21,7 @@ Portaria GM/MMA 1.639/2026 lida integralmente (DOU 13/03/2026):
 **sem sanção, sem prazo para município, sem condicionalidade de
 recurso, sem obrigação exigível.** Rebaixado de gatilho legal para
 narrativa. Export banda >=3 mantido, justificativa corrigida: alinha
-ao indicador IBGE (quesito 4.01, face de quadra + canteiro central)
+ao indicador IBGE (quesito 4.01, face de quadra + canteiro_central)
 e à diretriz 3-30-300, NÃO a obrigação legal.
 Baseline 45,5%: INDÍCIO, não consta da Portaria; manter nulo.
 
@@ -29,8 +29,12 @@ Baseline 45,5%: INDÍCIO, não consta da Portaria; manter nulo.
 Lei 10.257/2001: art. 40 §3º revisão do plano diretor pelo menos a
 cada dez anos; art. 41 plano diretor obrigatório >20 mil hab;
 art. 52 VII improbidade do prefeito que deixar de tomar providências
-para garantir a revisão. Jaú: LC 277/2006 e LC 389/2010 constam na
-página oficial. O framing "gatilho" está em hipóteses, não aqui.
+para garantir a revisão. Jaú (histórico, ADENDO 10): LC 277/2006
+(Plano Diretor) e LC 389/2010 (alterações, UDP 01–09) constam na
+página oficial — PDFs analisados não comprovam vigência atual nem
+trazem inventário arbóreo/meta quantitativa; LC 578/2020 consta
+declarada **inconstitucional** (ADI 2036117-24.2021.8.26.0000), não
+usar como norma vigente. O framing "gatilho" está em hipóteses.
 Lei 5.665/2025: PENDENTE, não localizada, NÃO PERSEGUIR.
 
 ## PMVA-SP

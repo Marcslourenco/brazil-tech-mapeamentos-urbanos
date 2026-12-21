@@ -202,7 +202,7 @@ grupos:
       - { id: saude_boa,               codigo: 401, nome: Boa,                 tarefa: classificacao_recorte, alerta: nenhum }
       - { id: saude_media,             codigo: 402, nome: Média,               tarefa: classificacao_recorte, alerta: nenhum }
       - { id: saude_ruim,              codigo: 403, nome: Ruim,                tarefa: classificacao_recorte, alerta: normal }
-      - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro vazio" }
+      - { id: cortada_sem_replantio,   codigo: 404, nome: Cortada sem replantio, tarefa: classificacao_recorte, alerta: normal, observacao: "Inclui toco e canteiro_calcada vazio" }
 
   drenagem_infraestrutura:
     descricao: "ADENDO 7 item 2: 501/502 mantidos, 503-505 reservados na mesma série; proposta 907-911 ANULADA. Fora do baseline até auditoria de licença; treino só no ciclo seguinte, após keyframes da rota + revisão humana. Rede subterrânea NÃO é classe."
@@ -247,8 +247,12 @@ reservados:
   - { id: nascente,         codigo: 905, nome: Nascente }
   - { id: mata_ciliar,      codigo: 906, nome: Mata ciliar }
 
-# Campo posicao (20/12/2026): atributo por arvore/deteccao, nao classe.
-# Dois denominadores nunca misturados: so-calcada (Fatec UDP 01,
-# 1.870/34km/2.107 so-calcada) vs calcada+canteiro_central (IBGE
-# Entorno). praca/outra_area_publica fora dos dois; ausente=PENDENTE.
+# Vocabulario ADENDO 10: termo isolado sem sufixo PROIBIDO.
+# canteiro_calcada = area/cova na calcada (m2, atributo, nao posicao);
+# canteiro_central = faixa entre pistas (posicao).
+# Campo posicao: atributo por arvore/deteccao, nao classe. Dois
+# ledgers nunca misturados, denominador em metros por ledger:
+# so-calcada (Fatec UDP 01, 1.870/deficit 2.107) vs
+# calcada+canteiro_central (IBGE Entorno). praca/outra_area_publica
+# fora dos dois; ausente=PENDENTE; ano de campo do censo PENDENTE.
 posicoes: [calcada, canteiro_central, praca, outra_area_publica]

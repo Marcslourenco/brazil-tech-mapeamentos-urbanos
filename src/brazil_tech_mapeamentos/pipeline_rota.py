@@ -100,6 +100,9 @@ class ResultadoRota:
     deteccoes_brutas: int
     objetos_contados: int                   # após contagem por rastreamento
     rotulo_detector: str
+    # (id do evento, frames em que a trilha foi vista) — suporte temporal p/
+    # descartar falso positivo de frame único (achado do dry-run C5)
+    suporte_frames: tuple[tuple[str, int], ...] = ()
 
 
 def _distancia_caixas(a: CaixaDeteccao, b: _TrilhaObjeto) -> float:
@@ -129,6 +132,8 @@ def processar_rota(
     concluidas: list[_TrilhaObjeto] = []
     brutas = 0
     sem_gps = 0
+    sequencial = 0  # id único por detecção criada (dry-run C5 achou colisão
+    # quando duas trilhas da mesma classe atualizam o "melhor" no mesmo frame)
 
     for frame in frames:
         instante = inicio_video + timedelta(seconds=frame.instante_s)
@@ -149,8 +154,9 @@ def processar_rota(
                 dist = _distancia_caixas(caixa, trilha_obj)
                 if dist <= melhor_dist:
                     candidata, melhor_dist = j, dist
+            sequencial += 1
             deteccao = Deteccao(
-                id=f"{caixa.classe_id}-{frame.indice}-{len(concluidas) + len(ativas)}",
+                id=f"{caixa.classe_id}-{frame.indice}-{sequencial}",
                 classe_id=caixa.classe_id, latitude=lat, longitude=lon,
                 timestamp=instante, confianca=caixa.confianca,
             )
@@ -198,4 +204,6 @@ def processar_rota(
         deteccoes_brutas=brutas,
         objetos_contados=len(objetos),
         rotulo_detector=detector.rotulo,
+        suporte_frames=tuple(
+            (obj.melhor.id, obj.quadros_vistos) for obj in concluidas),
     )

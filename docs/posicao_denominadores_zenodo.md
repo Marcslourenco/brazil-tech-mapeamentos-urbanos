@@ -37,24 +37,32 @@ Roboflow + augmentation), CC BY 4.0 do depósito Zenodo
 ## Campo `posicao`
 
 `posicao ∈ {calcada, canteiro_central, praca, outra_area_publica}`
-por árvore/detecção (`schema_evento.POSICOES`, taxonomia v6).
-Ausente = PENDENTE, fora de qualquer denominador.
+por árvore/detecção (`schema_evento.POSICOES`). Ausente = PENDENTE,
+fora de qualquer denominador.
 
-**Dois denominadores, nunca misturados**
-(`schema_evento.denominadores_posicao`):
+**Vocabulário (ADENDO 10 A):** o termo isolado, sem sufixo, é
+**proibido** em código/docs principais. `canteiro_calcada` = área/cova
+de plantio na calçada (m², atributo `canteiro_calcada_m2`, **não** é
+posição); `canteiro_central` = faixa entre pistas (posição).
 
-- **Só-calçada** — comparável ao censo Fatec UDP 01. O alvo
-  **1.870 árvores / 34 por km / déficit 2.107 é SÓ-CALÇADA** e
-  exclui canteiro; declarar isso em toda validação.
-- **Calçada + canteiro central** — comparável ao IBGE Entorno
-  (face de quadra + canteiro central).
-- `praca` e `outra_area_publica` fora dos dois.
+**Dois ledgers, nunca misturados**
+(`schema_evento.denominadores_posicao`), denominador de densidade
+sempre em **metros** percorridos do respectivo ledger (km é só
+apresentação derivada; sem metros declarados, densidade PENDENTE):
 
-## Protocolo de captura (canteiro)
+- **Ledger só-calçada** — comparável ao censo Fatec UDP 01:
+  **1.870 árvores, déficit 2.107 vs ideal dos autores, SÓ-CALÇADA**,
+  exclui `canteiro_central`. Metros de calçada do censo e ano de
+  campo (2017-18 citado) = **PENDENTE**, não afirmados.
+- **Ledger calçada+canteiro_central** — comparável ao IBGE Entorno
+  (face de quadra + `canteiro_central`).
+- `praca` e `outra_area_publica` fora dos dois ledgers.
 
-No trânsito brasileiro o canteiro central fica à **esquerda**;
+## Protocolo de captura (canteiro_central)
+
+No trânsito brasileiro o `canteiro_central` fica à **esquerda**;
 câmera só à direita não o vê. Em avenidas: enquadramento mais
-aberto para incluir o canteiro. Oclusão por tráfego em vias de
+aberto para incluir o `canteiro_central`. Oclusão por tráfego em vias de
 várias faixas = **limite de cobertura declarado** (dado envelhecido/
 sem cobertura, nunca ausência).
 
@@ -62,7 +70,7 @@ sem cobertura, nunca ausência).
 
 Posição muda a classe de risco, não só a contagem
 (`adequacao_especies.risco_por_posicao`): manga/abacate na calçada =
-risco pedestre (queda de fruto); no canteiro central = risco
+risco pedestre (queda de fruto); no `canteiro_central` = risco
 pedestre menor, mas fruto em pista = risco de derrapagem.
 
 ## Biodiversidade — HIPÓTESE, não fato

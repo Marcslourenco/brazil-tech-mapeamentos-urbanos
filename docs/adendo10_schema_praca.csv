@@ -1,0 +1,2 @@
+id,nome,destinacao,bairro_aproximacao,setor_ibge,area_m2,fonte,url_fonte,data_fonte,incerteza,posicao
+PENDENTE,PENDENTE,praca|bosque|area_verde|institucional|PENDENTE,PENDENTE,PENDENTE,PENDENTE,lei_denominacao|decreto_loteamento|edital|osm,PENDENTE,PENDENTE,alta_sem_cadastro_consolidado,praca

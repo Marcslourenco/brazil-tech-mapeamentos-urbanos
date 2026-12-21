@@ -20,13 +20,19 @@ TIPOS_EVENTO = frozenset(
     {"novo", "caido", "removido", "podado", "resolvido", "persistente"}
 )
 BANDAS_IBGE = ("0", "1-2", "3-4", ">=5")
-# Posicao da arvore/deteccao (20/12/2026). Dois denominadores, NUNCA
-# misturados: so-calcada (comparavel ao censo Fatec UDP 01, que contou
-# apenas calcadas: alvo 1.870 arvores / 34 por km / deficit 2.107 e
-# SO-CALCADA, exclui canteiro) e calcada+canteiro_central (comparavel
-# ao IBGE Entorno, face de quadra + canteiro central). praca e
-# outra_area_publica ficam fora dos dois. Sem posicao = PENDENTE,
-# nao entra em nenhum denominador.
+# Vocabulario ADENDO 10 (21/12/2026): o termo isolado, sem sufixo, e
+# PROIBIDO em codigo/docs principais. canteiro_calcada = area/cova de
+# plantio na calcada (m2, atributo canteiro_calcada_m2; NAO e posicao:
+# a arvore esta em posicao=calcada). canteiro_central = faixa entre
+# pistas (posicao). Confundir os dois mistura conformidade legal
+# (area minima) com denominador de contagem.
+# Posicao da arvore/deteccao. Dois ledgers/denominadores, NUNCA
+# misturados: ledger so-calcada (comparavel ao censo Fatec UDP 01:
+# 1.870 arvores, deficit 2.107 vs ideal dos autores; denominador em
+# METROS de calcada percorrida, PENDENTE de confirmacao; ano de campo
+# 2017-18 NAO afirmado = PENDENTE) e ledger calcada+canteiro_central
+# (comparavel ao IBGE Entorno, face de quadra + canteiro_central).
+# praca/outra_area_publica fora dos dois. Sem posicao = PENDENTE.
 POSICOES = frozenset(
     {"calcada", "canteiro_central", "praca", "outra_area_publica"})
 
@@ -71,6 +77,8 @@ class RegistroEvento:
     gps_precisao_m: float | None = None
     contagem_face: int | None = None  # árvores na face, para banda_ibge
     posicao: str | None = None  # POSICOES; None = PENDENTE
+    # Area da cova na calcada (ADENDO 10); None = PENDENTE, nunca 0.
+    canteiro_calcada_m2: float | None = None
     # Risco hídrico como contexto (ADENDO 5+6 Bloco 4.1): NULO sem fonte
     # oficial (mapa_oficial/registro_cidadao); nunca inferir risco.
     area_risco_inundacao: bool | None = None
@@ -100,7 +108,7 @@ class RegistroEvento:
         if self.confianca is not None and not (0 <= self.confianca <= 1):
             raise ValueError("confianca fora de 0–1")
         for nome in ("altura_incerteza_m", "inclinacao_incerteza_graus",
-                     "gps_precisao_m"):
+                     "gps_precisao_m", "canteiro_calcada_m2"):
             valor = getattr(self, nome)
             if valor is not None and valor < 0:
                 raise ValueError(f"{nome} não pode ser negativo")
@@ -113,7 +121,9 @@ class RegistroEvento:
         if self.contagem_face is not None:
             banda_ibge(self.contagem_face)  # valida >= 0
         if self.posicao is not None and self.posicao not in POSICOES:
-            raise ValueError(f"posicao desconhecida: {self.posicao!r}")
+            raise ValueError(
+                f"posicao desconhecida: {self.posicao!r}; use calcada "
+                "(cova = canteiro_calcada_m2) ou canteiro_central")
         if self.area_risco_inundacao is not None and not self.fonte_do_dado:
             raise ValueError("area_risco_inundacao exige fonte_do_dado")
         if self.fonte_do_dado is not None and self.fonte_do_dado not in (
@@ -160,6 +170,7 @@ def export_csv(registros: list[RegistroEvento],
         "inclinacao_incerteza_graus", "dap_cm", "volume_copa_m3",
         "cod_municipio_ibge", "setor_censitario", "face_quadra",
         "ultima_passada", "gps_precisao_m", "contagem_face", "posicao",
+        "canteiro_calcada_m2",
         "banda_ibge",
         "banda_ibge_ge3",
         "idade_dado_dias", "area_risco_inundacao",
@@ -197,14 +208,29 @@ def classificar_freshness(faces: list[dict], limiar_dias: int = 90,
     return resultado
 
 
-def denominadores_posicao(registros: list[RegistroEvento]) -> dict:
-    """Dois denominadores separados; nunca somar/misturar.
+def denominadores_posicao(registros: list[RegistroEvento], *,
+                          metros_so_calcada: float | None = None,
+                          metros_calcada_canteiro_central: float | None = None
+                          ) -> dict:
+    """Dois ledgers separados; nunca somar/misturar (ADENDO 10 B).
 
-    so_calcada: comparavel ao censo Fatec UDP 01 (1.870/34 km/2.107,
-    so calcada, exclui canteiro). calcada_canteiro: comparavel ao IBGE
-    Entorno (face + canteiro central). praca/outra_area_publica fora
-    dos dois; sem posicao = PENDENTE fora dos dois.
+    Ledger 1 so-calcada: comparavel ao censo Fatec UDP 01 (1.870
+    arvores; deficit 2.107 vs ideal dos autores; exclui
+    canteiro_central). Ledger 2 calcada+canteiro_central: comparavel
+    ao IBGE Entorno (face + canteiro_central). praca/
+    outra_area_publica fora dos dois; sem posicao = PENDENTE.
+
+    Denominador de densidade e sempre em METROS percorridos do
+    respectivo ledger (declarar metros; km e so apresentacao
+    derivada). Sem metros medidos/declarados: densidade PENDENTE,
+    nunca estimada. Ano de campo do censo (2017-18 citado) =
+    PENDENTE, nao afirmado.
     """
+    for nome, m in (("metros_so_calcada", metros_so_calcada),
+                    ("metros_calcada_canteiro_central",
+                     metros_calcada_canteiro_central)):
+        if m is not None and m <= 0:
+            raise ValueError(f"{nome} deve ser > 0 ou None (PENDENTE)")
     cont = {p: 0 for p in sorted(POSICOES)}
     sem = 0
     for r in registros:
@@ -213,13 +239,35 @@ def denominadores_posicao(registros: list[RegistroEvento]) -> dict:
             sem += 1
         else:
             cont[r.posicao] += 1
+
+    def _ledger(contagem, metros):
+        return {
+            "contagem": contagem,
+            "denominador_metros": metros,
+            "arvores_por_100m": (None if metros is None
+                                 else contagem / metros * 100),
+            "arvores_por_km": (None if metros is None
+                               else contagem / metros * 1000),
+            "densidade_status": "PENDENTE" if metros is None else "ok",
+        }
+
+    ledger1 = _ledger(cont["calcada"], metros_so_calcada)
+    ledger2 = _ledger(cont["calcada"] + cont["canteiro_central"],
+                      metros_calcada_canteiro_central)
     return {
         "por_posicao": cont,
         "sem_posicao_pendente": sem,
+        "ledgers": {
+            "ledger_so_calcada_fatec": ledger1,
+            "ledger_calcada_canteiro_central_ibge": ledger2,
+        },
         "denominador_so_calcada_fatec": cont["calcada"],
-        "denominador_calcada_canteiro_ibge": (
+        "denominador_calcada_canteiro_central_ibge": (
             cont["calcada"] + cont["canteiro_central"]),
         "fora_dos_dois": cont["praca"] + cont["outra_area_publica"],
-        "regra": ("nunca misturar: alvo Fatec 1870/34km/2107 e "
-                  "so-calcada; IBGE Entorno e calcada+canteiro"),
+        "censo_fatec_ano_campo": "PENDENTE (2017-18 nao afirmado)",
+        "regra": ("nunca misturar os dois ledgers; denominador em "
+                  "metros por ledger; alvo Fatec 1870/deficit 2107 e "
+                  "so-calcada, IBGE Entorno e "
+                  "calcada+canteiro_central"),
     }

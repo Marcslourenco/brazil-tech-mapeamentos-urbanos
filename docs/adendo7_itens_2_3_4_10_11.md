@@ -24,14 +24,17 @@ Jaú: N=0 de M=9.084 faces oficiais (residencial 5.925); proxy OSM
 setores selecionados da pesquisa.
 
 ## Item 10 — Conformidade por config
-`conformidade.py`: limiar por cidade em config, não hardcoded. Jaú:
-fuste >=1,80 m altura e canteiro >=1,0 m² (Lei 3.830/2003), 1 árvore/
-nova edificação Habite-se (Lei 5.249/2019) — valores do ADENDO 7,
-verificação no compilado oficial **PENDENTE** (busca 19/12/2026 só
-confirmou as leis via artigo SciELO; texto legal não lido). Déficit
-2.107 = indicador ideal dos autores, não ilegalidade; 73/km, H'>4,
-teto 15% = referência; SVMA/SP 2,0 m² = recomendação. Sem medição:
-PENDENTE (F1.5/F8).
+`conformidade.py`: limiar por cidade em config, não hardcoded.
+**ERRATA ADENDO 10 (21/12/2026): valores 1,80 m / 1,0 m² SUPERADOS.**
+Lei 3.830/2003 consolidada lida na Câmara: `canteiro_calcada`
+mínimo 0,25 m² (art. 6º, f), tronco único **preferencial** 2,00 m
+(art. 12, redação Lei 5.159/2017), inventário atualizado dever da
+Prefeitura (art. 7º), proibidas tulipa-africana/leucena (art. 19;
+alcance de "vias" sobre `canteiro_central` PENDENTE). 1 árvore/nova
+edificação Habite-se (Lei 5.249/2019). Déficit 2.107 = indicador
+ideal dos autores, não ilegalidade; 73/km, H'>4, teto 15% =
+referência; SVMA/SP `canteiro_calcada` 2,0 m² = recomendação.
+Sem medição: PENDENTE. Detalhe: `docs/adendo10_a_b_vocabulario_reguas.md`.
 
 ## Item 11 — Schema Silva Filho 2002
 VERIFICADO SciELO 19/12/2026, Revista Árvore 26(5):629-642:

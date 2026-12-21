@@ -47,7 +47,7 @@ def test_posicao_validacao_e_denominadores():
             _reg("outra_area_publica", "5"), _reg(None, "6")]
     d = denominadores_posicao(regs)
     assert d["denominador_so_calcada_fatec"] == 2
-    assert d["denominador_calcada_canteiro_ibge"] == 3
+    assert d["denominador_calcada_canteiro_central_ibge"] == 3
     assert d["fora_dos_dois"] == 2
     assert d["sem_posicao_pendente"] == 1
     with pytest.raises(ValueError):
