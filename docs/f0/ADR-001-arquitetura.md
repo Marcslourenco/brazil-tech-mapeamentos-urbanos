@@ -32,7 +32,7 @@ MindMeld, inferência embarcada em tempo real, Street View.
 - Segmentação (máscara + área m² + severidade): buraco_asfalto, mato_alto,
   entulho_construcao, lixo_irregular (ADENDO 2 B2d).
 - Classificação sobre recorte (2º estágio): saúde da árvore
-  (boa/media/ruim/cortada_sem_replantio).
+  (boa/media/ruim; estado canteiro_calcada_vazio e evento arvore_removida_sem_replantio separados, P4 21/12/2026).
 - Anotação: SAM em poucos keyframes → treinar → propagar → revisão humana
   (ADENDO 2 B2a). Smart Annotation gratuito da Platform quando disponível.
 - Escala local por faixas tracejadas (normas CONTRAN) e referências conhecidas
