@@ -31,3 +31,10 @@ fragmento <0,5 ha não medível; série por fragmento PENDENTE raster GEE.
 7. Escala: MapBiomas 30m fragmento grande/série; Sentinel-2 10m >=0,2 ha;
 alta resolução perímetro praça, data captura Esri PENDENTE.
 8-9. Acima. 10. Este estágio.
+
+## Correção 21/12/2026 (alerta 2.173 ha)
+Os 420 fragmentos são "cobertura vegetal verde por índice, composição não
+discriminada" — não mata, não remanescente, não copa. Ver
+docs/alerta_2173ha_cobertura_verde_2026-12-21.md: triagem WorldCover mostra
+maioria lavoura+campo; APP candidata ANA fechada (186,1 ha ciliares
+candidatos); cruzamento MapBiomas PENDENTE de GEE/login.
