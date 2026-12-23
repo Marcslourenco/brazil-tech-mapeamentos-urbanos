@@ -23,7 +23,6 @@ Saída: imprime JSON e grava fechamento_app_worldcover_canonico_2026-12-23.json 
 Sem contato externo além da leitura pública do tile; custo zero; não commitar.
 """
 import json
-import os
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -34,7 +33,7 @@ from pyproj import Geod, Transformer
 from rasterio.features import rasterize
 from rasterio.windows import from_bounds
 from shapely import make_valid
-from shapely.geometry import Polygon, shape
+from shapely.geometry import shape
 from shapely.ops import transform as shp_transform
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
