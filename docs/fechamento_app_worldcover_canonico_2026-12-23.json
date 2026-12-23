@@ -1,0 +1,149 @@
+{
+ "fontes": {
+  "zip": "/home/hatch/workspace/your_files/brazil-tech/dados_jau_painel_2026-12-21.zip",
+  "zip_sha256": "7e9119b51bba8e85ca009284f27110ce74733ff355ba90fa03ee93eccaa9ba2e",
+  "worldcover_tile": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_S24W051_Map.tif",
+  "worldcover_epoca": "2021 v200, 10 m, CC BY 4.0 (ESA)",
+  "crs_area": "EPSG:32722 (UTM 22S/WGS84)"
+ },
+ "fragmentos": {
+  "n": 412,
+  "invalidos_na_origem": 138,
+  "soma_area_ha": 2145.259999999947,
+  "uniao_area_ha": 2145.259999999946,
+  "sobreposicao_entre_fragmentos_ha": 1.1175870895385741e-12,
+  "soma_area_ha_propriedade_zip": 2145.2599999999998,
+  "dentro_perimetro_ha": 2142.5891485225884,
+  "fora_perimetro_ha": 2.6708514773530236
+ },
+ "app": {
+  "declarado_ha": 238.8,
+  "geometria_zip_utm22s_ha": 236.03135674480055,
+  "partes": 14,
+  "vertices_por_parte": [
+   653,
+   114,
+   47,
+   42,
+   38,
+   32,
+   13,
+   10,
+   10,
+   9,
+   7,
+   7,
+   5,
+   5
+  ],
+  "menor_parte_ha": 0.022364643819732154,
+  "maior_parte_ha": 169.85267950400768,
+  "soma_partes_ha": 236.03135674480055,
+  "sobreposicao_entre_partes_ha": 0.0,
+  "valida": true,
+  "validade": "Valid Geometry",
+  "sirgas2000_utm22s_ha": 236.03135673929472,
+  "geodesica_wgs84_ha": 235.84894944576862,
+  "utm23s_errado_ha": 236.4414886259045,
+  "web_mercator_3857_ha": 276.80170784492043,
+  "dentro_fragmentos_ha": 168.94934810036747,
+  "fora_fragmentos_ha": 67.08200864445386,
+  "dentro_mais_fora_ha": 236.03135674482132,
+  "residuo_interno_ha": -2.0780134946107863e-11,
+  "delta_declarado_menos_geometria_ha": 2.768643255199464,
+  "dentro_perimetro_ha": 234.58185915059786,
+  "fora_perimetro_ha": 1.449497594200071,
+  "dentro_fragmentos_e_perimetro_ha": 168.926727402098,
+  "fora_fragmentos_dentro_perimetro_ha": 65.6551317485186,
+  "fora_fragmentos_fora_perimetro_ha": 1.4268768959343823
+ },
+ "app_reconstrucao_buffer_fontes_zip": {
+  "buffer30_50_depois_clip_perimetro_ha": 237.2721974564604,
+  "linhas_clipadas_depois_buffer_sem_clip_final_ha": 244.10054962315675,
+  "linhas_clipadas_depois_buffer_com_clip_final_ha": 235.5604195309595,
+  "soma_buffers_individuais_sem_uniao_clipados_ha": 247.69765276953171,
+  "diferenca_simetrica_recon_clip_vs_geometria_zip_ha": 12.292378309890067
+ },
+ "perimetro_km2": 61.56672928175781,
+ "worldcover_recorte": {
+  "arquivo": "/home/hatch/workspace/brazil-tech-mapeamentos/mapa_base/ledger_area/worldcover_2021_v200_recorte_jau.tif",
+  "bounds": [
+   -48.61566666666667,
+   -22.35175,
+   -48.48016666666667,
+   -22.243166666666667
+  ],
+  "resolucao_graus": [
+   8.333333333333333e-05,
+   -8.333333333333333e-05
+  ],
+  "nodata": 0.0
+ },
+ "worldcover_fragmentos_412": {
+  "total_poligono_ha": 2145.259999999946,
+  "por_classe_ha": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 599.844562912287,
+   "20 shrubland (arbustiva)": 0.25438480766731736,
+   "30 grassland (campo/pasto)": 644.4921338262163,
+   "40 cropland (lavoura)": 768.0838333625446,
+   "50 built-up (construída)": 126.6568555809085,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 4.059552764788388,
+   "80 permanent water bodies (água)": 1.8607483009639088,
+   "90 herbaceous wetland": 0.007928495369105917
+  },
+  "por_classe_pct": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 27.961392228088997,
+   "20 shrubland (arbustiva)": 0.011857994260244621,
+   "30 grassland (campo/pasto)": 30.042611796529673,
+   "40 cropland (lavoura)": 35.8037642692524,
+   "50 built-up (construída)": 5.904032871582544,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 0.18923360174470646,
+   "80 permanent water bodies (água)": 0.0867376588834899,
+   "90 herbaceous wetland": 0.000369582025913228
+  },
+  "soma_classes_ha": 2145.260000050745,
+  "residuo_sem_classe_ha": -5.0798917072825134e-08
+ },
+ "worldcover_app_dentro_fragmentos": {
+  "total_poligono_ha": 168.9493481003674,
+  "por_classe_ha": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 106.73187036692028,
+   "30 grassland (campo/pasto)": 32.159135657355655,
+   "40 cropland (lavoura)": 23.92584789864614,
+   "50 built-up (construída)": 4.345649478365083,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 0.6181335519786372,
+   "80 permanent water bodies (água)": 1.168711151056903
+  },
+  "por_classe_pct": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 63.173887065556656,
+   "30 grassland (campo/pasto)": 19.034779369643346,
+   "40 cropland (lavoura)": 14.161550883542066,
+   "50 built-up (construída)": 2.5721611401444844,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 0.3658691548258735,
+   "80 permanent water bodies (água)": 0.6917523886286967
+  },
+  "soma_classes_ha": 168.9493481043227,
+  "residuo_sem_classe_ha": -3.955307192882174e-09
+ },
+ "worldcover_app_fora_fragmentos": {
+  "total_poligono_ha": 67.08200864445384,
+  "por_classe_ha": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 16.046833554376043,
+   "30 grassland (campo/pasto)": 7.251114601032577,
+   "40 cropland (lavoura)": 7.292197240179355,
+   "50 built-up (construída)": 33.24363865136141,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 1.2420367530367133,
+   "80 permanent water bodies (água)": 2.0061878460277773
+  },
+  "por_classe_pct": {
+   "10 tree cover (cobertura arbórea, inclui silvicultura)": 23.921218041378303,
+   "30 grassland (campo/pasto)": 10.80932838410479,
+   "40 cropland (lavoura)": 10.870570794666053,
+   "50 built-up (construída)": 49.55671322777229,
+   "60 bare/sparse vegetation (solo exposto/esparso)": 1.8515199203704846,
+   "80 permanent water bodies (água)": 2.990649634033646
+  },
+  "soma_classes_ha": 67.08200864601388,
+  "residuo_sem_classe_ha": -1.5600392089254456e-09
+ }
+}
