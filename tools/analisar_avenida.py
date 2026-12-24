@@ -31,10 +31,12 @@ def probe(p):
         size = Path(p).stat().st_size
         off = 0
         while off + 8 <= size and len(atoms) < 30:
-            f.seek(off); hdr = f.read(8)
+            f.seek(off)
+            hdr = f.read(8)
             if len(hdr) < 8:
                 break
-            sz = int.from_bytes(hdr[:4], "big"); typ = hdr[4:8].decode("latin1")
+            sz = int.from_bytes(hdr[:4], "big")
+            typ = hdr[4:8].decode("latin1")
             if sz == 1:
                 sz = int.from_bytes(f.read(8), "big")
             elif sz == 0:
@@ -107,12 +109,14 @@ def detect(p, out_csv, fps=2):
     with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else
                            ["t_s", "modelo", "classe", "conf", "x1", "y1", "x2", "y2", "w_img", "h_img"])
-        w.writeheader(); w.writerows(rows)
+        w.writeheader()
+        w.writerows(rows)
     return {"frames_amostrados": nframes, "deteccoes": len(rows),
             "custo_s": {k: round(v, 1) for k, v in cost.items()}}
 
 if __name__ == "__main__":
-    outdir = Path(sys.argv[-1]); outdir.mkdir(parents=True, exist_ok=True)
+    outdir = Path(sys.argv[-1])
+    outdir.mkdir(parents=True, exist_ok=True)
     result = {}
     for p in sys.argv[1:-1]:
         name = Path(p).stem

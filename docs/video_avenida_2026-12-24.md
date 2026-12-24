@@ -110,3 +110,34 @@ contra a verdade 27. E subir ao Drive os ORIGINAIS da avenida (subida e
 volta) sem passar por app que recomprime: sem eles, itens 1/2/6/7/8
 seguem parciais. FP=0 seria silêncio, não precisão; porte sem escala =
 PENDENTE; mata ciliar no ledger de área; held-out e vídeos fora de treino.
+
+## Correção de premissa (17:34 BRT, substitui a anterior)
+
+É **passada única** (~313 s, queda dentro dela); a segunda passada
+**não foi enviada** — não é upload pendente no Drive. Sem fusão entre
+passadas, sem piso/pontual/teto, sem IDF1. Corte de uso: **~290 s**
+(movimento abrupto desde 290,9 s; interior/céu ~296–313,7 s descartado,
+LGPD). Resolução real do caminho de envio: 854×480 (WhatsApp recomprime;
+original não recebido).
+
+Classificação de trechos por tempo de vídeo (amostragem visual privada
+a cada 15 s; **sem posição** — sincronia impossível, contagem por trecho
+PENDENTE, nada somado como árvore de via):
+- ~15–30 s: torres de transmissão ao fundo à esquerda — faixa de
+  servidão **indeterminada, largura PENDENTE** de fonte oficial;
+  vegetação na faixa não classificada sem geometria da faixa.
+- ~120 s: fileira de palmeiras à direita (calçada) — morfologia distinta
+  de copa; detecção v3 ali não validada como contagem.
+- ~60–210 s: copas grandes contínuas no canteiro à esquerda (incl.
+  mangueiras prováveis — espécie NÃO confirmada por frame 480p;
+  frutífera segue FN por desenho, ID 212 sem detector).
+- Canteiro gramado com mato alto ao longo do percurso: F1.2 mato_alto
+  8 detecções ≥0,25 são positivos candidatos coerentes com o visual,
+  sem verdade de campo.
+- Placas de trânsito visíveis em cruzamentos: E1 (310) FN por desenho;
+  anotação futura só com revisão humana e portões de bbox/vazamento.
+
+Comparação com Luiz Zanola segue apenas indicativa de morfologia/
+enquadramento (copa inteira × truncada; canteiro contínuo × calçada),
+não de resolução nem de contagem. Próximo: Luiz Zanola corrigida
+(verdade 27) + segunda passada da avenida em original, suporte firme.
