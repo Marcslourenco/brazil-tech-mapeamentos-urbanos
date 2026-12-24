@@ -48,13 +48,13 @@ calibração atravessa a queda; não há regime pós-queda aproveitável.
 
 ## 4. Configuração da via (evidência visual, frames privados)
 
-Pista lateral única no quadro; **canteiro central gramado largo à
+Pista lateral única no quadro; **canteiro_central gramado largo à
 ESQUERDA** com fileira de árvores; calçada e fachadas à direita. A outra
 pista, se existe, não aparece — pista dupla NÃO confirmada pelo vídeo.
-Largura do canteiro: medição PENDENTE (declarado 2–4 m, visual sugere
+Largura do canteiro_central: medição PENDENTE (declarado 2–4 m, visual sugere
 mais; não afirmar). Faixas beirada A/centro/B: indeterminado sem largura.
 Lado das detecções v3 ≥0,25 pré-queda (terços do quadro): esquerda 510,
-centro 230, direita 153 — concentração no canteiro, coerente.
+centro 230, direita 153 — concentração no canteiro_central, coerente.
 
 ## 5. Modelos e custo
 
@@ -74,10 +74,10 @@ cópia é 480p — variável resolução NÃO isolada. v3 ≥0,25 pré-queda:
 870 detecções, 504/582 frames com detecção (86,6%), 1,49 det/frame.
 Luiz Zanola v3: descida 119 det, 71/85 frames (83,5%), 1,40/frame;
 subida 79, 54/76 (71%), 1,04/frame. Ruas com densidades distintas
-(canteiro contínuo × calçada): comparação indicativa apenas.
+(canteiro_central contínuo × calçada): comparação indicativa apenas.
 Detecções/100 m: NÃO calculado — distância do trecho filmado é
 incerta sem sincronia. Grupo: máximo 7 simultâneas ≥0,25 (copa contínua
-do canteiro); sem verdade de grupo nesta avenida, separação não validada.
+do canteiro_central); sem verdade de grupo nesta avenida, separação não validada.
 FPS usado: 2 fps uniforme; 10–15 fps seletivo não rodado (sem grupo
 de referência para medir ganho).
 
@@ -128,16 +128,16 @@ PENDENTE, nada somado como árvore de via):
   vegetação na faixa não classificada sem geometria da faixa.
 - ~120 s: fileira de palmeiras à direita (calçada) — morfologia distinta
   de copa; detecção v3 ali não validada como contagem.
-- ~60–210 s: copas grandes contínuas no canteiro à esquerda (incl.
+- ~60–210 s: copas grandes contínuas no canteiro_central à esquerda (incl.
   mangueiras prováveis — espécie NÃO confirmada por frame 480p;
   frutífera segue FN por desenho, ID 212 sem detector).
-- Canteiro gramado com mato alto ao longo do percurso: F1.2 mato_alto
+- Canteiro_central gramado com mato alto ao longo do percurso: F1.2 mato_alto
   8 detecções ≥0,25 são positivos candidatos coerentes com o visual,
   sem verdade de campo.
 - Placas de trânsito visíveis em cruzamentos: E1 (310) FN por desenho;
   anotação futura só com revisão humana e portões de bbox/vazamento.
 
 Comparação com Luiz Zanola segue apenas indicativa de morfologia/
-enquadramento (copa inteira × truncada; canteiro contínuo × calçada),
+enquadramento (copa inteira × truncada; canteiro_central contínuo × calçada),
 não de resolução nem de contagem. Próximo: Luiz Zanola corrigida
 (verdade 27) + segunda passada da avenida em original, suporte firme.
