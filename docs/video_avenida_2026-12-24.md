@@ -1,0 +1,112 @@
+# Vídeo avenida (Dudu Ferraz) 24/12/2026 — checagens 1–10
+
+Material fora de treino; nenhum frame neste relatório (LGPD); R-GOV integral.
+
+## 0. O que realmente chegou (diverge do anunciado)
+
+- **Drive: os 2 vídeos originais NÃO estão lá** (conferido 17:21–17:33 BRT;
+  arquivo mais recente segue o da Luiz Zanola, 13:44). Upload não concluído
+  ou não iniciado — PENDENTE do coletor.
+- **1 vídeo anexado via WhatsApp**: 70.492.175 bytes, SHA-256
+  `971abb07…6f21d`, **854×480, ~23,7 fps, 313,67 s, 1,80 Mbps, mp42, sem
+  `creation_time`** = cópia recomprimida, NÃO o original. Não prova 1080p;
+  é resolução MENOR que a Luiz Zanola (1024×576).
+- **Logs anexados são novos**: mesmo track `20261224-132348` continuado —
+  prefixo de 113 pontos idêntico ao log Luiz Zanola + 827 pontos novos
+  (940 total). GPX SHA-256 `83838ad1…55da`, KML `2a706a63…2ecc`
+  (anteriores: `be0ae437…`, `3cddb014…`); KML e GPX = mesmo log em 2 formatos, não somar.
+
+## 1. Integridade
+
+Vídeo anexado: moov presente (offset 48, faststart), mdat íntegro,
+7.439 frames decodificados até o fim, sem truncamento — a recompressão
+WhatsApp já remuxou; integridade do ORIGINAL (que desligou gravando)
+segue NÃO VERIFICADA até ele chegar ao Drive. Log GPS: XML íntegro,
+mas **parcial por construção**: termina 17:03:05 local a 38 km/h,
+sem desaceleração = corte pela queda/desligamento.
+
+## 2. Segmentação e sincronia
+
+GPS local (UTC−3): 13:23–13:28 Luiz Zanola (antigo); lacuna 3 h;
+16:28:50 fix breve; lacuna 17,5 min; 16:46–16:49 parado;
+**16:50–16:55:50 subida ~2,69 km**; lacuna 176 s (retorno);
+**16:58:46–17:03:05 volta ~1,68 km, cortada em movimento**.
+Waypoints Inicio/Retorno/Fim 16:35:58/16:36:35/16:36:51 no mesmo ponto
+— anteriores à retomada do track, não ancoram o vídeo.
+Vídeo sem `creation_time`: **sincronia timestamp→lat/lon IMPOSSÍVEL**
+nesta cópia; nenhum offset estimado. Âncora de evento (queda no fim do
+vídeo × fim abrupto do GPS) é HIPÓTESE de que é a volta terminando
+~17:03 — declarada, não usada para posição métrica. Relógio aparelho ×
+GPS: não conferível sem metadado do original.
+
+## 3. Regimes (queda)
+
+Diff entre frames 2 fps: mediana 28,1; picos extremos de 290,9 s em
+diante (máx 148,7 a 300,0 s). **Regime útil 0–~290 s; queda/inutilizável
+~291–313,7 s** (céu/interior/volante), excluído das contagens. Nenhuma
+calibração atravessa a queda; não há regime pós-queda aproveitável.
+
+## 4. Configuração da via (evidência visual, frames privados)
+
+Pista lateral única no quadro; **canteiro central gramado largo à
+ESQUERDA** com fileira de árvores; calçada e fachadas à direita. A outra
+pista, se existe, não aparece — pista dupla NÃO confirmada pelo vídeo.
+Largura do canteiro: medição PENDENTE (declarado 2–4 m, visual sugere
+mais; não afirmar). Faixas beirada A/centro/B: indeterminado sem largura.
+Lado das detecções v3 ≥0,25 pré-queda (terços do quadro): esquerda 510,
+centro 230, direita 153 — concentração no canteiro, coerente.
+
+## 5. Modelos e custo
+
+v3 `arvore` (SHA `780893c1…2e94`) + F1.2 (best.pt SHA `7ec9adfb…2df0`,
+portes VOID não usados). 620 frames a 2 fps: v3 60,2 s CPU, F1.2 59,2 s
+→ **~11,5 s de CPU por minuto de vídeo por modelo** nesta VM.
+F1.2 ≥0,25: buraco_asfalto 25, mato_alto 8, poste_caido 4,
+fumaca_incendio 2 — sem verdade de campo, são candidatos, não ocorrências
+confirmadas (poste/fumaça abaixo do portão, não prometer alerta).
+FN por DESENHO: boca_lobo 501, placa E1 310, frutíferas 202/211,
+poda/saúde — sem detector, separados de FN por dado/limiar.
+
+## 6. Experimento de geometria (indicativo, não controlado)
+
+Captura melhorou no enquadramento (copa inteira, capô mínimo) mas a
+cópia é 480p — variável resolução NÃO isolada. v3 ≥0,25 pré-queda:
+870 detecções, 504/582 frames com detecção (86,6%), 1,49 det/frame.
+Luiz Zanola v3: descida 119 det, 71/85 frames (83,5%), 1,40/frame;
+subida 79, 54/76 (71%), 1,04/frame. Ruas com densidades distintas
+(canteiro contínuo × calçada): comparação indicativa apenas.
+Detecções/100 m: NÃO calculado — distância do trecho filmado é
+incerta sem sincronia. Grupo: máximo 7 simultâneas ≥0,25 (copa contínua
+do canteiro); sem verdade de grupo nesta avenida, separação não validada.
+FPS usado: 2 fps uniforme; 10–15 fps seletivo não rodado (sem grupo
+de referência para medir ganho).
+
+## 7. Fusão
+
+NÃO executada: só chegou 1 passada (recomprimida) e sem sincronia GPS.
+Correções D ativas no código (tolerância apertada, singleton entre
+passadas, faixa central indeterminada, contexto) não têm o que fundir.
+Nenhum piso/pontual/teto desta avenida — seria número sem base.
+
+## 8. O que NÃO valida
+
+Contagem (sem verdade de campo; 13/14/27 é Luiz Zanola, não transfere);
+IDF1/ID-switch (sem identidade GT); cobertura geral; atribuição de face
+(sem sincronia). Marco de GPS sincronizado NÃO atingido neste material:
+log existe e cobre subida/volta, mas o vídeo recebido não tem relógio.
+Homografia: PENDENTE (sem referência de escala nem sincronia).
+
+## 9. LGPD
+
+Frames só no armazenamento privado; relatório só com agregados.
+Placas/rostos exigiriam desfoque antes de qualquer saída.
+
+## 10. Próximo teste de maior valor (registrado)
+
+Re-dirigir Luiz Zanola com captura corrigida (1080p conferido em teste
+de 10 s, inclinação para cima, GPS antes/depois, âncoras INICIO/RETORNO/
+FIM, parado 10 s nas pontas, suporte firme) — isola a variável captura
+contra a verdade 27. E subir ao Drive os ORIGINAIS da avenida (subida e
+volta) sem passar por app que recomprime: sem eles, itens 1/2/6/7/8
+seguem parciais. FP=0 seria silêncio, não precisão; porte sem escala =
+PENDENTE; mata ciliar no ledger de área; held-out e vídeos fora de treino.
