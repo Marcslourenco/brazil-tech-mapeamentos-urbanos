@@ -141,3 +141,34 @@ Comparação com Luiz Zanola segue apenas indicativa de morfologia/
 enquadramento (copa inteira × truncada; canteiro_central contínuo × calçada),
 não de resolução nem de contagem. Próximo: Luiz Zanola corrigida
 (verdade 27) + segunda passada da avenida em original, suporte firme.
+
+## Arquivo do Drive "subindo avenida dudu.mp4" (conferido 24/12 18:00–18:05 BRT)
+
+- Localizado no Drive: `subindo avenida dudu.mp4`, 70.480.750 bytes,
+  SHA-256 `05ca6ce3…97c3`, MD5 confere com o Drive, upload criado
+  17:42:17 BRT, tamanho/MD5 estáveis em 6 checagens (18:01–18:03 BRT).
+  Nenhum outro arquivo novo apareceu no Drive nesse intervalo; se há
+  outro upload em curso, ele não estava visível até 18:03 — PENDENTE.
+- Integridade: moov presente (offset 48), 7.439 frames, 313,64 s de
+  vídeo / 313,67 s de contêiner, sem truncamento. **Resolução real
+  854×480, ~23,7 fps, 1,80 Mbps, sem `creation_time`** — NÃO é 1080p;
+  o caminho de envio/gravação entregou 480p de novo.
+- **É a MESMA passada da cópia WhatsApp já analisada, não uma segunda:**
+  mesma duração ao milissegundo, mesmos 7.439 frames, mesma queda
+  (~291 s) e mesmo interior descartado; SSIM médio 0,940 / PSNR 32,4 dB
+  entre os dois arquivos (diferença = recompressão, 11.425 bytes).
+  Nome "subindo" não cria passada nova: **sem fusão, sem contagem nova**
+  — valem as detecções e ressalvas acima para este conteúdo.
+- Direção (subida × volta) **INDETERMINADA** pelo material: o nome diz
+  subida, a queda no fim era atribuída à volta; sem sincronia não dá
+  para resolver. Confirmar com o coletor; não rotular por suposição.
+- Sincronia GPS: **IMPOSSÍVEL** também neste arquivo — sem
+  `creation_time`; mtime do aparelho 16:26:15 BRT não casa com os
+  trechos do log (subida 16:50–16:55:50; volta 16:58:46–17:03:05) e
+  nenhum offset foi estimado. Posição métrica, homografia e face
+  automática seguem PENDENTES/IMPOSSÍVEIS neste material.
+- LGPD: nenhum frame publicado; folhas de contato usadas na comparação
+  foram apagadas após a conferência. Vídeo fora de treino.
+- Para fechar: subir o ORIGINAL da outra passada (a que falta) e, se
+  possível, conferir propriedades 1920×1080 no arquivo já no Drive —
+  este chegou 854×480.
