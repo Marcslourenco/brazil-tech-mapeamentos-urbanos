@@ -2,6 +2,12 @@
 
 Material fora de treino; nenhum frame neste relatório (LGPD); R-GOV integral.
 
+> **Correção do coletor (24/12/2026 18:11 BRT):** o vídeo analisado é a
+> **subida da Av. Dudu Ferraz, sentido centro→bairro**, o mesmo enviado
+> anteriormente; a queda do celular ocorreu nessa passada. A volta não
+> foi enviada. Sem segunda passada: **sem fusão e sem contagem validada**.
+> As seções históricas abaixo valem com esta correção.
+
 ## 0. O que realmente chegou (diverge do anunciado)
 
 - **Drive: os 2 vídeos originais NÃO estão lá** (conferido 17:21–17:33 BRT;
@@ -34,10 +40,12 @@ GPS local (UTC−3): 13:23–13:28 Luiz Zanola (antigo); lacuna 3 h;
 Waypoints Inicio/Retorno/Fim 16:35:58/16:36:35/16:36:51 no mesmo ponto
 — anteriores à retomada do track, não ancoram o vídeo.
 Vídeo sem `creation_time`: **sincronia timestamp→lat/lon IMPOSSÍVEL**
-nesta cópia; nenhum offset estimado. Âncora de evento (queda no fim do
-vídeo × fim abrupto do GPS) é HIPÓTESE de que é a volta terminando
-~17:03 — declarada, não usada para posição métrica. Relógio aparelho ×
-GPS: não conferível sem metadado do original.
+nesta cópia; nenhum offset estimado. A hipótese inicial de que seria a
+volta terminando ~17:03 foi **revogada pela correção do coletor em
+24/12 18:11 BRT**: é a **subida, sentido centro→bairro**, e a queda
+ocorreu nessa passada. Isso não cria sincronia nem autoriza casar o
+vídeo com um trecho específico do log. Relógio aparelho × GPS: não
+conferível sem metadado do original.
 
 ## 3. Regimes (queda)
 
@@ -106,8 +114,8 @@ Placas/rostos exigiriam desfoque antes de qualquer saída.
 Re-dirigir Luiz Zanola com captura corrigida (1080p conferido em teste
 de 10 s, inclinação para cima, GPS antes/depois, âncoras INICIO/RETORNO/
 FIM, parado 10 s nas pontas, suporte firme) — isola a variável captura
-contra a verdade 27. E subir ao Drive os ORIGINAIS da avenida (subida e
-volta) sem passar por app que recomprime: sem eles, itens 1/2/6/7/8
+contra a verdade 27. E subir ao Drive o ORIGINAL da subida sem
+recompressão e a volta, ainda não enviada: sem eles, itens 1/2/6/7/8
 seguem parciais. FP=0 seria silêncio, não precisão; porte sem escala =
 PENDENTE; mata ciliar no ledger de área; held-out e vídeos fora de treino.
 
@@ -159,9 +167,11 @@ não de resolução nem de contagem. Próximo: Luiz Zanola corrigida
   entre os dois arquivos (diferença = recompressão, 11.425 bytes).
   Nome "subindo" não cria passada nova: **sem fusão, sem contagem nova**
   — valem as detecções e ressalvas acima para este conteúdo.
-- Direção (subida × volta) **INDETERMINADA** pelo material: o nome diz
-  subida, a queda no fim era atribuída à volta; sem sincronia não dá
-  para resolver. Confirmar com o coletor; não rotular por suposição.
+- Direção **confirmada pelo coletor em 24/12 18:11 BRT**: é o mesmo
+  vídeo enviado anteriormente, gravado na **subida da avenida, sentido
+  centro→bairro**. A queda do celular ocorreu **nessa passada de
+  subida**. A segunda passada, a volta, **não foi enviada**; portanto
+  segue sem fusão entre passadas e sem contagem nova.
 - Sincronia GPS: **IMPOSSÍVEL** também neste arquivo — sem
   `creation_time`; mtime do aparelho 16:26:15 BRT não casa com os
   trechos do log (subida 16:50–16:55:50; volta 16:58:46–17:03:05) e
@@ -169,6 +179,7 @@ não de resolução nem de contagem. Próximo: Luiz Zanola corrigida
   automática seguem PENDENTES/IMPOSSÍVEIS neste material.
 - LGPD: nenhum frame publicado; folhas de contato usadas na comparação
   foram apagadas após a conferência. Vídeo fora de treino.
-- Para fechar: subir o ORIGINAL da outra passada (a que falta) e, se
+- Para fechar: subir o ORIGINAL da volta (a passada que falta) e, se
   possível, conferir propriedades 1920×1080 no arquivo já no Drive —
-  este chegou 854×480.
+  este chegou 854×480. A correção de direção não valida contagem:
+  continua sem verdade de campo nesta avenida.
