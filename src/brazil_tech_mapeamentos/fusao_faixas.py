@@ -21,8 +21,11 @@ declarada:
   (regra declarada antes de medir: b5-faixas-v1, limiares 0,5/0,9).
   Conjuntos de candidatos aninhados ⇒ piso ≤ pontual ≤ teto por construção.
 - distância longitudinal (ao longo da via) entra como portão: candidato só se
-  |Δs| ≤ tolerancia_m (default 12 m ≈ espaçamento típico entre árvores;
-  calibrar na rota real — PENDENTE até held-out).
+  |Δs| ≤ tolerancia_m (default 12 m; calibrar pelo ERRO DE POSIÇÃO na rota
+  real — PENDENTE até held-out). SUPERADO 24/12/2026: a justificativa antiga
+  "≈ espaçamento típico" está proibida — espaçamento é AGRUPADO (<1 m em
+  grupos, trechos vazios) e espaçamento médio/típico NUNCA é parâmetro de
+  casamento (ver ausencia.py e tools/tracking_fusao_v3_de.py).
 
 Limites declarados: dentro de uma passada, dedup/tracking já resolvido antes
 (este módulo funde ENTRE passadas); falso positivo dentro da passada não é

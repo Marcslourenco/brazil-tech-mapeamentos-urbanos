@@ -1,0 +1,451 @@
+{
+ "metodo": {
+  "imgsz": 640,
+  "conf_min_pred": 0.001,
+  "nms_iou": 0.7,
+  "ap_iou": 0.5,
+  "ap_metodo": "101 pontos interpolado (ultralytics)",
+  "full_frame": "w>=0.999 e h>=0.999 (auditoria_bbox.py)",
+  "subset_primario": "val completo menos imagens com caixa full-frame da classe",
+  "pesos": "f1/resultados_f12/resultados_f12/best.pt",
+  "dataset": "f1/v4_work/dataset_unificado_v4",
+  "nota_predict_vs_val": "ap50 (predict+trapezio, classes=[8,10], max_det default predict) subestima entulho vs val canonico (full 0.722872 vs 0.741740); delta sem-FF consistente (-0.0214 vs -0.0205 canonico). Numero oficial item F = ap50_canonico_val."
+ },
+ "prefixos": {
+  "entulho_construcao": {
+   "total": {
+    "n": 992,
+    "por_prefixo_split": [
+     {
+      "prefixo": "entulho_construcao",
+      "split": "train",
+      "n": 744,
+      "pct_do_total": 75.0
+     },
+     {
+      "prefixo": "entulho_construcao",
+      "split": "val",
+      "n": 248,
+      "pct_do_total": 25.0
+     }
+    ]
+   },
+   "area_maior_08": {
+    "n": 367,
+    "por_prefixo_split": [
+     {
+      "prefixo": "entulho_construcao",
+      "split": "train",
+      "n": 277,
+      "pct_do_total": 75.48
+     },
+     {
+      "prefixo": "entulho_construcao",
+      "split": "val",
+      "n": 90,
+      "pct_do_total": 24.52
+     }
+    ]
+   },
+   "full_frame": {
+    "n": 78,
+    "por_prefixo_split": [
+     {
+      "prefixo": "entulho_construcao",
+      "split": "train",
+      "n": 62,
+      "pct_do_total": 79.49
+     },
+     {
+      "prefixo": "entulho_construcao",
+      "split": "val",
+      "n": 16,
+      "pct_do_total": 20.51
+     }
+    ]
+   },
+   "padrao_apos_prefixo": {
+    "total": {
+     "numerico": 554,
+     "texto/outro": 438
+    },
+    "area_maior_08": {
+     "numerico": 256,
+     "texto/outro": 111
+    },
+    "full_frame": {
+     "numerico": 57,
+     "texto/outro": 21
+    }
+   }
+  },
+  "lixo_irregular": {
+   "total": {
+    "n": 1835,
+    "por_prefixo_split": [
+     {
+      "prefixo": "lixo_irregular",
+      "split": "train",
+      "n": 1318,
+      "pct_do_total": 71.83
+     },
+     {
+      "prefixo": "lixo_irregular",
+      "split": "val",
+      "n": 517,
+      "pct_do_total": 28.17
+     }
+    ]
+   },
+   "area_maior_08": {
+    "n": 217,
+    "por_prefixo_split": [
+     {
+      "prefixo": "lixo_irregular",
+      "split": "train",
+      "n": 149,
+      "pct_do_total": 68.66
+     },
+     {
+      "prefixo": "lixo_irregular",
+      "split": "val",
+      "n": 68,
+      "pct_do_total": 31.34
+     }
+    ]
+   },
+   "full_frame": {
+    "n": 10,
+    "por_prefixo_split": [
+     {
+      "prefixo": "lixo_irregular",
+      "split": "train",
+      "n": 6,
+      "pct_do_total": 60.0
+     },
+     {
+      "prefixo": "lixo_irregular",
+      "split": "val",
+      "n": 4,
+      "pct_do_total": 40.0
+     }
+    ]
+   },
+   "padrao_apos_prefixo": {
+    "total": {
+     "texto/outro": 1438,
+     "uuid": 329,
+     "numerico": 68
+    },
+    "area_maior_08": {
+     "texto/outro": 139,
+     "uuid": 72,
+     "numerico": 6
+    },
+    "full_frame": {
+     "uuid": 5,
+     "texto/outro": 5
+    }
+   }
+  }
+ },
+ "modelo_names": {
+  "0": "arbusto",
+  "1": "arvore_pequena",
+  "2": "arvore_media",
+  "3": "arvore_grande",
+  "4": "arvore_muito_grande",
+  "5": "arvore_caida",
+  "6": "galhos_fios",
+  "7": "poste_caido",
+  "8": "lixo_irregular",
+  "9": "mato_alto",
+  "10": "entulho_construcao",
+  "11": "buraco_asfalto",
+  "12": "fumaca_incendio"
+ },
+ "ap50": {
+  "entulho_construcao": {
+   "imagens_ff_excluidas": 16,
+   "gt_val": 248,
+   "val_completo_recalculo": {
+    "ap50": 0.722872,
+    "imagens": 2184,
+    "gt": 248,
+    "preds_conf001": 6419,
+    "tp_conf001": 220,
+    "fp_conf001": 6199,
+    "conf025": {
+     "tp": 168,
+     "fp": 64,
+     "fn": 80
+    }
+   },
+   "primario_sem_imagens_full_frame": {
+    "ap50": 0.701506,
+    "imagens": 2168,
+    "gt": 232,
+    "preds_conf001": 6334,
+    "tp_conf001": 205,
+    "fp_conf001": 6129,
+    "conf025": {
+     "tp": 153,
+     "fp": 63,
+     "fn": 79
+    }
+   },
+   "sensibilidade_remove_so_caixa_ff": {
+    "ap50": 0.62525,
+    "imagens": 2184,
+    "gt": 232,
+    "preds_conf001": 6419,
+    "tp_conf001": 205,
+    "fp_conf001": 6214,
+    "conf025": {
+     "tp": 153,
+     "fp": 79,
+     "fn": 79
+    }
+   },
+   "diagnostico_so_imagens_ff": {
+    "ap50": 0.940929,
+    "imagens": 16,
+    "gt": 16,
+    "preds_conf001": 85,
+    "tp_conf001": 15,
+    "fp_conf001": 70,
+    "conf025": {
+     "tp": 15,
+     "fp": 1,
+     "fn": 1
+    }
+   },
+   "sensibilidade_so_imagens_com_classe_sem_ff": {
+    "ap50": 0.740321,
+    "imagens": 172,
+    "gt": 232,
+    "preds_conf001": 4352,
+    "tp_conf001": 205,
+    "fp_conf001": 4147,
+    "conf025": {
+     "tp": 153,
+     "fp": 39,
+     "fn": 79
+    }
+   }
+  },
+  "lixo_irregular": {
+   "imagens_ff_excluidas": 4,
+   "gt_val": 517,
+   "val_completo_recalculo": {
+    "ap50": 0.814925,
+    "imagens": 2184,
+    "gt": 517,
+    "preds_conf001": 9039,
+    "tp_conf001": 490,
+    "fp_conf001": 8549,
+    "conf025": {
+     "tp": 408,
+     "fp": 99,
+     "fn": 109
+    }
+   },
+   "primario_sem_imagens_full_frame": {
+    "ap50": 0.812032,
+    "imagens": 2180,
+    "gt": 513,
+    "preds_conf001": 8992,
+    "tp_conf001": 486,
+    "fp_conf001": 8506,
+    "conf025": {
+     "tp": 404,
+     "fp": 99,
+     "fn": 109
+    }
+   },
+   "sensibilidade_remove_so_caixa_ff": {
+    "ap50": 0.796781,
+    "imagens": 2184,
+    "gt": 513,
+    "preds_conf001": 9039,
+    "tp_conf001": 486,
+    "fp_conf001": 8553,
+    "conf025": {
+     "tp": 404,
+     "fp": 103,
+     "fn": 109
+    }
+   },
+   "diagnostico_so_imagens_ff": {
+    "ap50": 0.995,
+    "imagens": 4,
+    "gt": 4,
+    "preds_conf001": 47,
+    "tp_conf001": 4,
+    "fp_conf001": 43,
+    "conf025": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0
+    }
+   },
+   "sensibilidade_so_imagens_com_classe_sem_ff": {
+    "ap50": 0.828999,
+    "imagens": 456,
+    "gt": 513,
+    "preds_conf001": 7532,
+    "tp_conf001": 486,
+    "fp_conf001": 7046,
+    "conf025": {
+     "tp": 404,
+     "fp": 78,
+     "fn": 109
+    }
+   }
+  }
+ },
+ "poste_caido": {
+  "imagens_com_poste": 1962,
+  "caixas": 3153,
+  "sha256_unicos": 1962,
+  "sha256_duplicados_excesso": 0,
+  "geometrias_unicas_total": 2448,
+  "excesso_geometria_total": 705,
+  "geometria_por_split": {
+   "train": {
+    "caixas": 2322,
+    "geometrias_unicas": 1619,
+    "excesso_geometria": 703
+   },
+   "val": {
+    "caixas": 831,
+    "geometrias_unicas": 830,
+    "excesso_geometria": 1
+   }
+  },
+  "nome_base_unicos_por_split": {
+   "train": 527,
+   "val": 526
+  },
+  "augflip_train": 718,
+  "clusters_base_ou_dhash_exato": 922,
+  "clusters_com_duplicata": 396,
+  "efetivo_por_split": {
+   "train": {
+    "imagens_com_poste": 1436,
+    "caixas": 2322,
+    "imagens_removiveis_cluster": 1040,
+    "imagens_efetivas_pos_dedup": 396,
+    "caixas_efetivas_pos_dedup": 648
+   },
+   "val": {
+    "imagens_com_poste": 526,
+    "caixas": 831,
+    "imagens_removiveis_cluster": 0,
+    "imagens_efetivas_pos_dedup": 526,
+    "caixas_efetivas_pos_dedup": 831
+   }
+  },
+  "near_dup_cross_split_hamming_1_4": [
+   {
+    "hamming": 3,
+    "val": "poste_caido__IMG_8435_jpg.rf.cc0ac5320974dfc7479693058906e648",
+    "train": "poste_caido__IMG_8564_jpg.rf.0ad50f37fc31f69137548718390540c7"
+   },
+   {
+    "hamming": 3,
+    "val": "poste_caido__IMG_8435_jpg.rf.cc0ac5320974dfc7479693058906e648",
+    "train": "poste_caido__IMG_8564_jpg.rf.0ad50f37fc31f69137548718390540c7_augflip"
+   },
+   {
+    "hamming": 4,
+    "val": "poste_caido__IMG_8511_jpg.rf.6a3d4a09302cf089e0c0837c3752f949",
+    "train": "poste_caido__IMG_8594_jpg.rf.b40a44df630a8f124ad068da8895b732"
+   },
+   {
+    "hamming": 4,
+    "val": "poste_caido__IMG_8511_jpg.rf.6a3d4a09302cf089e0c0837c3752f949",
+    "train": "poste_caido__IMG_8594_jpg.rf.b40a44df630a8f124ad068da8895b732_augflip"
+   },
+   {
+    "hamming": 3,
+    "val": "poste_caido__POSTEEEEEES-CAIDOS-2-_jpg.rf.0744f76fc5790f925a65bd392a928b09",
+    "train": "poste_caido__IMG_8431_jpg.rf.07efb17717451f87763221f99b8a04af"
+   },
+   {
+    "hamming": 3,
+    "val": "poste_caido__POSTEEEEEES-CAIDOS-2-_jpg.rf.0744f76fc5790f925a65bd392a928b09",
+    "train": "poste_caido__IMG_8431_jpg.rf.07efb17717451f87763221f99b8a04af_augflip"
+   },
+   {
+    "hamming": 4,
+    "val": "poste_caido__POSTEEEEEES-CAIDOS-35-_jpg.rf.16e6fa0b417e0bf83286ea0b5825ea9e",
+    "train": "poste_caido__IMG_8735_jpg.rf.a85a7f47def777f839da2772328ab321"
+   },
+   {
+    "hamming": 4,
+    "val": "poste_caido__POSTEEEEEES-CAIDOS-35-_jpg.rf.16e6fa0b417e0bf83286ea0b5825ea9e",
+    "train": "poste_caido__IMG_8735_jpg.rf.a85a7f47def777f839da2772328ab321_augflip"
+   }
+  ],
+  "nota_geometria": "excesso de geometria sozinho NAO prova duplicata (mesma caixa em imagens distintas); removivel exige mesma fonte: nome-base e/ou dhash exato",
+  "niveis_dedup": {
+   "nivel1_mesmo_nome_base": {
+    "removiveis_train_imagens": 909,
+    "removiveis_train_caixas": 1470,
+    "efetivo_train_imagens": 527,
+    "efetivo_train_caixas": 852,
+    "efetivo_val_imagens": 526,
+    "efetivo_val_caixas": 831
+   },
+   "nivel2_mais_dhash_entre_bases_revisar": {
+    "removiveis_adicionais_train_imagens": 131,
+    "removiveis_adicionais_train_caixas": 204,
+    "efetivo_train_imagens": 396,
+    "efetivo_train_caixas": 648,
+    "efetivo_val_imagens": 526,
+    "efetivo_val_caixas": 831
+   }
+  }
+ },
+ "ap50_canonico_val": {
+  "metodo": "model.val imgsz=640 batch=4 workers=0 cpu, defaults conf=0.001 NMS_IoU=0.7 max_det=300; labels 14->13 (placa 9 removida); ultralytics 8.4.241, torch 2.15.0+cpu, venv f1/.venv-sam",
+  "full": {
+   "imagens": 2184,
+   "excluidas_ff": 0,
+   "map50_geral": 0.7727173754023429,
+   "ap50": {
+    "arbusto": 1.0,
+    "arvore_pequena": 1.0,
+    "arvore_media": 0.9299929992999298,
+    "arvore_grande": 0.8743635077793495,
+    "arvore_muito_grande": 0.9177542754275425,
+    "arvore_caida": 0.41189365641242165,
+    "galhos_fios": 0.7334034789374475,
+    "poste_caido": 0.5483567032023576,
+    "lixo_irregular": 0.8151006048167247,
+    "mato_alto": 0.6586744163648515,
+    "entulho_construcao": 0.7417399344384382,
+    "buraco_asfalto": 0.8962867406914128,
+    "fumaca_incendio": 0.5177595628599821
+   },
+   "nota": "reproduz metricas_por_classe.json publicado em entulho/lixo ao digito; arvore_grande/muito_grande divergem do publicado (0.879151/0.931368) - fora do escopo item F, registrado"
+  },
+  "sem_ff_entulho": {
+   "imagens": 2168,
+   "excluidas_ff": 16,
+   "gt_entulho": 232,
+   "ap50_entulho_construcao": 0.7212169193022323,
+   "ap50_95_entulho_construcao": 0.5311114293547543,
+   "map50_geral_subset": 0.7714582719510635
+  },
+  "sem_ff_lixo": {
+   "imagens": 2180,
+   "excluidas_ff": 4,
+   "gt_lixo": 513,
+   "ap50_lixo_irregular": 0.8123393769349961,
+   "ap50_95_lixo_irregular": 0.516744460702993,
+   "map50_geral_subset": 0.7725170736463549
+  }
+ }
+}

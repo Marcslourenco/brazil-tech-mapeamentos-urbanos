@@ -1,0 +1,65 @@
+janela,t0_s,t1_s,duracao_s,passada,metade_interesse,lado_rua_interesse,origem,fps,limiar,escopo,n_frames,total_deteccoes,media_por_frame,deteccoes_por_segundo_janela,max_simultaneo,p90_simultaneo,frames_ge1,frames_ge2,frames_ge3,frames_ge4,pct_frames_ge3,conf_max_janela
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,2,0.1,lado_interesse,8,17,2.125,4.25,3,3,8,6,3,0,37.5,0.5128
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,2,0.1,total_frame,8,26,3.25,6.5,7,7,8,8,4,2,50.0,0.5128
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,2,0.25,lado_interesse,8,10,1.25,2.5,2,2,8,2,0,0,0.0,0.5128
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,2,0.25,total_frame,8,15,1.875,3.75,3,3,8,6,1,0,12.5,0.5128
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,10,0.1,lado_interesse,40,101,2.525,25.25,5,4,40,36,19,5,47.5,0.4911
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,10,0.1,total_frame,40,136,3.4,34.0,7,5,40,40,24,17,60.0,0.4911
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,10,0.25,lado_interesse,40,52,1.3,13.0,3,2,36,15,1,0,2.5,0.4911
+J1,6.12,10.12,4.0,descida,dir,par,estimada_n40_par centro=8.1s,10,0.25,total_frame,40,69,1.725,17.25,3,2,40,26,3,0,7.5,0.4911
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,2,0.1,lado_interesse,14,16,1.143,2.382,2,2,13,3,0,0,0.0,0.5875
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,2,0.1,total_frame,14,39,2.786,5.806,5,4,14,12,9,3,64.3,0.5875
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,2,0.25,lado_interesse,14,11,0.786,1.638,1,1,11,0,0,0,0.0,0.5875
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,2,0.25,total_frame,14,18,1.286,2.68,2,2,11,7,0,0,0.0,0.5875
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,10,0.1,lado_interesse,67,111,1.657,16.524,4,2,67,37,6,1,9.0,0.6405
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,10,0.1,total_frame,67,268,4.0,39.896,8,6,67,65,54,40,80.6,0.6405
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,10,0.25,lado_interesse,67,54,0.806,8.039,1,1,54,0,0,0,0.0,0.6405
+J2,10.5,17.22,6.72,descida,esq,impar,exg_frac>=0.10 11.0-14.5s pico=0.166 + estimada_n75_impar centro=15.2s,10,0.25,total_frame,67,110,1.642,16.375,3,3,56,45,9,0,13.4,0.6405
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,2,0.1,lado_interesse,22,48,2.182,4.571,4,3,22,19,5,2,22.7,0.4722
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,2,0.1,total_frame,22,76,3.455,7.238,6,5,22,22,19,8,86.4,0.4722
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,2,0.25,lado_interesse,22,20,0.909,1.905,2,1,18,2,0,0,0.0,0.4722
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,2,0.25,total_frame,22,29,1.318,2.762,3,2,18,10,1,0,4.5,0.4722
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,10,0.1,lado_interesse,105,261,2.486,24.857,6,4,105,82,43,23,41.0,0.6742
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,10,0.1,total_frame,105,439,4.181,41.81,10,6,105,105,93,59,88.6,0.6742
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,10,0.25,lado_interesse,105,116,1.105,11.048,2,2,89,27,0,0,0.0,0.6742
+J3,31.5,42.0,10.5,descida,dir,par,exg_frac>=0.10 32.0-42.0s pico=0.284,10,0.25,total_frame,105,197,1.876,18.762,4,3,103,60,25,9,23.8,0.6742
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,2,0.1,lado_interesse,11,24,2.182,4.8,4,3,11,9,3,1,27.3,0.4351
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,2,0.1,total_frame,11,34,3.091,6.8,6,4,11,10,7,4,63.6,0.4351
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,2,0.25,lado_interesse,11,4,0.364,0.8,1,1,4,0,0,0,0.0,0.4351
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,2,0.25,total_frame,11,9,0.818,1.8,2,1,8,1,0,0,0.0,0.4351
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,10,0.1,lado_interesse,50,94,1.88,18.8,5,3,50,35,7,1,14.0,0.7
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,10,0.1,total_frame,50,172,3.44,34.4,9,5,50,48,31,21,62.0,0.7
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,10,0.25,lado_interesse,50,52,1.04,10.4,2,2,39,13,0,0,0.0,0.7
+J4,63.0,68.0,5.0,subida,esq,par,exg_frac>=0.10 63.5-67.5s pico=0.185,10,0.25,total_frame,50,87,1.74,17.4,4,3,45,31,9,2,18.0,0.7
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,2,0.1,lado_interesse,8,7,0.875,1.75,1,1,7,0,0,0,0.0,0.7669
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,2,0.1,total_frame,8,17,2.125,4.25,3,3,7,7,3,0,37.5,0.7669
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,2,0.25,lado_interesse,8,4,0.5,1.0,1,1,4,0,0,0,0.0,0.7669
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,2,0.25,total_frame,8,7,0.875,1.75,2,2,5,2,0,0,0.0,0.7669
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,10,0.1,lado_interesse,39,42,1.077,10.5,3,1,37,3,2,0,5.1,0.8088
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,10,0.1,total_frame,39,97,2.487,24.25,4,3,37,35,23,2,59.0,0.8088
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,10,0.25,lado_interesse,39,28,0.718,7.0,1,1,28,0,0,0,0.0,0.8088
+J5,80.23,84.23,4.0,subida,dir,impar,estimada_n75_impar centro=82.2s,10,0.25,total_frame,39,53,1.359,13.25,3,2,31,21,1,0,2.6,0.8088
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,2,0.1,lado_interesse,8,11,1.375,2.75,2,2,8,3,0,0,0.0,0.637
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,2,0.1,total_frame,8,20,2.5,5.0,3,3,8,8,4,0,50.0,0.637
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,2,0.25,lado_interesse,8,8,1.0,2.0,1,1,8,0,0,0,0.0,0.637
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,2,0.25,total_frame,8,15,1.875,3.75,2,2,8,7,0,0,0.0,0.637
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,10,0.1,lado_interesse,40,79,1.975,19.75,5,3,40,28,9,1,22.5,0.6827
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,10,0.1,total_frame,40,126,3.15,31.5,6,4,40,40,32,12,80.0,0.6827
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,10,0.25,lado_interesse,40,49,1.225,12.25,2,2,40,9,0,0,0.0,0.6827
+J6,86.66,90.66,4.0,subida,esq,par,estimada_n40_par centro=88.7s,10,0.25,total_frame,40,87,2.175,21.75,3,3,40,37,10,0,25.0,0.6827
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,2,0.1,lado_interesse,15,25,1.667,3.434,4,3,14,7,3,1,20.0,0.637
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,2,0.1,total_frame,15,46,3.067,6.319,6,5,15,14,9,4,60.0,0.637
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,2,0.25,lado_interesse,15,11,0.733,1.511,3,2,8,2,1,0,6.7,0.637
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,2,0.25,total_frame,15,24,1.6,3.297,3,2,15,8,1,0,6.7,0.637
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,10,0.1,lado_interesse,72,162,2.25,22.253,5,4,69,47,27,14,37.5,0.6989
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,10,0.1,total_frame,72,271,3.764,37.225,8,6,72,69,57,34,79.2,0.6989
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,10,0.25,lado_interesse,72,65,0.903,8.929,3,2,52,9,4,0,5.6,0.6989
+J7,89.0,96.28,7.28,subida,dir,impar,exg_frac>=0.10 89.5-96.0s pico=0.246,10,0.25,total_frame,72,135,1.875,18.544,4,3,72,50,11,2,15.3,0.6989
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,2,0.1,lado_interesse,11,16,1.455,3.03,2,2,11,5,0,0,0.0,0.6277
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,2,0.1,total_frame,11,36,3.273,6.818,6,5,11,10,7,4,63.6,0.6277
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,2,0.25,lado_interesse,11,9,0.818,1.705,1,1,9,0,0,0,0.0,0.6277
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,2,0.25,total_frame,11,16,1.455,3.03,3,2,11,4,1,0,9.1,0.6277
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,10,0.1,lado_interesse,52,72,1.385,13.636,3,2,52,15,5,0,9.6,0.6989
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,10,0.1,total_frame,52,205,3.942,38.826,8,7,52,49,40,27,76.9,0.6989
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,10,0.25,lado_interesse,52,48,0.923,9.091,1,1,48,0,0,0,0.0,0.6989
+J8,91.0,96.28,5.28,subida,esq,par,exg_frac>=0.10 91.5-96.0s pico=0.185,10,0.25,total_frame,52,92,1.769,17.424,4,3,52,30,8,2,15.4,0.6989

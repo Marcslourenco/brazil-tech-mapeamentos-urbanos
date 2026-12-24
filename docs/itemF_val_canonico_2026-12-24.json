@@ -1,0 +1,40 @@
+{
+ "metodo": "model.val imgsz=640 batch=4 workers=0 cpu, defaults conf=0.001 NMS_IoU=0.7 max_det=300; labels 14->13 (placa 9 removida); ultralytics 8.4.241, torch 2.15.0+cpu, venv f1/.venv-sam",
+ "full": {
+  "imagens": 2184,
+  "excluidas_ff": 0,
+  "map50_geral": 0.7727173754023429,
+  "ap50": {
+   "arbusto": 1.0,
+   "arvore_pequena": 1.0,
+   "arvore_media": 0.9299929992999298,
+   "arvore_grande": 0.8743635077793495,
+   "arvore_muito_grande": 0.9177542754275425,
+   "arvore_caida": 0.41189365641242165,
+   "galhos_fios": 0.7334034789374475,
+   "poste_caido": 0.5483567032023576,
+   "lixo_irregular": 0.8151006048167247,
+   "mato_alto": 0.6586744163648515,
+   "entulho_construcao": 0.7417399344384382,
+   "buraco_asfalto": 0.8962867406914128,
+   "fumaca_incendio": 0.5177595628599821
+  },
+  "nota": "reproduz metricas_por_classe.json publicado em entulho/lixo ao digito; arvore_grande/muito_grande divergem do publicado (0.879151/0.931368) - fora do escopo item F, registrado"
+ },
+ "sem_ff_entulho": {
+  "imagens": 2168,
+  "excluidas_ff": 16,
+  "gt_entulho": 232,
+  "ap50_entulho_construcao": 0.7212169193022323,
+  "ap50_95_entulho_construcao": 0.5311114293547543,
+  "map50_geral_subset": 0.7714582719510635
+ },
+ "sem_ff_lixo": {
+  "imagens": 2180,
+  "excluidas_ff": 4,
+  "gt_lixo": 513,
+  "ap50_lixo_irregular": 0.8123393769349961,
+  "ap50_95_lixo_irregular": 0.516744460702993,
+  "map50_geral_subset": 0.7725170736463549
+ }
+}

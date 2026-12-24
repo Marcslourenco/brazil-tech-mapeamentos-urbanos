@@ -8,6 +8,17 @@ regra de N dias da missão); apareceu só na terça = novo.
 Limite declarado: dois objetos distintos da mesma classe dentro da mesma
 célula de ~153 m colidem na chave; o dedup fino por distância
 (duplicate_filter) é a camada complementar.
+
+Uso longitudinal "havia árvore nesta estação e hoje não há" (G4,
+24/12/2026): "estação" é a posição ao longo do eixo da via/face. Essa
+leitura só existe a partir da SEGUNDA passada sobre a mesma estação —
+na primeira passada não há "antes", e ausência numa passada é
+`nao_observado` (oclusão possível), nunca remoção: o evento confirmado
+`arvore_removida_sem_replantio` exige N=3 passadas de confirmação
+(backend/schema_evento). Sem passada anterior registrada, este módulo
+não inventa histórico: `resolvidos` só contém o que o dia anterior
+efetivamente tinha. Sem GPS, a estação é proxy por tempo declarado
+(tempo desde o início x velocidade declarada), nunca posição métrica.
 """
 
 from __future__ import annotations

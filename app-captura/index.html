@@ -15,11 +15,39 @@
   <p id="status" role="status">Pronto. Vídeo sem áudio + trilha GPS, fila offline no aparelho.</p>
 </header>
 <main>
-  <video id="preview" autoplay muted playsinline></video>
+  <div class="palco">
+    <video id="preview" autoplay muted playsinline></video>
+    <canvas id="hud" aria-label="HUD de diagnóstico: caixas sobre o vídeo"></canvas>
+    <div id="hud-topo">
+      <span id="hud-resolucao">Resolução real da trilha: —</span>
+      <span id="hud-gps">GPS: parado (sem fix)</span>
+    </div>
+    <div id="hud-contadores">
+      <span>Esquerda: <strong id="contador-esquerda">0</strong></span>
+      <span>Direita: <strong id="contador-direita">0</strong></span>
+    </div>
+  </div>
   <section aria-label="Controles">
     <button id="btn-start" type="button">Iniciar rota</button>
     <button id="btn-stop" type="button" disabled>Parar e salvar na fila</button>
     <button id="btn-sync" type="button">Sincronizar fila (Wi-Fi)</button>
+  </section>
+  <section aria-label="Modo diagnóstico ao vivo">
+    <h2>Diagnóstico ao vivo (tethered, latência alvo 1–3 s)</h2>
+    <p class="nota">Frames vão ao backend <strong>local</strong> (notebook no hotspot
+    do celular ou USB) e as caixas voltam ao HUD. Não é tempo real estrito nem
+    produção no aparelho. Se a rede cair, a gravação continua local e os frames
+    ficam na fila do aparelho para processar ao parar — estado sempre visível.</p>
+    <label>URL do backend local
+      <input id="diag-url" type="url" inputmode="url"
+             value="http://127.0.0.1:8765/frame"
+             placeholder="http://IP_DO_NOTEBOOK:8765/frame">
+    </label>
+    <label><input id="diag-ligado" type="checkbox"> Ligar diagnóstico durante a rota</label>
+    <label><input id="diag-bip" type="checkbox"> Bip ao passageiro em possível omissão
+      (opcional, desligado por padrão; nunca instrução ao motorista)</label>
+    <p id="diag-estado" role="status">Diagnóstico: desligado.</p>
+    <button id="btn-diag-fila" type="button">Processar fila de frames (ao parar)</button>
   </section>
   <section aria-label="Fila offline">
     <h2>Fila offline</h2>

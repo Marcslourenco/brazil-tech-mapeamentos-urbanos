@@ -1,0 +1,31 @@
+metodo,prompt,grupo,imagens,total_010,media_por_imagem_010,imagens_com_ge1_010,max_simultaneo_010,total_025,media_por_imagem_025,imagens_com_ge1_025,max_simultaneo_025,conf_max
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,video_descida,85,7,0.082,6,2,5,0.059,5,1,0.5674
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,video_subida,76,0,0.0,0,0,0,0.0,0,0,0.0
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,video_via,161,7,0.043,6,2,5,0.031,5,1,0.5674
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,foto_impar,14,0,0.0,0,0,0,0.0,0,0,0.0682
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,foto_par,8,0,0.0,0,0,0,0.0,0,0,0.0848
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunk,fotos_via,22,0,0.0,0,0,0,0.0,0,0,0.0848
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,video_descida,85,5,0.059,5,1,2,0.024,2,1,0.2763
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,video_subida,76,0,0.0,0,0,0,0.0,0,0,0.0298
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,video_via,161,5,0.031,5,1,2,0.012,2,1,0.2763
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,foto_impar,14,0,0.0,0,0,0,0.0,0,0,0.089
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,foto_par,8,1,0.125,1,1,0,0.0,0,0,0.1252
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco de árvore,fotos_via,22,1,0.045,1,1,0,0.0,0,0,0.1252
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,video_descida,85,2,0.024,2,1,0,0.0,0,0,0.1129
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,video_subida,76,0,0.0,0,0,0,0.0,0,0,0.0
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,video_via,161,2,0.012,2,1,0,0.0,0,0,0.1129
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,foto_impar,14,0,0.0,0,0,0,0.0,0,0,0.0146
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,foto_par,8,0,0.0,0,0,0,0.0,0,0,0.0114
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tronco,fotos_via,22,0,0.0,0,0,0,0.0,0,0,0.0146
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,video_descida,85,6,0.071,5,2,4,0.047,4,1,0.3887
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,video_subida,76,0,0.0,0,0,0,0.0,0,0,0.0343
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,video_via,161,6,0.037,5,2,4,0.025,4,1,0.3887
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,foto_impar,14,1,0.071,1,1,0,0.0,0,0,0.1236
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,foto_par,8,0,0.0,0,0,0,0.0,0,0,0.087
+YOLOE-26n-seg imgsz1024 piso_conf0.01,tree trunks,fotos_via,22,1,0.045,1,1,0,0.0,0,0,0.1236
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,video_descida,85,0,0.0,,,0,0.0,,,0.055
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,video_subida,76,0,0.0,,,0,0.0,,,0.0651
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,video_via,161,0,0.0,,,0,0.0,,,0.0651
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,foto_impar,15,6,0.4,,,2,0.133,,,0.284
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,foto_par,8,6,0.75,,,3,0.375,,,0.4783
+REFERENCIA_conhecida_YOLOE-26n_imgsz1024_fotos_com_duplicata,árvore,fotos_via,23,12,0.522,,,5,0.217,,,0.4783

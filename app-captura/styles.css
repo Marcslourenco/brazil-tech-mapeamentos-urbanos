@@ -7,3 +7,16 @@ button { min-height: 52px; padding: 10px 18px; margin: 8px 8px 0 0; border: 0; b
   background: #2e9e6b; color: #fff; font-size: 1rem; }
 button:disabled { background: #44554d; }
 .nota { opacity: .85; }
+
+.palco { position: relative; }
+.palco video { display: block; }
+#hud { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#hud-topo, #hud-contadores { position: absolute; left: 8px; right: 8px; display: flex;
+  justify-content: space-between; gap: 8px; font-size: .95rem; font-weight: 600;
+  text-shadow: 0 1px 3px #000; pointer-events: none; }
+#hud-topo { top: 8px; }
+#hud-contadores { bottom: 8px; }
+#hud-resolucao.alerta { background: #8a1c1c; color: #fff; padding: 2px 8px; border-radius: 6px; }
+#hud-gps.sem-fix { background: #8a5a1c; color: #fff; padding: 2px 8px; border-radius: 6px; }
+label { display: block; margin: 10px 0; }
+input[type="url"] { width: 100%; min-height: 44px; margin-top: 4px; font-size: 1rem; }

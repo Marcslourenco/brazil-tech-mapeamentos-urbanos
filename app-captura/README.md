@@ -28,6 +28,22 @@ manual — nada sai do aparelho sem ação do operador.
 iPhone/Safari: Compartilhar → Adicionar à Tela de Início (MediaRecorder
 suportado nas versões recentes; conferir na rota).
 
+## Modo diagnóstico ao vivo (G, tethered)
+
+HUD sobre o vídeo: caixas+classe+confiança, contador por lado, resolução
+REAL da trilha (aviso se <1920×1080) e estado do GPS
+(gravando/parado/sem fix) sempre visíveis. Com *Ligar diagnóstico*, o PWA
+envia 1 frame/2 s ao backend **local** (notebook no hotspot do celular ou
+USB; URL no campo da tela, padrão `http://127.0.0.1:8765/frame`) e desenha
+a resposta — latência alvo 1–3 s, não tempo real estrito nem produção no
+aparelho (benchmark Redmi Note 15 PENDENTE). **Rede caiu:** vídeo+GPS
+seguem gravando local, frames vão para a fila do aparelho e o estado fica
+visível; ao parar, *Processar fila de frames* envia ao backend local.
+Sinal "possível omissão — massa vegetal sem marcação" vai para a fila de
+revisão do backend, nunca como instrução ao motorista; bip ao passageiro
+é opcional e desligado por padrão. Como subir o backend e os limites:
+`docs/diagnostico_ao_vivo_g_2026-12-24.md`.
+
 ## Plano B (sem PWA)
 
 - **Open Camera** (Android, gratuito): vídeo **1920×1080 30 fps**
