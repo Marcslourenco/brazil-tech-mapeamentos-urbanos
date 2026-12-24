@@ -35,6 +35,14 @@ INDICES_MODELO_ATUAL: tuple[str, ...] = (
 # 311/312 nao entram: sao classificacao_recorte (E2), placa_integra e o
 # hard negative do E2, nao classe de detector.
 INDICES_PROXIMO_MODELO: tuple[str, ...] = INDICES_MODELO_ATUAL + ("placa_sinalizacao",)
+# V3 (24/12/2026): porte NAO e classe de detector (atributo de recorte).
+# Indices 0-4 ficam como slots legados congelados SEM dado de treino novo
+# (append nunca reindex; remover exigiria versao maior declarada e quebraria
+# pareamento com pesos antigos). Detector de arvore = "arvore" (106) no
+# indice 14, append apos placa_sinalizacao (310) no 13.
+INDICES_DETECTOR_V3: tuple[str, ...] = INDICES_PROXIMO_MODELO + ("arvore",)
+INDICES_LEGADO_SEM_TREINO: tuple[str, ...] = INDICES_MODELO_ATUAL[:5]
+INDICES_PORTE_RECORTE: tuple[str, ...] = INDICES_LEGADO_SEM_TREINO
 INDICES_E2_RECORTE: tuple[str, ...] = ("placa_dano", "placa_integra")
 
 
@@ -63,7 +71,8 @@ def sha256_bytes(dados: bytes) -> str:
     return hashlib.sha256(dados).hexdigest()
 
 
-def validar_indices(indices: tuple[str, ...], tax: Taxonomia) -> None:
+def validar_indices(indices: tuple[str, ...], tax: Taxonomia,
+                    legado_sem_treino: tuple[str, ...] = ()) -> None:
     if len(set(indices)) != len(indices):
         raise ValueError("indices duplicados")
     for classe_id in indices:
@@ -72,7 +81,8 @@ def validar_indices(indices: tuple[str, ...], tax: Taxonomia) -> None:
         classe = tax.por_id(classe_id)
         if classe.codigo in CODIGOS_APOSENTADOS:
             raise ValueError(f"codigo aposentado no detector: {classe.codigo}")
-        if classe.tarefa == "classificacao_recorte":
+        if (classe.tarefa == "classificacao_recorte"
+                and classe_id not in legado_sem_treino):
             raise ValueError(
                 f"{classe_id} e classificacao_recorte, nunca classe de detector"
             )
@@ -94,14 +104,16 @@ def validar_evolucao(anterior: tuple[str, ...], novo: tuple[str, ...]) -> None:
         )
 
 
-def mapa_codigo_indice(indices: tuple[str, ...], tax: Taxonomia) -> dict[int, int]:
+def mapa_codigo_indice(indices: tuple[str, ...], tax: Taxonomia,
+                       legado_sem_treino: tuple[str, ...] = ()) -> dict[int, int]:
     """Mapa indice de treino -> codigo de catalogo (ex.: 13 -> 310)."""
-    validar_indices(indices, tax)
+    validar_indices(indices, tax, legado_sem_treino)
     return {i: tax.por_id(c).codigo for i, c in enumerate(indices)}
 
 
 def gerar_data_yaml(indices: tuple[str, ...], tax: Taxonomia,
-                    versao: int) -> str:
+                    versao: int,
+                    legado_sem_treino: tuple[str, ...] = ()) -> str:
     """data.yaml versionado COM o mapa codigo<->indice gravado no arquivo.
 
     Alem de `names` (indice: id), grava `mapa_codigo_catalogo`
@@ -109,7 +121,7 @@ def gerar_data_yaml(indices: tuple[str, ...], tax: Taxonomia,
     quem le o YAML ve 13: 310 sem consultar outro arquivo. O data.yaml
     do modelo atual (F1.2, hash pareado no manifesto) NAO e reescrito.
     """
-    mapa = mapa_codigo_indice(indices, tax)
+    mapa = mapa_codigo_indice(indices, tax, legado_sem_treino)
     linhas = [
         f"# data.yaml versionado v{versao} — mapa codigo<->indice embutido",
         "# ID de catalogo != indice de treino; remapeamento silencioso proibido",

@@ -65,6 +65,11 @@ $("btn-start").onclick = async () => {
     });
   } catch (e) { $("status").textContent = "Câmera indisponível: " + e.message; return; }
   $("preview").srcObject = stream;
+  const cfg = stream.getVideoTracks()[0].getSettings();
+  const res = `${cfg.width || "?"}x${cfg.height || "?"}`;
+  // 24/12/2026: video chegou 1024x576 (pedido 1080p) e copas truncadas.
+  // Conferir a resolucao REAL da trilha, nao a pedida; avisar na tela.
+  const abaixo1080 = (cfg.width || 0) < 1920 || (cfg.height || 0) < 1080;
   chunks = []; track = []; startedAt = Date.now();
   watchId = navigator.geolocation.watchPosition(
     (pos) => {
@@ -81,7 +86,10 @@ $("btn-start").onclick = async () => {
   recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   recorder.start(5000);
   $("btn-start").disabled = true; $("btn-stop").disabled = false;
-  $("status").textContent = "Gravando rota (sem áudio)…";
+  $("status").textContent = abaixo1080
+    ? `ATENCAO: camera em ${res}, abaixo de 1920x1080. Pare, ajuste ` +
+      "para 1080p30 e incline levemente para cima (copas inteiras)."
+    : `Gravando rota (sem áudio) em ${res}…`;
 };
 
 $("btn-stop").onclick = async () => {

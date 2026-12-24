@@ -11,7 +11,8 @@ abaixo deve ser lido como funcionalidade pronta.
 
 ## O que existe hoje (F0)
 
-- `taxonomy.yaml` — catálogo de classes (5 portes de árvores, 18 frutíferas,
+- `taxonomy.yaml` — catálogo de classes (detector único `arvore` 106 +
+  5 portes 101–105 como atributo de recorte, 18 frutíferas,
   11 problemas urbanos, saúde 401-403 + `canteiro_calcada_vazio` 405
   (estado da cova) + `arvore_removida_sem_replantio` 406 (evento, N=3
   passadas), 5 de drenagem, 6 classes reservadas), com IDs estáveis e

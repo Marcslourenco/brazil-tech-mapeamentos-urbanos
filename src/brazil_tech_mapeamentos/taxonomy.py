@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 GRUPOS_ESPERADOS: dict[str, int] = {
-    "arvores_urbanas": 5,
+    "arvores_urbanas": 6,  # 106 arvore detector + 101-105 porte atributo
     "frutiferas": 18,  # 17 originais + abacateiro 218 (alvo MVP=7)
     "problemas_urbanos": 11,
     "saude_arvore": 5,  # 401-403 + 405 estado + 406 evento (404 aposentado)
@@ -154,7 +154,7 @@ def _classe(item: object, grupo: str, ids: set[str], codigos: set[int]) -> Class
     codigos.add(codigo)
     faixa = item.get("altura_faixa_m")
     faixa_min = faixa_max = None
-    if grupo == "arvores_urbanas" and not isinstance(faixa, dict):
+    if grupo == "arvores_urbanas" and classe_id != "arvore" and not isinstance(faixa, dict):
         raise ValueError(f"taxonomy.yaml: porte sem altura_faixa_m: {classe_id!r}")
     if faixa is not None:
         if not isinstance(faixa, dict):

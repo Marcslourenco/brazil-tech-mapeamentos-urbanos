@@ -1,0 +1,19 @@
+metodo,grupo,imagens,dets_conf005,dets_conf010,dets_conf025,imgs_com_conf010,conf_max,sam_proxy_total,sam_dedup_media
+YOLOE-26n prompt=tree imgsz1024,video_descida,85,1,0,0,0,0.0504,,
+YOLOE-26n prompt=tree imgsz1024,video_manobra_mata,32,0,0,0,0,0.011,,
+YOLOE-26n prompt=tree imgsz1024,video_subida,76,0,0,0,0,0.0314,,
+YOLOE-26n prompt=tree imgsz1024,foto_lado_impar,15,9,6,0,5,0.2016,,
+YOLOE-26n prompt=tree imgsz1024,foto_lado_par,8,5,3,0,3,0.216,,
+YOLOE-26n prompt=tree imgsz1024,mata_ciliar_mario_meira,3,0,0,0,0,0.0199,,
+YOLOE-26n prompt=árvore imgsz1024,video_descida,85,3,0,0,0,0.055,,
+YOLOE-26n prompt=árvore imgsz1024,video_manobra_mata,32,1,0,0,0,0.0661,,
+YOLOE-26n prompt=árvore imgsz1024,video_subida,76,2,0,0,0,0.0651,,
+YOLOE-26n prompt=árvore imgsz1024,foto_lado_impar,15,9,6,2,5,0.284,,
+YOLOE-26n prompt=árvore imgsz1024,foto_lado_par,8,7,6,3,6,0.4783,,
+YOLOE-26n prompt=árvore imgsz1024,mata_ciliar_mario_meira,3,0,0,0,0,0.0307,,
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),video_descida,85,,,,80,,178,14.16
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),video_manobra_mata,32,,,,16,,24,11.03
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),video_subida,76,,,,72,,185,13.75
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),foto_lado_impar,15,,,,14,,50,12.47
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),foto_lado_par,8,,,,8,,26,12.88
+MobileSAM grade6x4 imgsz640 proxy_grande_vertical(NAO e arvore),mata_ciliar_mario_meira,3,,,,3,,10,10.67

@@ -7,41 +7,47 @@
 # Criticidade conforme MISSAO.md A4: fumaca/incendio, poste caido, arvore caida,
 # galhos em fios. Demais classes nao disparam alerta imediato no MVP.
 
-versao: 7
-data: 2026-12-21
+versao: 8
+data: 2026-12-24
 
 grupos:
   arvores_urbanas:
-    descricao: "Porte da árvore urbana (estimativa monocular com escala local; registrar confiança e fila de revisão)"
+    descricao: "Detector unico arvore (106, indice 14); porte 101-105 e ATRIBUTO classificacao_recorte com referencia de escala, nunca classe de detector (24/12/2026: escala na imagem depende da distancia; caixas de porte do treino F1.2 eram gabarito fixo, defeito de dado)"
     classes:
+      - id: arvore
+        codigo: 106
+        nome: Árvore (detector único)
+        tarefa: deteccao
+        alerta: nenhum
+        observacao: "indice de treino 14 (append; 0-12 congelados, 13=placa_sinalizacao 310); porte/saude/especie sao atributos de recorte sobre esta deteccao"
       - id: arbusto
         codigo: 101
         nome: Arbusto
-        tarefa: deteccao
+        tarefa: classificacao_recorte
         alerta: nenhum
         altura_faixa_m: { min: 0.0, max: 1.0 }
       - id: arvore_pequena
         codigo: 102
         nome: Árvore pequena
-        tarefa: deteccao
+        tarefa: classificacao_recorte
         alerta: nenhum
         altura_faixa_m: { min: 1.1, max: 2.0 }
       - id: arvore_media
         codigo: 103
         nome: Árvore média
-        tarefa: deteccao
+        tarefa: classificacao_recorte
         alerta: nenhum
         altura_faixa_m: { min: 2.1, max: 4.0 }
       - id: arvore_grande
         codigo: 104
         nome: Árvore grande
-        tarefa: deteccao
+        tarefa: classificacao_recorte
         alerta: nenhum
         altura_faixa_m: { min: 4.1, max: 8.0 }
       - id: arvore_muito_grande
         codigo: 105
         nome: Árvore muito grande
-        tarefa: deteccao
+        tarefa: classificacao_recorte
         alerta: nenhum
         altura_faixa_m: { min: 8.0, max: null }
 

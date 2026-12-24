@@ -22,7 +22,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
     assert tax.versao >= 1
     # 31 baseline -1 placa aposentada +2 E1/E2 + saúde 401-403/405/406
     # (404 aposentado P4) + 5 drenagem.
-    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 44
+    assert len(tax.classes) == sum(GRUPOS_ESPERADOS.values()) == 45
     assert len(tax.reservados) == RESERVADOS_ESPERADOS == 6
     for grupo, esperado in GRUPOS_ESPERADOS.items():
         assert len(tax.por_grupo(grupo)) == esperado
@@ -31,7 +31,7 @@ def test_taxonomy_yaml_da_raiz_e_valida():
 
 def test_ids_canonicos_unicos_e_consultaveis():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 50
+    assert len(tax.ids()) == len(tax.classes) + len(tax.reservados) == 51
     assert tax.por_id("arbusto").codigo == 101
     assert tax.por_id("mangueira").grupo == "frutiferas"
     assert tax.por_id("buraco_asfalto").segmentacao is True
@@ -74,7 +74,7 @@ def test_contagem_errada_e_rejeitada():
 def test_faixas_altura_dos_portes_adendo3():
     tax = carregar(RAIZ / "taxonomy.yaml")
     faixas = {c.id: (c.altura_faixa_min_m, c.altura_faixa_max_m)
-              for c in tax.por_grupo("arvores_urbanas")}
+              for c in tax.por_grupo("arvores_urbanas") if c.id != "arvore"}
     assert faixas == {
         "arbusto": (0.0, 1.0),
         "arvore_pequena": (1.1, 2.0),
@@ -83,7 +83,12 @@ def test_faixas_altura_dos_portes_adendo3():
         "arvore_muito_grande": (8.0, None),
     }
     # IDs/códigos estáveis, inalterados pelo ADENDO 3.
-    assert [c.codigo for c in tax.por_grupo("arvores_urbanas")] == [101, 102, 103, 104, 105]
+    assert [c.codigo for c in tax.por_grupo("arvores_urbanas")] == [106, 101, 102, 103, 104, 105]
+    # Porte = atributo de recorte; detector unico = arvore 106.
+    assert tax.por_id("arvore").tarefa == "deteccao"
+    assert all(tax.por_id(i).tarefa == "classificacao_recorte" for i in
+               ("arbusto", "arvore_pequena", "arvore_media", "arvore_grande",
+                "arvore_muito_grande"))
     dados = _dados()
     del dados["grupos"]["arvores_urbanas"]["classes"][0]["altura_faixa_m"]
     with pytest.raises(ValueError, match="altura_faixa_m"):

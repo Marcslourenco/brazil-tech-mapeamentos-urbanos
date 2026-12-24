@@ -1,0 +1,78 @@
+{
+  "modelo": "arvore_colapsada_v3",
+  "codigo_catalogo": 106,
+  "indice_treino": 14,
+  "classe": "arvore",
+  "pesos_best": "/home/hatch/workspace/brazil-tech-mapeamentos/f1/arvore_colapsada_v3/runs/arvore_v3_e20_416_b16_m02/weights/best.pt",
+  "sha256_best": "780893c1204d37bcaf3360131218f78bcb4a68e48e2c18229644198a534b2e94",
+  "sha256_last": "d75f44c6ff9ad280ccf5c283ee558cc59095b1bb3e464a2a1bb3de0aa0bca7e4",
+  "data_yaml_versionado": "/home/hatch/workspace/brazil-tech-mapeamentos/repo-esqueleto/docs/f1/data_arvore_colapsada_v3.yaml",
+  "sha256_data_yaml": "68c2eafe6cede5e6e414e891923aecfc3e0816cba2f2c4d1fed4084c3eaf363e",
+  "dataset_summary": {
+    "seed": 20261224,
+    "total_selecionado": 720,
+    "stats": {
+      "plant": {
+        "imgs": 1558,
+        "boxes": 2721,
+        "boxes_gt08": 47,
+        "boxes_invalid": 0,
+        "imgs_sem_caixa_apos_filtro": 47,
+        "dup_hash": 0,
+        "conflito_heldout": 0,
+        "eligible": 1511
+      },
+      "Tree": {
+        "imgs": 200,
+        "boxes": 276,
+        "boxes_gt08": 39,
+        "boxes_invalid": 0,
+        "imgs_sem_caixa_apos_filtro": 35,
+        "dup_hash": 0,
+        "conflito_heldout": 0,
+        "eligible": 165
+      }
+    },
+    "train": 612,
+    "val": 108,
+    "train_por_fonte": {
+      "plant": 472,
+      "Tree": 140
+    },
+    "val_por_fonte": {
+      "plant": 83,
+      "Tree": 25
+    },
+    "caixas_train": 1039,
+    "caixas_val": 168,
+    "forbidden_hashes": 221,
+    "criterio_subset": "todos Tree elegiveis + plant elegivel embaralhado seed 20261224 ate total 720; split estratificado fonte 85/15 seed 20261225; caixas area>0.8 excluidas; imagem sem caixa apos filtro excluida; dedup SHA256 exato interno e contra held-out+frames"
+  },
+  "treino": {
+    "base": "yolo11n.yaml detect + pesos COCO yolo11n-seg.pt transferidos 493/499 itens (cabeca seg descartada; nao usou best.pt F1.2 p/ nao herdar gabarito porte)",
+    "epochs": 20,
+    "imgsz": 416,
+    "batch": 16,
+    "freeze": 10,
+    "mosaic": 0.2,
+    "close_mosaic": 5,
+    "optimizer": "SGD lr0=0.01 cos warmup1",
+    "seed": 20261224,
+    "threads": 2,
+    "workers": 0,
+    "tempo_total_s": 2965.8,
+    "nota_pace": "epochs1-5 ~289-325s sob contencao zero-shot/SAM paralelo; apos fim do paralelo epoch ~86-90s; 20 epochs completadas em 49,4min"
+  },
+  "val_origem_nao_aceitacao": {
+    "imgs": 108,
+    "instancias": 168,
+    "precision": 0.6124,
+    "recall": 0.619,
+    "mAP50": 0.6223,
+    "mAP50_95": 0.2633
+  },
+  "eval_csv_antes": "/home/hatch/workspace/brazil-tech-mapeamentos/f1/arvore_colapsada_v3/resultados/eval_antes_f12.csv",
+  "eval_csv_depois": "/home/hatch/workspace/brazil-tech-mapeamentos/f1/arvore_colapsada_v3/resultados/eval_depois_v3.csv",
+  "eval_protocolo": "imgsz640 conf>=0.10 NMS padrao; contagem >=0.25 por filtro; antes classes F1.2 1-4; depois classe14; video t=(frame-1)/2s descida t<=42 (85f) manobra 42<t<=58 (32f, excluida) subida t>58 (76f); lado rua por centro x: descida dir=par, subida inverte",
+  "licenca": "CC BY 4.0 declarado nos zips plant/Tree; proveniencia/fork Roboflow PENDENTE"
+}

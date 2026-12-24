@@ -3,7 +3,9 @@ from pathlib import Path
 import pytest
 
 from brazil_tech_mapeamentos.modelo_indices import (
+    INDICES_DETECTOR_V3,
     INDICES_E2_RECORTE,
+    INDICES_LEGADO_SEM_TREINO,
     INDICES_MODELO_ATUAL,
     INDICES_PROXIMO_MODELO,
     ManifestoModelo,
@@ -18,8 +20,17 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 def test_atual_e_proximo():
     tax = carregar(RAIZ / "taxonomy.yaml")
-    validar_indices(INDICES_MODELO_ATUAL, tax)
-    validar_indices(INDICES_PROXIMO_MODELO, tax)
+    # Historico F1.2: slots 0-4 porte, hoje atributo; legado declarado.
+    validar_indices(INDICES_MODELO_ATUAL, tax, INDICES_LEGADO_SEM_TREINO)
+    validar_indices(INDICES_PROXIMO_MODELO, tax, INDICES_LEGADO_SEM_TREINO)
+    validar_indices(INDICES_DETECTOR_V3, tax, INDICES_LEGADO_SEM_TREINO)
+    validar_evolucao(INDICES_PROXIMO_MODELO, INDICES_DETECTOR_V3)
+    assert INDICES_DETECTOR_V3[13] == "placa_sinalizacao"
+    assert INDICES_DETECTOR_V3[14] == "arvore"
+    assert tax.por_id("arvore").codigo == 106
+    # Sem declarar legado, porte no detector e rejeitado.
+    with pytest.raises(ValueError, match="classificacao_recorte"):
+        validar_indices(INDICES_DETECTOR_V3, tax)
     validar_evolucao(INDICES_MODELO_ATUAL, INDICES_PROXIMO_MODELO)
     assert len(INDICES_MODELO_ATUAL) == 13
     assert INDICES_PROXIMO_MODELO[13] == "placa_sinalizacao"
