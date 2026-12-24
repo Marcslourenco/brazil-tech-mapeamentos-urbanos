@@ -28,9 +28,9 @@ def test_atual_e_proximo():
     assert INDICES_DETECTOR_V3[13] == "placa_sinalizacao"
     assert INDICES_DETECTOR_V3[14] == "arvore"
     assert tax.por_id("arvore").codigo == 106
-    # Sem declarar legado, porte no detector e rejeitado.
+    # Porte fora dos slots legados congelados 0-4 e rejeitado.
     with pytest.raises(ValueError, match="classificacao_recorte"):
-        validar_indices(INDICES_DETECTOR_V3, tax)
+        validar_indices(("arvore", "arbusto"), tax)
     validar_evolucao(INDICES_MODELO_ATUAL, INDICES_PROXIMO_MODELO)
     assert len(INDICES_MODELO_ATUAL) == 13
     assert INDICES_PROXIMO_MODELO[13] == "placa_sinalizacao"

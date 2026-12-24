@@ -75,6 +75,12 @@ def validar_indices(indices: tuple[str, ...], tax: Taxonomia,
                     legado_sem_treino: tuple[str, ...] = ()) -> None:
     if len(set(indices)) != len(indices):
         raise ValueError("indices duplicados")
+    # Slots legados 0-4 (porte, hoje atributo) so sao tolerados nas
+    # posicoes congeladas do modelo historico; porte em qualquer outra
+    # posicao continua rejeitado.
+    if indices[:5] == INDICES_LEGADO_SEM_TREINO:
+        legado_sem_treino = tuple(dict.fromkeys(
+            legado_sem_treino + INDICES_LEGADO_SEM_TREINO))
     for classe_id in indices:
         if classe_id in IDS_APOSENTADOS:
             raise ValueError(f"classe aposentada no detector: {classe_id}")

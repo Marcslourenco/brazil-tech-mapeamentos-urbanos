@@ -90,7 +90,7 @@ def test_faixas_altura_dos_portes_adendo3():
                ("arbusto", "arvore_pequena", "arvore_media", "arvore_grande",
                 "arvore_muito_grande"))
     dados = _dados()
-    del dados["grupos"]["arvores_urbanas"]["classes"][0]["altura_faixa_m"]
+    del dados["grupos"]["arvores_urbanas"]["classes"][1]["altura_faixa_m"]  # arbusto (0=arvore 106)
     with pytest.raises(ValueError, match="altura_faixa_m"):
         validar(dados)
 
