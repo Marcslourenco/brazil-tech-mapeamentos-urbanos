@@ -1,5 +1,9 @@
 """Portao bbox: gabarito fixo de porte (24/12/2026) tem de reprovar."""
-from brazil_tech_mapeamentos.auditoria_bbox import auditar_labels, ler_labels_yolo
+from brazil_tech_mapeamentos.auditoria_bbox import (
+    auditar_labels,
+    auditar_vazamento_split,
+    ler_labels_yolo,
+)
 
 
 def test_gabarito_fixo_centrado_reprova():
@@ -29,3 +33,26 @@ def test_ler_labels_yolo():
     por_classe = ler_labels_yolo(["14 0.5 0.5 0.4 0.6\n5 0.1 0.2 0.3 0.3\n"])
     assert por_classe[14] == [(0.5, 0.5, 0.4, 0.6)]
     assert por_classe[5] == [(0.1, 0.2, 0.3, 0.3)]
+
+
+def test_val_apontando_para_train_reprova():
+    # Defeito real do ZIP dos portes: val: images/train.
+    yaml = "train: images/train\nval: images/train\nnc: 5\n"
+    motivos = auditar_vazamento_split(yaml)
+    assert motivos and any("treino" in m for m in motivos)
+
+
+def test_val_em_pasta_train_com_outro_prefixo_reprova():
+    yaml = "train: dataset/images/train\nval: outro/images/train\n"
+    assert auditar_vazamento_split(yaml)
+
+
+def test_sobreposicao_de_hash_train_val_reprova():
+    yaml = "train: images/train\nval: images/val\n"
+    motivos = auditar_vazamento_split(yaml, {"a", "b"}, {"b", "c"})
+    assert motivos and any("hash" in m for m in motivos)
+
+
+def test_split_limpo_aprova():
+    yaml = "train: images/train\nval: images/val\n"
+    assert auditar_vazamento_split(yaml, {"a"}, {"b"}) == ()

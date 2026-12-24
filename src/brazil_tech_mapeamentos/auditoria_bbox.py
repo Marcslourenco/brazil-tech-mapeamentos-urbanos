@@ -70,6 +70,52 @@ def auditar_labels(linhas_por_classe: dict[int, list[tuple[float, float, float, 
     return saida
 
 
+def _normalizar_caminho_split(caminho: str) -> str:
+    c = caminho.strip().strip("'\"").replace("\\", "/").lower()
+    while c.startswith("./"):
+        c = c[2:]
+    return c.rstrip("/")
+
+
+def auditar_vazamento_split(data_yaml_texto: str,
+                            hashes_train: set[str] | None = None,
+                            hashes_val: set[str] | None = None,
+                            ) -> tuple[str, ...]:
+    """Portao anti-vazamento (24/12/2026): split declarado + hash.
+
+    Reprova (retorna motivos) se:
+    - `val` aponta para o mesmo caminho de `train` ou para caminho cujo
+      ultimo componente e `train` (o ZIP dos portes tinha
+      `val: images/train`: validacao era o proprio treino);
+    - qualquer hash de imagem de val sobrepoe hash de train (vazamento
+      por construcao, mesmo com caminhos distintos e nomes trocados).
+    Sem hashes fornecidos, so o caminho declarado e auditado — quem chama
+    declara isso; ausencia de hash nao e aprovacao de conteudo.
+    """
+    caminhos: dict[str, str] = {}
+    for linha in data_yaml_texto.splitlines():
+        linha = linha.split("#", 1)[0].strip()
+        for chave in ("train", "val"):
+            if linha.startswith(f"{chave}:"):
+                caminhos[chave] = _normalizar_caminho_split(
+                    linha.split(":", 1)[1])
+    motivos = []
+    train, val = caminhos.get("train"), caminhos.get("val")
+    if val is None:
+        motivos.append("data.yaml sem `val:` declarado")
+    elif train is not None and val == train:
+        motivos.append(f"val aponta para o treino: val={val} == train")
+    elif val.rsplit("/", 1)[-1] == "train":
+        motivos.append(f"val aponta para pasta de treino: val={val}")
+    if hashes_train is not None and hashes_val is not None:
+        sobrepostos = hashes_train & hashes_val
+        if sobrepostos:
+            motivos.append(
+                f"vazamento por hash: {len(sobrepostos)} imagem(ns) de val "
+                "identica(s) a train")
+    return tuple(motivos)
+
+
 def ler_labels_yolo(textos: list[str]) -> dict[int, list[tuple[float, float, float, float]]]:
     """Textos de arquivos label YOLO (classe cx cy w h) -> dict por classe."""
     por_classe: dict[int, list[tuple[float, float, float, float]]] = {}

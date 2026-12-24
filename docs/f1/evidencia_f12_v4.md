@@ -1,5 +1,12 @@
 # Evidência F1.2 (dataset v4) — verificação 21/12/2026
 
+> ERRATA 24/12/2026: a manchete "10 de 13 no portão" e o mAP50 geral
+> 0,774 estão VOID — as 5 classes de porte tinham gabarito fixo e
+> métrica tautológica. Manchete republicada (5 de 8 classes de
+> problema; média 0,665) em
+> `docs/fechamento_auditoria_fusao_2026-12-24.md`. A tabela abaixo fica
+> como histórico com o método.
+
 VERIFICADO localmente em 21/12/2026 a partir de `resultados_f12.zip` e da
 cópia extraída em `f1/resultados_f12/resultados_f12/`, contra o baseline em
 `f1/resultados_baseline/resultados_baseline_f1/` (`metricas_por_classe.json`
