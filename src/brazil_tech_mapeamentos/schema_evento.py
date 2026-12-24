@@ -16,6 +16,14 @@ import json
 from dataclasses import asdict, dataclass, field
 from datetime import date, datetime, timezone
 
+from .guardas import CHAVES_PROIBIDAS_EXTRAS, GUARDAS_PRODUTO, ROTULO_GUARDAS
+
+# Guardas do produto (24/12/2026): nao emite laudo, nao autoriza
+# corte, nao recomenda supressao (guardas.py). Registro que afirme o
+# contrario em extras e rejeitado em validar(); ROTULO_GUARDAS vai
+# nos rotulos/exportacoes.
+__all_guardas__ = (GUARDAS_PRODUTO, ROTULO_GUARDAS)
+
 TIPOS_EVENTO = frozenset(
     {"novo", "caido", "removido", "podado", "resolvido", "persistente",
      "nao_observado", "arvore_removida_sem_replantio"}
@@ -180,6 +188,13 @@ class RegistroEvento:
         if self.fonte_do_dado is not None and self.fonte_do_dado not in (
                 "mapa_oficial", "registro_cidadao"):
             raise ValueError(f"fonte_do_dado inválida: {self.fonte_do_dado!r}")
+        violacoes = [k for k in CHAVES_PROIBIDAS_EXTRAS
+                     if self.extras.get(k)]
+        if violacoes:
+            raise ValueError(
+                "guardas do produto: registro nao pode afirmar "
+                f"{violacoes} — documenta, prioriza vistoria e mede "
+                "antes/depois; laudo e ato de profissional habilitado")
         for d in self.historico_alagamento:
             date.fromisoformat(d)
         if self.data_fonte:
