@@ -6,7 +6,7 @@ Saida: CSV privado + JSON agregado (sem frames, sem GPS).
 import csv
 import json
 import time
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 import cv2
