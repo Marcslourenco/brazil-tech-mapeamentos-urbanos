@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "brazil-tech-mapeamentos"
 version = "0.0.1"
-description = "Mapeamento urbano e ambiental por visão computacional (Fase F0: esqueleto)"
+description = "Mapeamento urbano e ambiental por visao computacional (validacao em campo)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "AGPL-3.0" }
@@ -16,7 +16,7 @@ dependencies = ["pyyaml>=6.0"]
 # nao sao pulados em silencio. Em producao sao a extra [diagnostico].
 dev = ["pytest>=7.0", "ruff>=0.16,<0.17", "numpy>=1.26", "pillow>=10.0"]
 diagnostico = ["numpy>=1.26", "pillow>=10.0"]
-tracking = ["ultralytics>=8.4.244"]
+tracking = ["ultralytics==8.4.250"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

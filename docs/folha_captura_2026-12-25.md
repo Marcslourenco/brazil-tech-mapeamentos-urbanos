@@ -53,3 +53,13 @@ derivado recorta só a janela da rota e remove localização residencial.
 - [ ] Detecção de material comprimido nunca é ocorrência nem positivo
       de treino; toda detecção citada declara a resolução de origem
       (compressão fabrica detecção: mato_alto 1 no original × 8 na cópia).
+
+## Medição de escala na ida a campo (2026-12-25)
+
+Da calçada, sem entrar na pista: escolher uma faixa de pedestre e medir
+com trena a largura total e o espaçamento de 2–3 listras na borda; medir
+largura da faixa gramada/canteiro e das calçadas dos dois lados. Registrar
+referência, instrumento e incerteza. Homografia exige >=4 pontos
+coplanares no plano da pista com escala real; dimensão normativa é prior
+com incerteza (linha de travessia 0,30–0,40 m), não medida. Sem trena,
+homografia segue PENDENTE, sem erro inventado.

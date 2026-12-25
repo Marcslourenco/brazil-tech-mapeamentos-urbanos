@@ -10,3 +10,7 @@ SAM 3/3.1,https://github.com/facebookresearch/sam3,SAM License,2026-12-19,ADIADO
 OpenCV,https://github.com/opencv/opencv,Apache-2.0,2026-12-19,APROVADO_EXTRA_OPCIONAL,warping BEV opcional; homografia propria em Python puro
 guia_cpfl_arborizacao_viaria,https://www.grupocpfl.com.br/sites/default/files/2026-05/GUIA_ARBORIZACAO_DIGITAL_FINAL%20%281%29%20%282%29.pdf,sem licenca de redistribuicao declarada,2026-12-20,REFERENCIA,citar/registrar especies rede eletrica; nao copiar tabelas
 portaria_sp_05_smma_sis_02,https://legislacao.prefeitura.sp.gov.br/portaria-intersecretarial-secretaria-municipal-do-meio-ambiente-5-de-27-de-julho-de-2002,norma municipal SP capital,2026-12-20,REFERENCIA,default tecnico adequacao; nao e lei de Jau
+Copernicus Sentinel-2,https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice,Acesso livre pleno e aberto UE com atribuicao,2026-12-25,APROVADO_COM_ATRIBUICAO,"Contains modified Copernicus Sentinel data [ano] quando adaptado"
+Esri World Imagery,https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html,Termos Esri mapas estaticos (nao licenca aberta de tiles),2026-12-25,REFERENCIA_RESTRITA,"atribuicao Esri/licenciadores; sem redistribuir tiles nem monetizar sem permissao"
+SAM 2,https://github.com/facebookresearch/sam2,Apache-2.0,2026-12-25,CANDIDATO_ANOTACAO,pre-anotacao com revisao humana e portoes; nao executado
+YOLO26,https://docs.ultralytics.com/models/yolo26,AGPL-3.0 ou Enterprise paga,2026-12-25,CANDIDATO_BENCHMARK,sem compra; tempo real Redmi pendente de medicao propria
