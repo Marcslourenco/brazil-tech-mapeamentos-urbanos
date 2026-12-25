@@ -104,7 +104,7 @@ declarada. Até lá, proibido publicar "7 postes caídos".
 Pedido incorporado à folha de captura e à folha preenchível: da
 calçada, medir com trena uma faixa de pedestre (largura total e
 espaçamento de 2–3 listras na borda), largura da faixa
-gramada/canteiro e das calçadas, com referência e incerteza.
+gramada/canteiro_central e das calçadas, com referência e incerteza.
 Homografia exige >=4 pontos coplanares no plano da pista e escala real;
 norma é prior (linha 0,30–0,40 m; assumir 0,35 erra +16,7%/−12,5%;
 efeito das Res. CONTRAN 1.012/1.013/2024 não verificado). Sem medida,
