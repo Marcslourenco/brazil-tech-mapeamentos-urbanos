@@ -202,3 +202,21 @@ Detecção de material comprimido não vira ocorrência; resolução de
 origem declarada (Luiz 1024×576, fotos 1280×960, avenida 1920×1080).
 Nada aqui fura a fila: Luiz Zanola com captura corrigida segue o teste
 de maior valor.
+
+## Adendo de auditoria GitHub (mesma data)
+
+- Code search autenticado em `user:vietnh1009`: `counting`,
+  `ObjectCounter`, `object_count` e `smoothing` = 0 resultados; gists
+  públicos = 0. Pós-processamento localizado nos repos dele é só NMS
+  (Yolo-v2-pytorch/SSD-pytorch, MIT); `Detectors` mistura submódulo
+  YOLOv5 GPL-3.0 dentro de repo MIT — não copiar sem separar.
+- `pyproject.toml` já declara extra opcional
+  `tracking = ["ultralytics>=8.4.244"]`, embora o venv local esteja em
+  8.4.241: ambiente atrás do declarado.
+- README remoto ainda descreve "Fase F0, só esqueleto", contradito pela
+  tree (app-captura, tools, docs): defasagem documental a corrigir.
+- Pendências de licença/atribuição encontradas: 6 JPGs de amostra em
+  `docs/f1/` sem proveniência registrada; Sentinel-2/Esri sem licença
+  no registry; `datasets_registry.csv` da raiz diverge do de
+  `docs/f0/` (D-Fire DbCL×CC0, RDD2022 CC BY×CC BY-SA). Fechar com
+  URL+data antes de treinar/redistribuir.
