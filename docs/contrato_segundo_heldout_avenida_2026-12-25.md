@@ -30,7 +30,7 @@ qualquer saída do privado.
 |---|---|---|
 | calcada_lado_A | calçada do lado A (declarar qual: sentido centro→bairro, esquerda/direita) | é o que o IBGE conta por face |
 | calcada_lado_B | calçada do lado B | idem |
-| canteiro_ou_faixa | faixa gramada central/lateral entre ou ao lado das pistas | declarar se há outra pista além dela |
+| canteiro_central_ou_faixa | faixa gramada central/lateral entre ou ao lado das pistas | declarar se há outra pista além dela |
 | faixa_servidao | sob torres/linha de transmissão, se houver no trecho | largura oficial PENDENTE; não afirmar risco |
 
 Por posição registrar: total de indivíduos; **grupos** (quantos grupos,
@@ -75,11 +75,11 @@ boca/placa/frutífera/poda = FN por desenho, linha própria).
 |---|---|---|---|---|---|---|---|
 | calcada_lado_A | arvore | | | | | | |
 | calcada_lado_B | arvore | | | | | | |
-| canteiro_ou_faixa | arvore | | | | | | |
+| canteiro_central_ou_faixa | arvore | | | | | | |
 | faixa_servidao | arvore | | | | | | |
 | calcada_lado_A | frutiferas | | | | | | FN desenho |
 | calcada_lado_B | frutiferas | | | | | | FN desenho |
-| canteiro_ou_faixa | frutiferas | | | | | | FN desenho |
+| canteiro_central_ou_faixa | frutiferas | | | | | | FN desenho |
 | faixa_servidao | frutiferas | | | | | | FN desenho |
 | todas_separadas | galhos_fios | | | | | | portão semântica |
 | todas_separadas | poste_caido | | | | | | classe reprovada |

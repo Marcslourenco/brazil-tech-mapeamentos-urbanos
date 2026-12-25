@@ -101,7 +101,7 @@ Marcos visuais (frames privados conferidos, nenhum publicado):
   (mangueiras prováveis, espécie não confirmada) → canteiro_central ×
   faixa_lateral indeterminado; direita calcada/paisagismo comercial.
 
-Largura do canteiro/faixa: **PENDENTE**. Imagem disponível com escala é
+Largura da faixa gramada: **PENDENTE**. Imagem disponível com escala é
 10 m/pixel (Sentinel-2/WorldCover) — insuficiente para largura de
 poucos metros; medir nela seria inventar precisão. Sem largura, faixas
 beirada A/centro/B seguem indeterminadas e
@@ -116,7 +116,7 @@ que o IBGE conta por face; servidão, faixa e paisagismo não somam.
 Contrato de entrada e tabela esperado×detectado por posição em
 `docs/contrato_segundo_heldout_avenida_2026-12-25.md`. Resumo: trecho
 ~200 m definido por esquinas, contagem separada por posição
-(calcada_lado_A / calcada_lado_B / canteiro_ou_faixa / faixa_servidao),
+(calcada_lado_A / calcada_lado_B / canteiro_central_ou_faixa / faixa_servidao),
 indivíduos por grupo anotados, problemas com foto, os 5 aglomerados de
 poste verificados (há/não há, com foto), ausência como "0 observadas".
 Nunca somar posições; vídeo do mesmo trecho é insumo de teste, fora de
