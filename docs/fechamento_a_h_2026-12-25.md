@@ -41,7 +41,7 @@ Zanola com captura corrigida, teste de maior valor.
 Decisão incorporada ao
 `docs/contrato_segundo_heldout_avenida_2026-12-25.md`: held-out de
 contagem em ~200 m definido por esquinas, escolhido antes de olhar
-detecção (regime canteiro 45–185 s é estratificação legítima; seleção
+detecção (regime canteiro_central 45–185 s é estratificação legítima; seleção
 por detecção enviesa e é circular para taxa). Verificação de candidatos
 é registro separado, amostra guiada nas 7 paradas, sem taxa e fora da
 calibração da fusão como amostra representativa. Caminhada única
@@ -58,7 +58,7 @@ CSV. Janela 0–50 m à frente centro→bairro no lado indicado; caixas <1%
 dos metros efetivamente varridos. "Não há" só com janela varrida e
 declarada; antes, "não localizado". Lado relativo à subida; descendo
 inverte. A pé só paradas 1–3 (0–382 m); resto de carro parando fora da
-pista. Fotografar buraco da calçada/canteiro; não entrar na pista.
+pista. Fotografar buraco da calçada/canteiro_central; não entrar na pista.
 
 Paradas do kit: 1) ID 1, estação 0 m; 2) IDs 2–7, 223–300 m;
 3) ID 8, 382 m; 4) ID 9, 936 m; 5) IDs 10–11, 1.122–1.130 m;

@@ -58,7 +58,7 @@ derivado recorta só a janela da rota e remove localização residencial.
 
 Da calçada, sem entrar na pista: escolher uma faixa de pedestre e medir
 com trena a largura total e o espaçamento de 2–3 listras na borda; medir
-largura da faixa gramada/canteiro e das calçadas dos dois lados. Registrar
+largura da faixa gramada/canteiro_central e das calçadas dos dois lados. Registrar
 referência, instrumento e incerteza. Homografia exige >=4 pontos
 coplanares no plano da pista com escala real; dimensão normativa é prior
 com incerteza (linha de travessia 0,30–0,40 m), não medida. Sem trena,

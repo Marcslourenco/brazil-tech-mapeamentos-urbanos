@@ -224,7 +224,7 @@ calcada/canteiro; nao entrar na pista nem parar na via.</p>
 <h2>Escala (da calcada, sem entrar na pista)</h2>
 <label>Faixa de pedestre: largura total medida (m) <input name="faixa_total_m" type="number" step="0.01"></label>
 <label>Espacamento de 2-3 listras na borda (m cada) <input name="faixa_listras_m"></label>
-<label>Largura faixa gramada/canteiro (m) <input name="largura_canteiro_m" type="number" step="0.01"></label>
+<label>Largura faixa gramada/canteiro_central (m) <input name="largura_canteiro_central_m" type="number" step="0.01"></label>
 <label>Largura calcada lado A / lado B (m) <input name="largura_calcadas_m"></label>
 <label>Referencia, instrumento e incerteza <textarea name="escala_nota" rows="3"></textarea></label>
 {''.join(blocos)}

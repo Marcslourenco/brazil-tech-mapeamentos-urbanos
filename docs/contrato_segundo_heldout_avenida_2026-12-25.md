@@ -102,7 +102,7 @@ aparecer, vai ao ledger de área, denominador nunca somado à via.
 ## Decisão de 2026-12-25 — trecho distinto e registros separados
 
 - Held-out de contagem: trecho de ~200 m definido por **esquinas**,
-  escolhido antes de olhar detecção. Escolher o regime (canteiro central
+  escolhido antes de olhar detecção. Escolher o regime (canteiro_central
   com fileira contínua, trecho 45–185 s) é estratificação por geometria;
   escolher por detecção não é. Seleção guiada enviesaria a amostra para
   onde já há copa perto da fiação e é circular para taxa.
@@ -120,12 +120,12 @@ aparecer, vai ao ledger de área, denominador nunca somado à via.
   metros foram efetivamente varridos. "Não há" só com janela varrida e
   declarada; antes disso é "não localizado". Lado do quadro é relativo à
   subida; descendo inverte.
-- Segurança: fotografar buraco da calçada/canteiro; não entrar na pista
+- Segurança: fotografar buraco da calçada/canteiro_central; não entrar na pista
   nem parar o carro na via por candidato. A pé só paradas 1–3
   (estações 0–382 m); resto de carro, parando fora da pista.
 - Escala na mesma ida, da calçada: medir com trena uma faixa de
   pedestre (largura total e espaçamento de 2–3 listras na borda),
-  largura da faixa gramada/canteiro e das calçadas, com referência e
+  largura da faixa gramada/canteiro_central e das calçadas, com referência e
   incerteza. Sem medida, homografia segue PENDENTE; norma é prior, não
   medida, e o ~50×50 cm dos nº 23/25 da Luiz Zanola é indício em outro
   plano (calçada × pista).
