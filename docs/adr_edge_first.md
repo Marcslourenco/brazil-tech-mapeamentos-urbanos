@@ -91,3 +91,19 @@ bloqueio: (a) modelo menor/re-export 416 ou 320; (b) só triagem de
 mudança no aparelho + análise na camada gratuita (fase 2 sem inferência
 completa local).
 Script reproduzível: `tools/benchmark_onnx.py` (pesos fora do repo).
+
+## Envio: vídeo x registros (25/12/2026)
+
+Número que decide, medido no original da câmera: vídeo 1080p a
+~20,3 Mbps = **152 MB/min**; rota de 15 min = **2,3 GB**; 1 h =
+**9,1 GB**. Registros (GPS 1 Hz + detecções + foto de evento)
+≈ **5 MB/h**. Diferença ~1.800×.
+
+Decisão: **vídeo só no Wi-Fi**, fica no aparelho até lá; **registros
+podem ir por dados móveis a cada 1–2 min**. "Enviar a cada X minutos"
+vale para registros, não para vídeo. Separação implementada na fila da
+PWA de captura (`fila-video` x `fila-registros`, apagar só após
+conferência tamanho+SHA-256). Na PWA, `videoBitsPerSecond` explícito de
+16 Mbps ≈ 120 MB/min — a conclusão não muda. Instrumento de captura
+funciona sem servidor; endpoint/API/banco geo seguem ausentes e não são
+acoplados a ele. Detalhe: `docs/instrumento_captura_pwa_2026-12-25.md`.

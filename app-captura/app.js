@@ -1,31 +1,75 @@
 "use strict";
-/* Brazil Tech Captura (F2 esqueleto instalável).
-   Grava vídeo SEM áudio (LGPD) + trilha GPS; salva vídeo+.gpx na fila offline
-   (IndexedDB); sync manual/preferindo Wi-Fi. Validação de captura real
-   depende da rota em Jaú — nada aqui simula captura. */
+/* Brazil Tech Captura — INSTRUMENTO de captura (não app-produto).
+   Grava vídeo SEM áudio (LGPD) + trilha GPS. Filas separadas (25/12/2026):
+   vídeo só sai em Wi-Fi; registros (GPX+manifesto, ~5 MB/h) podem ir por
+   dados móveis a cada 1-2 min. Apagar da fila só após conferência de
+   integridade (tamanho + SHA-256) — nunca por disparo de download.
+   Portão de pré-partida recusa gravar até GPS/resolução/espaço/bateria
+   confirmados. Validação em aparelho real: PENDENTE (dois aparelhos). */
 const SYNC_URL = ""; // endpoint do backend (F3); vazio = download manual
 const $ = (id) => document.getElementById(id);
 let stream = null, recorder = null, chunks = [], track = [], watchId = null, startedAt = null;
 let lastGps = null, diagTimer = null, diagEnviando = false, diagSeq = 0;
+let fixesPrePartida = [], gpsIniciadoEm = null, videoIniciadoEm = null;
+let portaoTimer = null, wakeLock = null, eventosVisibilidade = [];
+let resolucaoReal = { largura: null, altura: null }, gravando = false;
+const L = window.BTLogica;
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 
 function db() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open("bt-captura", 2);
+    const req = indexedDB.open("bt-captura", 3);
     req.onupgradeneeded = () => {
-      const d = req.result;
-      if (!d.objectStoreNames.contains("fila")) d.createObjectStore("fila", { keyPath: "id" });
-      // Frames do diagnostico que nao chegaram ao backend local (rede caiu):
-      // ficam no aparelho e sao processados ao parar, nunca descartados em silencio.
+      const d = req.result, tx = req.transaction;
+      // Filas separadas: vídeo (só Wi-Fi) x registros (móvel ou Wi-Fi).
+      if (!d.objectStoreNames.contains("fila-video"))
+        d.createObjectStore("fila-video", { keyPath: "id" });
+      if (!d.objectStoreNames.contains("fila-registros"))
+        d.createObjectStore("fila-registros", { keyPath: "id" });
       if (!d.objectStoreNames.contains("fila-frames"))
         d.createObjectStore("fila-frames", { keyPath: "id" });
+      // Migração da fila única antiga: separa sem apagar nada; hash é
+      // calculado na primeira exibição/sync (estado pendente).
+      if (d.objectStoreNames.contains("fila")) {
+        const cursorReq = tx.objectStore("fila").openCursor();
+        cursorReq.onsuccess = () => {
+          const cursor = cursorReq.result;
+          if (!cursor) return;
+          const i = cursor.value;
+          tx.objectStore("fila-video").put({ id: i.id, tipo: "video", canal: "wifi",
+            arquivos: { video: { blob: i.video, nome: i.id + ".webm",
+              tamanho: i.video ? i.video.size : null, sha256: null } },
+            points: i.points, startedAt: i.startedAt, estado: "pendente" });
+          tx.objectStore("fila-registros").put({ id: i.id, tipo: "registros",
+            canal: "movel_ou_wifi",
+            arquivos: { gpx: { blob: i.gpx, nome: i.id + ".gpx",
+              tamanho: i.gpx ? i.gpx.size : null, sha256: null } },
+            points: i.points, startedAt: i.startedAt, estado: "pendente" });
+          cursor.continue();
+        };
+      }
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
 }
-async function filaPut(item, store = "fila") {
+async function sha256Hex(blob) {
+  if (!blob || !window.crypto || !crypto.subtle) return null;
+  const buf = await blob.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function garantirHashes(item, store) {
+  let mudou = false;
+  for (const arq of Object.values(item.arquivos || {})) {
+    if (arq.blob && arq.tamanho == null) { arq.tamanho = arq.blob.size; mudou = true; }
+    if (arq.blob && !arq.sha256) { arq.sha256 = await sha256Hex(arq.blob); mudou = true; }
+  }
+  if (mudou) await filaPut(item, store);
+  return item;
+}
+async function filaPut(item, store) {
   const d = await db();
   return new Promise((res, rej) => {
     const tx = d.transaction(store, "readwrite");
@@ -33,14 +77,14 @@ async function filaPut(item, store = "fila") {
     tx.oncomplete = res; tx.onerror = () => rej(tx.error);
   });
 }
-async function filaAll(store = "fila") {
+async function filaAll(store) {
   const d = await db();
   return new Promise((res, rej) => {
     const req = d.transaction(store).objectStore(store).getAll();
     req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
   });
 }
-async function filaDelete(id, store = "fila") {
+async function filaDelete(id, store) {
   const d = await db();
   return new Promise((res, rej) => {
     const tx = d.transaction(store, "readwrite");
@@ -57,40 +101,186 @@ function toGpx(points, name) {
     `  <trk><name>${name}</name><trkseg>\n${pts}\n  </trkseg></trk>\n</gpx>\n`;
 }
 
+function escaparHtml(t) {
+  return String(t).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 async function refreshQueue() {
-  const items = await filaAll();
-  $("queue").innerHTML = items.map((i) =>
-    `<li>${i.id} — vídeo ${(i.video.size / 1048576).toFixed(1)} MB, ${i.points} pontos GPS</li>`).join("")
-    || "<li>(vazia)</li>";
+  for (const [store, elId] of [["fila-video", "queue-video"],
+                               ["fila-registros", "queue-registros"]]) {
+    const items = await filaAll(store);
+    for (const i of items) await garantirHashes(i, store);
+    $(elId).innerHTML = items.map((i) => {
+      const arqs = Object.values(i.arquivos || {}).map((a) =>
+        `${escaparHtml(a.nome)} (${((a.tamanho || 0) / 1048576).toFixed(2)} MB, ` +
+        `SHA-256 ${a.sha256 ? escaparHtml(a.sha256.slice(0, 16)) + "…" : "PENDENTE"})`).join("; ");
+      const confirmar = i.estado === "baixado_aguardando_conferencia"
+        ? ` <button type="button" data-confirmar="${store}" data-id="${escaparHtml(i.id)}">` +
+          "Confirmar conferência (tamanho+hash conferidos) e apagar da fila</button>"
+        : "";
+      return `<li>${escaparHtml(i.id)} — ${arqs}; ${i.points ?? "?"} pontos GPS; ` +
+        `estado: ${escaparHtml(i.estado || "pendente")}${confirmar}</li>`;
+    }).join("") || "<li>(vazia)</li>";
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("[data-confirmar]");
+  if (!btn) return;
+  const store = btn.dataset.confirmar, id = btn.dataset.id;
+  const item = (await filaAll(store)).find((i) => i.id === id);
+  if (!item) return;
+  await garantirHashes(item, store);
+  // Conferência do operador: ele só confirma após comparar tamanho e
+  // SHA-256 do arquivo baixado com os exibidos na fila. Sem hash
+  // registrado, não apaga (podeApagar exige os dois lados).
+  const todosComHash = Object.values(item.arquivos || {})
+    .every((a) => L.podeApagar(a, a));
+  if (!todosComHash) {
+    $("status").textContent = "Sem SHA-256 registrado: item mantido na fila.";
+    return;
+  }
+  if (!confirm("Você conferiu tamanho e SHA-256 de cada arquivo baixado " +
+               "contra os valores exibidos na fila? Só então apagar.")) return;
+  await filaDelete(id, store);
+  $("status").textContent = `Conferência confirmada; ${id} apagado da fila ${store}.`;
+  refreshQueue();
+});
+
+async function pedirWakeLock() {
+  if (!("wakeLock" in navigator)) {
+    $("status").textContent = "WakeLock não suportado neste navegador: " +
+      "manter tela acesa manualmente; perda de foco será marcada.";
+    return;
+  }
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+    wakeLock.addEventListener("release", () => { wakeLock = null; });
+  } catch (err) {
+    $("status").textContent = "WakeLock recusado (" + err.message +
+      "): manter tela acesa manualmente; perda de foco será marcada.";
+  }
+}
+
+document.addEventListener("visibilitychange", async () => {
+  if (!gravando && !portaoTimer) return;
+  const evento = { tipo: document.hidden ? "aba_oculta" : "aba_visivel",
+                   t: Date.now(),
+                   offsetVideoMs: videoIniciadoEm ? Date.now() - videoIniciadoEm : null };
+  eventosVisibilidade.push(evento);
+  if (document.hidden) {
+    $("status").textContent = "ALERTA: aba perdeu foco durante a captura; " +
+      "trecho marcado nos registros (nunca falha silenciosa).";
+  } else {
+    $("status").textContent = "Aba visível de novo; trecho de perda de foco " +
+      "marcado nos registros.";
+    if (gravando) await pedirWakeLock(); // WakeLock cai ao ocultar; repedir
+  }
+});
+
+async function coletarEstadoPortao() {
+  let espacoLivreBytes = null, bateriaNivel = null, bateriaCarregando = false;
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const est = await navigator.storage.estimate();
+      if (est.quota != null && est.usage != null) espacoLivreBytes = est.quota - est.usage;
+    }
+  } catch (e) { /* desconhecido = não confirmado no portão */ }
+  try {
+    if (navigator.getBattery) {
+      const bat = await navigator.getBattery();
+      bateriaNivel = bat.level; bateriaCarregando = bat.charging;
+    }
+  } catch (e) { /* desconhecido = não confirmado no portão */ }
+  return { fixes: fixesPrePartida, agora: Date.now(),
+           largura: resolucaoReal.largura, altura: resolucaoReal.altura,
+           espacoLivreBytes, bateriaNivel, bateriaCarregando,
+           gpsAtivo: watchId != null };
+}
+
+function mostrarPortao(resultado) {
+  const rotulos = { gps: "GPS (precisão em metros; navegador não expõe " +
+                          "satélites/SNR)",
+                    resolucao: "Resolução real da trilha",
+                    espaco: "Espaço livre", bateria: "Bateria" };
+  $("portao").innerHTML = Object.entries(resultado.itens).map(([k, i]) =>
+    `<li>${i.ok ? "OK" : "AGUARDANDO"} — ${rotulos[k]}: ${escaparHtml(i.detalhe)}</li>`
+  ).join("");
+  $("portao-titulo").textContent = resultado.ok
+    ? "Portão de pré-partida: OK para sair — iniciando gravação."
+    : "Portão de pré-partida: gravação RECUSADA até todos os itens OK.";
+}
+
+function encerrarCapturaSemSalvar(motivo) {
+  if (portaoTimer) { clearInterval(portaoTimer); portaoTimer = null; }
+  pararDiagnostico();
+  if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  gravando = false; recorder = null;
+  $("btn-start").disabled = false; $("btn-stop").disabled = true;
+  atualizarHudGps("parado", motivo);
+  $("status").textContent = motivo;
+}
+
+async function iniciarGravacao() {
+  if (portaoTimer) { clearInterval(portaoTimer); portaoTimer = null; }
+  const mime = ["video/webm;codecs=vp9", "video/webm", "video/mp4"]
+    .find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  const opcoes = { videoBitsPerSecond: L.LIMIARES.videoBitsPerSecond };
+  if (mime) opcoes.mimeType = mime;
+  recorder = new MediaRecorder(stream, opcoes);
+  recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  videoIniciadoEm = Date.now();
+  startedAt = videoIniciadoEm;
+  recorder.start(5000);
+  gravando = true;
+  await pedirWakeLock();
+  if ($("diag-ligado").checked) iniciarDiagnostico();
+  const offset = L.calcularOffsetMs(gpsIniciadoEm, videoIniciadoEm);
+  $("status").textContent = `Gravando rota (sem áudio) em ` +
+    `${resolucaoReal.largura}x${resolucaoReal.altura} a ` +
+    `${L.LIMIARES.videoBitsPerSecond / 1e6} Mbps; GPS começou ` +
+    `${offset} ms antes do vídeo (offset gravado nos registros).`;
 }
 
 $("btn-start").onclick = async () => {
   try {
     stream = await navigator.mediaDevices.getUserMedia({
       audio: false, // LGPD: sem áudio, sempre
-      video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 },
+      video: { facingMode: "environment",
+               width: { exact: L.LIMIARES.larguraExigida },
+               height: { exact: L.LIMIARES.alturaExigida },
                frameRate: { ideal: 30 } },
     });
-  } catch (e) { $("status").textContent = "Câmera indisponível: " + e.message; return; }
+  } catch (e) {
+    // exact recusado = câmera não entrega 1080p aqui; não rebaixar em silêncio.
+    $("status").textContent = "Câmera não entregou 1920x1080 exato (" +
+      e.message + "). Gravação recusada; usar câmera+logger (dois aparelhos).";
+    return;
+  }
   $("preview").srcObject = stream;
   const cfg = stream.getVideoTracks()[0].getSettings();
-  const res = `${cfg.width || "?"}x${cfg.height || "?"}`;
-  // 24/12/2026: video chegou 1024x576 (pedido 1080p) e copas truncadas.
-  // Conferir a resolucao REAL da trilha, nao a pedida; avisar na tela.
-  const abaixo1080 = (cfg.width || 0) < 1920 || (cfg.height || 0) < 1080;
+  resolucaoReal = { largura: cfg.width || null, altura: cfg.height || null };
+  const res = `${resolucaoReal.largura || "?"}x${resolucaoReal.altura || "?"}`;
+  const abaixo1080 = resolucaoReal.largura !== 1920 || resolucaoReal.altura !== 1080;
   const hudRes = $("hud-resolucao");
   hudRes.textContent = abaixo1080
     ? `Resolução real da trilha: ${res} — ABAIXO de 1920x1080`
     : `Resolução real da trilha: ${res}`;
   hudRes.classList.toggle("alerta", abaixo1080);
-  atualizarHudGps("sem fix", "aguardando primeiro ponto");
-  chunks = []; track = []; startedAt = Date.now();
+  atualizarHudGps("sem fix", "portão de pré-partida aguardando fixes");
+  chunks = []; track = []; fixesPrePartida = []; eventosVisibilidade = [];
+  videoIniciadoEm = null; startedAt = null;
+  gpsIniciadoEm = Date.now();
   watchId = navigator.geolocation.watchPosition(
     (pos) => {
-      track.push({ lat: pos.coords.latitude, lon: pos.coords.longitude,
-                   acc: pos.coords.accuracy, t: pos.timestamp });
-      lastGps = { lat: pos.coords.latitude, lon: pos.coords.longitude,
-                  acc: pos.coords.accuracy, t: pos.timestamp };
+      const ponto = { lat: pos.coords.latitude, lon: pos.coords.longitude,
+                      acc: pos.coords.accuracy, t: pos.timestamp };
+      track.push(ponto);
+      fixesPrePartida.push({ t: pos.timestamp, acc: pos.coords.accuracy });
+      lastGps = ponto;
       atualizarHudGps("gravando", `${track.length} pontos, ` +
         `±${Math.round(pos.coords.accuracy)} m`);
       $("gps").textContent = `GPS: ${pos.coords.latitude.toFixed(6)}, ` +
@@ -101,63 +291,144 @@ $("btn-start").onclick = async () => {
       atualizarHudGps("sem fix", err.message);
     },
     { enableHighAccuracy: true, maximumAge: 0 });
-  const mime = ["video/webm;codecs=vp9", "video/webm", "video/mp4"]
-    .find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
-  recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-  recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-  recorder.start(5000);
   $("btn-start").disabled = true; $("btn-stop").disabled = false;
-  if ($("diag-ligado").checked) iniciarDiagnostico();
-  $("status").textContent = abaixo1080
-    ? `ATENCAO: camera em ${res}, abaixo de 1920x1080. Pare, ajuste ` +
-      "para 1080p30 e incline levemente para cima (copas inteiras)."
-    : `Gravando rota (sem áudio) em ${res}…`;
+  $("btn-stop").textContent = "Cancelar verificação / parar";
+  $("status").textContent = "Verificando portão de pré-partida (GPS já " +
+    "gravando; vídeo só começa com todos os itens OK)…";
+  const avaliar = async () => {
+    const resultado = L.avaliarPortao(await coletarEstadoPortao());
+    mostrarPortao(resultado);
+    if (resultado.ok && !gravando) await iniciarGravacao();
+  };
+  await avaliar();
+  portaoTimer = setInterval(avaliar, 1000);
 };
 
 $("btn-stop").onclick = async () => {
-  if (!recorder) return;
+  if (!gravando) { encerrarCapturaSemSalvar("Verificação cancelada; nada gravado."); return; }
   const done = new Promise((res) => { recorder.onstop = res; });
   recorder.stop(); await done;
+  gravando = false;
   pararDiagnostico();
   atualizarHudGps("parado", `${track.length} pontos na trilha`);
-  if (watchId != null) navigator.geolocation.clearWatch(watchId);
+  if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
   stream.getTracks().forEach((t) => t.stop());
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
   const id = "rota-" + new Date(startedAt).toISOString().replace(/[:.]/g, "-");
+  const ext = (recorder.mimeType || "").includes("mp4") ? ".mp4" : ".webm";
   const video = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
   const gpx = new Blob([toGpx(track, id)], { type: "application/gpx+xml" });
-  await filaPut({ id, video, gpx, points: track.length, startedAt, synced: false });
+  const manifesto = new Blob([JSON.stringify({
+    id, tipo: "registros", gpsIniciadoEm, videoIniciadoEm,
+    offsetGpsVideoMs: L.calcularOffsetMs(gpsIniciadoEm, videoIniciadoEm),
+    baseDeTempo: "Date.now()/pos.timestamp do aparelho (mesma base)",
+    resolucaoReal, videoBitsPerSecond: L.LIMIARES.videoBitsPerSecond,
+    pontosGps: track.length, eventosVisibilidade,
+    resolucaoOrigemDeteccoes: "declarar em toda detecção citada; " +
+      "detecção de material comprimido nunca é ocorrência nem positivo de treino",
+  }, null, 2)], { type: "application/json" });
+  const itemVideo = { id, tipo: "video", canal: "wifi", estado: "pendente",
+    points: track.length, startedAt,
+    arquivos: { video: { blob: video, nome: id + ext,
+                         tamanho: video.size, sha256: await sha256Hex(video) } } };
+  const itemRegistros = { id, tipo: "registros", canal: "movel_ou_wifi",
+    estado: "pendente", points: track.length, startedAt,
+    arquivos: {
+      gpx: { blob: gpx, nome: id + ".gpx", tamanho: gpx.size,
+             sha256: await sha256Hex(gpx) },
+      manifesto: { blob: manifesto, nome: id + "-manifesto.json",
+                   tamanho: manifesto.size, sha256: await sha256Hex(manifesto) },
+    } };
+  await filaPut(itemVideo, "fila-video");
+  await filaPut(itemRegistros, "fila-registros");
   $("btn-start").disabled = false; $("btn-stop").disabled = true;
-  $("status").textContent = `Salvo na fila offline: ${id}`;
+  $("btn-stop").textContent = "Parar e salvar nas filas";
+  $("status").textContent = `Salvo: vídeo na fila Wi-Fi e registros na fila ` +
+    `móvel/Wi-Fi (${id}). Nada apagado sem conferência tamanho+hash.`;
   refreshQueue();
 };
 
-function download(blob, name) {
+function download(blob, nome) {
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  a.href = URL.createObjectURL(blob); a.download = nome; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-$("btn-sync").onclick = async () => {
-  const conn = navigator.connection;
-  const wifi = !conn || conn.type === "wifi" || conn.type === undefined;
-  if (!navigator.onLine) { $("status").textContent = "Offline: fila mantida no aparelho."; return; }
-  if (!wifi && !confirm("Rede móvel detectada. Enviar mesmo assim?")) return;
-  for (const item of await filaAll()) {
+async function sincronizar(store, tipoItem) {
+  if (!navigator.onLine) {
+    $("status").textContent = "Offline: filas mantidas no aparelho.";
+    return;
+  }
+  const tipoConexao = navigator.connection ? navigator.connection.type : undefined;
+  let permissao = L.canalPermitido(tipoItem, tipoConexao, false);
+  if (!permissao.ok && tipoItem === "video" && tipoConexao !== "cellular") {
+    const confirmado = confirm("Tipo de rede não exposto pelo navegador. " +
+      "Confirme que está em Wi-Fi para enviar o VÍDEO (nunca por dados móveis).");
+    permissao = L.canalPermitido(tipoItem, tipoConexao, confirmado);
+  }
+  if (!permissao.ok) { $("status").textContent = permissao.detalhe; return; }
+  const items = await filaAll(store);
+  if (!items.length) { $("status").textContent = `Fila ${store} vazia.`; return; }
+  for (const item of items) {
+    await garantirHashes(item, store);
     if (SYNC_URL) {
       const form = new FormData();
-      form.append("video", item.video, item.id + ".webm");
-      form.append("gpx", item.gpx, item.id + ".gpx");
-      const r = await fetch(SYNC_URL, { method: "POST", body: form });
-      if (!r.ok) { $("status").textContent = `Sync falhou (${r.status}); fila mantida.`; return; }
+      form.append("tipo", tipoItem);
+      form.append("id", item.id);
+      for (const [chave, arq] of Object.entries(item.arquivos)) {
+        form.append(chave, arq.blob, arq.nome);
+        form.append(chave + "_sha256", arq.sha256 || "");
+        form.append(chave + "_tamanho", String(arq.tamanho));
+      }
+      let r;
+      try { r = await fetch(SYNC_URL, { method: "POST", body: form }); }
+      catch (e) {
+        $("status").textContent = `Sync falhou (${e.message}); fila mantida.`;
+        return;
+      }
+      if (!r.ok) {
+        $("status").textContent = `Sync falhou (${r.status}); fila mantida.`;
+        return;
+      }
+      // Só apaga com ack de integridade por arquivo (tamanho+SHA-256).
+      let ack = null;
+      try { ack = await r.json(); } catch (e) { ack = null; }
+      const conferido = ack && Object.entries(item.arquivos).every(([chave, arq]) =>
+        L.podeApagar(arq, (ack.arquivos || {})[chave]));
+      if (!conferido) {
+        item.estado = "enviado_sem_ack_integridade";
+        await filaPut(item, store);
+        $("status").textContent = "Servidor respondeu sem ack tamanho+hash " +
+          "por arquivo: item MANTIDO na fila (não apagar sem conferência).";
+        refreshQueue();
+        return;
+      }
+      await filaDelete(item.id, store);
     } else {
-      download(item.video, item.id + ".webm");
-      download(item.gpx, item.id + ".gpx");
+      // Sem endpoint: baixa e MANTÉM na fila até o operador conferir
+      // tamanho+hash do arquivo baixado e confirmar na lista da fila.
+      for (const arq of Object.values(item.arquivos)) download(arq.blob, arq.nome);
+      item.estado = "baixado_aguardando_conferencia";
+      await filaPut(item, store);
     }
-    await filaDelete(item.id);
   }
-  $("status").textContent = "Fila sincronizada.";
+  $("status").textContent = SYNC_URL
+    ? `Fila ${store} sincronizada com ack de integridade.`
+    : `Download disparado (${store}); itens MANTIDOS até conferência ` +
+      "tamanho+hash e confirmação na fila.";
   refreshQueue();
-};
+}
+
+$("btn-sync-video").onclick = () => sincronizar("fila-video", "video");
+$("btn-sync-registros").onclick = () => sincronizar("fila-registros", "registros");
+
+// Registros (~5 MB/h) podem sair a cada 1-2 min por dados móveis quando
+// houver endpoint; vídeo nunca entra nesse ciclo. Sem SYNC_URL, nada sai
+// sozinho (download é ação do operador).
+setInterval(() => {
+  if (SYNC_URL && navigator.onLine && !gravando) sincronizar("fila-registros", "registros");
+}, L.LIMIARES.intervaloRegistrosMs);
+
 
 /* --- Modo diagnóstico ao vivo (G1/G2) -------------------------------------
    Transporte: HTTP POST de frame JPEG (reduzido só p/ diagnóstico; a

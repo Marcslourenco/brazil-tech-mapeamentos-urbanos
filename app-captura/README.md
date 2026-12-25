@@ -1,12 +1,27 @@
-# Brazil Tech Captura — PWA F2 (esqueleto instalável)
+# Brazil Tech Captura — instrumento de captura (PWA instalável)
 
-Grava **vídeo sem áudio** (LGPD) + **trilha GPS (.gpx)** em rota, salva em
-**fila offline (IndexedDB)** no aparelho e sincroniza depois, preferindo
-Wi-Fi. Sem `SYNC_URL` configurada, o sync baixa vídeo + .gpx para envio
-manual — nada sai do aparelho sem ação do operador.
+Grava **vídeo sem áudio** (LGPD) + **trilha GPS (.gpx)** em rota, com
+**portão de pré-partida** (GPS ≤8 m estável ≥10 s com ≥5 fixes, trilha
+real 1920×1080, espaço ≥2,0 GB, bateria ≥30% ou carregando — item
+desconhecido recusa; o navegador não expõe satélites/SNR, o critério é
+precisão em metros). WakeLock durante a gravação; perda de foco é
+marcada nos registros, nunca silenciosa. `videoBitsPerSecond` explícito:
+16 Mbps (~120 MB/min). Offset GPS×vídeo gravado no manifesto.
 
-**Estado honesto:** esqueleto instalável pronto; validação de captura real
-(qualidade, GPS, duração) espera a rota real em Jaú. Nada aqui simula captura.
+**Filas separadas:** vídeo (`fila-video`) **só sai em Wi-Fi** e fica no
+aparelho até lá; registros (`fila-registros`: GPX + manifesto, ~5 MB/h)
+podem ir por dados móveis a cada 1–2 min quando houver endpoint. Sem
+`SYNC_URL`, o envio baixa os arquivos e **mantém** o item na fila:
+apagar só após conferir tamanho + SHA-256 do baixado contra os exibidos
+e confirmar. Com endpoint, apagar só com ack de integridade por arquivo.
+Nunca apagar por disparo de download.
+
+**Estado honesto:** instrumento de captura, **não app-produto** (decisão
+25/12/2026, sem servidor/publicação). Validação em aparelho real
+(Redmi Note 15, 5 min: aquecimento, bateria, taxa de GPS, tela apagada,
+resolução real, sem sinal) **PENDENTE**; enquanto não passar, terceiros
+usam **dois aparelhos**. Nada aqui simula captura. Detalhe:
+`docs/instrumento_captura_pwa_2026-12-25.md`.
 
 ## Instalar (Android/Chrome)
 
@@ -15,15 +30,14 @@ manual — nada sai do aparelho sem ação do operador.
 2. Abra `index.html` no Chrome do celular → menu ⋮ → **Instalar app** /
    **Adicionar à tela inicial**.
 3. Permita câmera e localização. Fixe o aparelho no para-brisa, horizontal.
-4. **Iniciar rota** → dirija 15–25 min → **Parar e salvar na fila**.
-   A tela mostra a resolução REAL da trilha: se avisar abaixo de
-   1920×1080, pare e ajuste antes de dirigir (24/12/2026 o vídeo chegou
-   1024×576). Incline o aparelho **levemente para cima** / use lente mais
-   aberta: copas inteiras no quadro, mínimo de capô/painel — com câmera
-   para frente a árvore só aparece bem na borda e copa truncada não
-   dispara detector treinado em árvore inteira.
-5. Em Wi-Fi: **Sincronizar fila** (upload ao backend quando `SYNC_URL`
-   existir; até lá, download dos arquivos para envio manual).
+4. **Verificar portão e iniciar rota** → a gravação só começa com o
+   portão todo OK (GPS já gravando desde a verificação; offset gravado).
+   Incline o aparelho **levemente para cima** / use lente mais aberta:
+   copas inteiras no quadro, mínimo de capô/painel. Suporte firme.
+   Teste da PWA é separado (2 min), não numa passada que importa.
+5. **Parar e salvar nas filas.** Registros podem sair por dados móveis;
+   vídeo só em Wi-Fi (**Enviar vídeo (só Wi-Fi)**). Sem endpoint, confira
+   tamanho + SHA-256 dos arquivos baixados e confirme na fila para apagar.
 
 iPhone/Safari: Compartilhar → Adicionar à Tela de Início (MediaRecorder
 suportado nas versões recentes; conferir na rota).
@@ -44,20 +58,21 @@ revisão do backend, nunca como instrução ao motorista; bip ao passageiro
 é opcional e desligado por padrão. Como subir o backend e os limites:
 `docs/diagnostico_ao_vivo_g_2026-12-24.md`.
 
-## Plano B (sem PWA)
+## Plano vigente e plano B (dois aparelhos)
 
-- **Open Camera** (Android, gratuito): vídeo **1920×1080 30 fps**
-  horizontal, áudio desligado, loop desligado, inclinação leve para
-  cima. Gravar 10 s de teste e conferir as propriedades do arquivo
-  (resolução/fps) antes da rota; enviar o original, nunca via app que
-  recomprime (WhatsApp reduz resolução).
-- **GPS Logger** (gratuito): trilha .gpx com precisão alta, iniciar antes
-  e parar depois do vídeo.
-- **Syncthing** (gratuito): sincroniza a pasta de vídeos/.gpx por Wi-Fi
-  para o computador, sem nuvem de terceiro.
-- Enviar os originais sem edição; a passada é held-out, nunca treino.
+Próxima saída: **câmera + logger** com a folha de captura corrigida
+(`docs/folha_captura_2026-12-25.md`), incluindo conferir o log na aba
+"arquivo" antes de sair da rua. Para terceiros, enquanto a PWA não
+passar no teste de aparelho: **dois aparelhos** (um filma, outro loga).
+Não buscar app de terceiros novo sem decisão expressa do contratante
+(marca d'água, assinatura, termos). Ferramentas já citadas antes neste
+projeto, só como referência histórica: Open Camera, GPS Logger e
+Syncthing — nenhuma é requisito do instrumento. Enviar originais sem
+edição e sem recompressão (WhatsApp/Telegram proibidos para o arquivo);
+a passada é held-out, nunca treino. Detecção de material comprimido
+nunca é ocorrência nem positivo de treino; declarar resolução de origem.
 
 ## Arquivos
 
-`index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, `sw.js`
+`index.html`, `logica.js` (lógica pura testável), `app.js`, `styles.css`, `manifest.webmanifest`, `sw.js`
 (shell offline; vídeos nunca vão ao cache), `icon.svg`.

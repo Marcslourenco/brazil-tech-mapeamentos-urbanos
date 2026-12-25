@@ -12,7 +12,7 @@
 <body>
 <header>
   <h1>Brazil Tech Captura</h1>
-  <p id="status" role="status">Pronto. Vídeo sem áudio + trilha GPS, fila offline no aparelho.</p>
+  <p id="status" role="status">Instrumento de captura (não app-produto). Vídeo sem áudio + GPS; portão de pré-partida antes de gravar; vídeo só sai em Wi-Fi, registros podem ir por dados móveis.</p>
 </header>
 <main>
   <div class="palco">
@@ -28,9 +28,10 @@
     </div>
   </div>
   <section aria-label="Controles">
-    <button id="btn-start" type="button">Iniciar rota</button>
-    <button id="btn-stop" type="button" disabled>Parar e salvar na fila</button>
-    <button id="btn-sync" type="button">Sincronizar fila (Wi-Fi)</button>
+    <button id="btn-start" type="button">Verificar portão e iniciar rota</button>
+    <button id="btn-stop" type="button" disabled>Parar e salvar nas filas</button>
+    <button id="btn-sync-video" type="button">Enviar vídeo (só Wi-Fi)</button>
+    <button id="btn-sync-registros" type="button">Enviar registros (móvel ou Wi-Fi)</button>
   </section>
   <section aria-label="Modo diagnóstico ao vivo">
     <h2>Diagnóstico ao vivo (tethered, latência alvo 1–3 s)</h2>
@@ -49,14 +50,28 @@
     <p id="diag-estado" role="status">Diagnóstico: desligado.</p>
     <button id="btn-diag-fila" type="button">Processar fila de frames (ao parar)</button>
   </section>
-  <section aria-label="Fila offline">
-    <h2>Fila offline</h2>
-    <ul id="queue"></ul>
+  <section aria-label="Portão de pré-partida">
+    <h2 id="portao-titulo">Portão de pré-partida: aguardando verificação.</h2>
+    <ul id="portao"><li>GPS (precisão em metros; o navegador não expõe
+    contagem de satélites/SNR), resolução real 1920x1080, espaço livre e
+    bateria precisam estar OK para a gravação começar.</li></ul>
+  </section>
+  <section aria-label="Filas offline">
+    <h2>Fila de vídeo (só Wi-Fi)</h2>
+    <ul id="queue-video"></ul>
+    <h2>Fila de registros (móvel ou Wi-Fi, a cada 1–2 min com endpoint)</h2>
+    <ul id="queue-registros"></ul>
     <p id="gps">GPS: aguardando</p>
-    <p class="nota">Sync envia para o endpoint configurado em <code>SYNC_URL</code> (app.js) ou baixa
-    vídeo + .gpx para envio manual. Nada sai do aparelho sem ação do operador.</p>
+    <p class="nota">Vídeo 1080p é grande (original da câmera ~152 MB/min;
+    nesta PWA 16 Mbps = ~120 MB/min) e fica no aparelho até o Wi-Fi.
+    Registros (GPX + manifesto com offset GPS×vídeo) são ~5 MB/h.
+    Sem endpoint (<code>SYNC_URL</code> vazio), o envio baixa os arquivos e
+    <strong>mantém</strong> o item na fila: apagar só após conferir
+    tamanho + SHA-256 do arquivo baixado contra os exibidos e confirmar.
+    Nunca apagar por disparo de download.</p>
   </section>
 </main>
+<script src="logica.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

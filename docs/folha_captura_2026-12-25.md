@@ -35,3 +35,21 @@ testes não se substituem e a verdade de uma rua não transfere para a outra.
 Held-out e vídeos fora de qualquer treino. Nenhum frame fora do privado
 sem desfoque de rostos/placas. Log completo bruto fica privado: qualquer
 derivado recorta só a janela da rota e remove localização residencial.
+
+## PWA: teste separado, não na passada que importa
+
+- [ ] Próxima saída é **câmera + logger** com esta folha. A PWA
+      (instrumento de captura, não app-produto) se valida em teste
+      separado de 2 min; teste completo de 5 min no Redmi Note 15
+      (aquecimento, bateria, taxa de GPS, tela apagada, resolução real,
+      sem sinal) segue PENDENTE.
+- [ ] Enquanto a PWA não passar item por item, terceiros gravam com
+      **dois aparelhos** (um filma, outro loga). Sem app de terceiros
+      sem decisão expressa.
+- [ ] Na PWA, só sair com o portão de pré-partida todo OK (GPS ≤8 m
+      estável ≥10 s, trilha real 1920×1080, espaço, bateria). Vídeo só
+      sai do aparelho em Wi-Fi; registros podem ir por dados móveis.
+      Apagar da fila só após conferir tamanho + SHA-256.
+- [ ] Detecção de material comprimido nunca é ocorrência nem positivo
+      de treino; toda detecção citada declara a resolução de origem
+      (compressão fabrica detecção: mato_alto 1 no original × 8 na cópia).

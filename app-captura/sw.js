@@ -1,6 +1,6 @@
 // Service worker: shell offline. Vídeos/GPX ficam no IndexedDB (app.js), nunca no cache.
-const CACHE = "bt-captura-v2";
-const SHELL = ["./", "./index.html", "./app.js", "./styles.css", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "bt-captura-v3";
+const SHELL = ["./", "./index.html", "./logica.js", "./app.js", "./styles.css", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
