@@ -1,0 +1,729 @@
+{
+ "ultralytics": "8.4.250",
+ "parametros": {
+  "conf": 0.1,
+  "iou": 0.45,
+  "imgsz": 640,
+  "modelo": "v3 arvore idx14 (diagnostico, privado)",
+  "tracker_nativo": "ultralytics-tracker.yaml (padrao)",
+  "objectcounter_conf": 0.25,
+  "objectcounter_tracker": "nativo_calibrado (new_track 0,25/low 0,05) e bytetrack x=0,25/0,75; classes=[14]",
+  "nativo_calibrado": "tools/ultralytics_tracker_calibrado.yaml new_track_thresh=0,25 track_low_thresh=0,05"
+ },
+ "idf1_id_switch": "NAO COMPUTAVEL sem identidade ground-truth",
+ "fotos_heldout": {
+  "predict": {
+   "n_fotos_unicas_via": 22,
+   "total_ge025": 38,
+   "total_ge010": 68,
+   "grupo_4_arvores": {
+    "06_07_75_quatro_arvores_1.jpg": {
+     "ge025": 2,
+     "ge010": 2
+    },
+    "06_07_75_quatro_arvores_2.jpg": {
+     "ge025": 2,
+     "ge010": 3
+    },
+    "02_40_quatro_arvores.jpg": {
+     "ge025": 1,
+     "ge010": 7
+    }
+   },
+   "duplicatas_conhecidas": {
+    "01_23_palmeira.jpg": {
+     "ge025": 2,
+     "ge010": 5
+    },
+    "03_45_mamoeiro.jpg": {
+     "ge025": 2,
+     "ge010": 4
+    }
+   }
+  },
+  "nativo": {
+   "n_fotos_unicas_via": 22,
+   "total_ge025": 0,
+   "total_ge010": 0,
+   "grupo_4_arvores": {
+    "06_07_75_quatro_arvores_1.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "06_07_75_quatro_arvores_2.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "02_40_quatro_arvores.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    }
+   },
+   "duplicatas_conhecidas": {
+    "01_23_palmeira.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "03_45_mamoeiro.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    }
+   }
+  },
+  "nativo_calibrado": {
+   "n_fotos_unicas_via": 22,
+   "total_ge025": 0,
+   "total_ge010": 0,
+   "grupo_4_arvores": {
+    "06_07_75_quatro_arvores_1.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "06_07_75_quatro_arvores_2.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "02_40_quatro_arvores.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    }
+   },
+   "duplicatas_conhecidas": {
+    "01_23_palmeira.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    },
+    "03_45_mamoeiro.jpg": {
+     "ge025": 0,
+     "ge010": 0
+    }
+   }
+  }
+ },
+ "luiz_zanola_2fps": {
+  "descida": {
+   "predict": {
+    "conf>=0.25": {
+     "deteccoes": 119,
+     "frames": 85,
+     "frames_com_det": 71,
+     "max_simultaneas": 3,
+     "max_simult_esq": 2,
+     "max_simult_dir": 3,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "conf>=0.1": {
+     "deteccoes": 251,
+     "frames": 85,
+     "frames_com_det": 85,
+     "max_simultaneas": 7,
+     "max_simult_esq": 4,
+     "max_simult_dir": 4,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       13.2,
+       17.2
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 2
+     },
+     "n40": {
+      "janela_s": [
+       6.1,
+       10.1
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 2,
+      "max_simult_ge010": 3
+     }
+    }
+   },
+   "nativo": {
+    "conf>=0.25": {
+     "deteccoes": 0,
+     "frames": 85,
+     "frames_com_det": 0,
+     "max_simultaneas": 0,
+     "max_simult_esq": 0,
+     "max_simult_dir": 0,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "conf>=0.1": {
+     "deteccoes": 0,
+     "frames": 85,
+     "frames_com_det": 0,
+     "max_simultaneas": 0,
+     "max_simult_esq": 0,
+     "max_simult_dir": 0,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       13.2,
+       17.2
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 0,
+      "max_simult_ge010": 0
+     },
+     "n40": {
+      "janela_s": [
+       6.1,
+       10.1
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 0,
+      "max_simult_ge010": 0
+     }
+    }
+   },
+   "nativo_calibrado": {
+    "conf>=0.25": {
+     "deteccoes": 26,
+     "frames": 85,
+     "frames_com_det": 23,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 3,
+     "ids_ge2_obs": 3
+    },
+    "conf>=0.1": {
+     "deteccoes": 36,
+     "frames": 85,
+     "frames_com_det": 30,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 3,
+     "ids_ge2_obs": 3
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       13.2,
+       17.2
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       6.1,
+       10.1
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 0,
+      "max_simult_ge010": 0
+     }
+    }
+   },
+   "bytetrack": {
+    "conf>=0.25": {
+     "deteccoes": 45,
+     "frames": 85,
+     "frames_com_det": 37,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 2,
+     "ids_unicos": 8,
+     "ids_ge2_obs": 7
+    },
+    "conf>=0.1": {
+     "deteccoes": 86,
+     "frames": 85,
+     "frames_com_det": 57,
+     "max_simultaneas": 4,
+     "max_simult_esq": 2,
+     "max_simult_dir": 3,
+     "ids_unicos": 8,
+     "ids_ge2_obs": 8
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       13.2,
+       17.2
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       6.1,
+       10.1
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 2
+     }
+    }
+   }
+  },
+  "subida": {
+   "predict": {
+    "conf>=0.25": {
+     "deteccoes": 79,
+     "frames": 76,
+     "frames_com_det": 54,
+     "max_simultaneas": 3,
+     "max_simult_esq": 2,
+     "max_simult_dir": 3,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "conf>=0.1": {
+     "deteccoes": 181,
+     "frames": 76,
+     "frames_com_det": 71,
+     "max_simultaneas": 6,
+     "max_simult_esq": 4,
+     "max_simult_dir": 3,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       80.2,
+       84.2
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       86.7,
+       90.7
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 2
+     }
+    }
+   },
+   "nativo": {
+    "conf>=0.25": {
+     "deteccoes": 3,
+     "frames": 76,
+     "frames_com_det": 3,
+     "max_simultaneas": 1,
+     "max_simult_esq": 0,
+     "max_simult_dir": 1,
+     "ids_unicos": 2,
+     "ids_ge2_obs": 1
+    },
+    "conf>=0.1": {
+     "deteccoes": 3,
+     "frames": 76,
+     "frames_com_det": 3,
+     "max_simultaneas": 1,
+     "max_simult_esq": 0,
+     "max_simult_dir": 1,
+     "ids_unicos": 2,
+     "ids_ge2_obs": 1
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       80.2,
+       84.2
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       86.7,
+       90.7
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 0,
+      "max_simult_ge010": 0
+     }
+    }
+   },
+   "nativo_calibrado": {
+    "conf>=0.25": {
+     "deteccoes": 18,
+     "frames": 76,
+     "frames_com_det": 16,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 5,
+     "ids_ge2_obs": 3
+    },
+    "conf>=0.1": {
+     "deteccoes": 22,
+     "frames": 76,
+     "frames_com_det": 20,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 5,
+     "ids_ge2_obs": 3
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       80.2,
+       84.2
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       86.7,
+       90.7
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     }
+    }
+   },
+   "bytetrack": {
+    "conf>=0.25": {
+     "deteccoes": 37,
+     "frames": 76,
+     "frames_com_det": 32,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 5,
+     "ids_ge2_obs": 4
+    },
+    "conf>=0.1": {
+     "deteccoes": 73,
+     "frames": 76,
+     "frames_com_det": 50,
+     "max_simultaneas": 3,
+     "max_simult_esq": 2,
+     "max_simult_dir": 2,
+     "ids_unicos": 5,
+     "ids_ge2_obs": 5
+    },
+    "grupos_janela_estimada": {
+     "n75": {
+      "janela_s": [
+       80.2,
+       84.2
+      ],
+      "metade": "dir",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     },
+     "n40": {
+      "janela_s": [
+       86.7,
+       90.7
+      ],
+      "metade": "esq",
+      "max_simult_ge025": 1,
+      "max_simult_ge010": 1
+     }
+    }
+   }
+  }
+ },
+ "objectcounter_duas_linhas": {
+  "descida": {
+   "nativo_calibrado x=0.2/0.8": {
+    "esq": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "dir": {
+     "in": 1,
+     "out": 0,
+     "soma": 1
+    },
+    "total_linhas": 1
+   },
+   "nativo_calibrado x=0.25/0.75": {
+    "esq": {
+     "in": 0,
+     "out": 1,
+     "soma": 1
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 1
+   },
+   "nativo_calibrado x=0.3/0.7": {
+    "esq": {
+     "in": 0,
+     "out": 1,
+     "soma": 1
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 1
+   },
+   "bytetrack x=0.25/0.75": {
+    "esq": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 0
+   }
+  },
+  "subida": {
+   "nativo_calibrado x=0.2/0.8": {
+    "esq": {
+     "in": 0,
+     "out": 1,
+     "soma": 1
+    },
+    "dir": {
+     "in": 1,
+     "out": 0,
+     "soma": 1
+    },
+    "total_linhas": 2
+   },
+   "nativo_calibrado x=0.25/0.75": {
+    "esq": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 0
+   },
+   "nativo_calibrado x=0.3/0.7": {
+    "esq": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 0
+   },
+   "bytetrack x=0.25/0.75": {
+    "esq": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "dir": {
+     "in": 0,
+     "out": 0,
+     "soma": 0
+    },
+    "total_linhas": 0
+   }
+  },
+  "referencia_tracks_manuais": {
+   "descida": 17,
+   "subida": 13,
+   "verdade_campo_total": 27
+  }
+ },
+ "avenida_1080p": {
+  "resolucao_origem": "1920x1080",
+  "frames_amostrados": 575,
+  "predict": {
+   "conf>=0.25": {
+    "deteccoes": 1046,
+    "frames": 575,
+    "frames_com_det": 514,
+    "max_simultaneas": 7,
+    "max_simult_esq": 4,
+    "max_simult_dir": 4,
+    "ids_unicos": 0,
+    "ids_ge2_obs": 0
+   },
+   "conf>=0.1": {
+    "deteccoes": 2280,
+    "frames": 575,
+    "frames_com_det": 568,
+    "max_simultaneas": 14,
+    "max_simult_esq": 8,
+    "max_simult_dir": 8,
+    "ids_unicos": 0,
+    "ids_ge2_obs": 0
+   },
+   "custo_s_total": 43.3,
+   "trechos_ge025": {
+    "0-45": {
+     "deteccoes": 222,
+     "frames": 89,
+     "frames_com_det": 85,
+     "max_simultaneas": 6,
+     "max_simult_esq": 4,
+     "max_simult_dir": 4,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "45-185": {
+     "deteccoes": 463,
+     "frames": 277,
+     "frames_com_det": 243,
+     "max_simultaneas": 6,
+     "max_simult_esq": 4,
+     "max_simult_dir": 3,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    },
+    "185-290.9": {
+     "deteccoes": 361,
+     "frames": 209,
+     "frames_com_det": 186,
+     "max_simultaneas": 7,
+     "max_simult_esq": 4,
+     "max_simult_dir": 3,
+     "ids_unicos": 0,
+     "ids_ge2_obs": 0
+    }
+   }
+  },
+  "nativo": {
+   "conf>=0.25": {
+    "deteccoes": 13,
+    "frames": 575,
+    "frames_com_det": 13,
+    "max_simultaneas": 1,
+    "max_simult_esq": 1,
+    "max_simult_dir": 1,
+    "ids_unicos": 5,
+    "ids_ge2_obs": 4
+   },
+   "conf>=0.1": {
+    "deteccoes": 13,
+    "frames": 575,
+    "frames_com_det": 13,
+    "max_simultaneas": 1,
+    "max_simult_esq": 1,
+    "max_simult_dir": 1,
+    "ids_unicos": 5,
+    "ids_ge2_obs": 4
+   },
+   "custo_s_total": 59.1,
+   "trechos_ge025": {
+    "0-45": {
+     "deteccoes": 2,
+     "frames": 89,
+     "frames_com_det": 2,
+     "max_simultaneas": 1,
+     "max_simult_esq": 1,
+     "max_simult_dir": 0,
+     "ids_unicos": 1,
+     "ids_ge2_obs": 1
+    },
+    "45-185": {
+     "deteccoes": 1,
+     "frames": 277,
+     "frames_com_det": 1,
+     "max_simultaneas": 1,
+     "max_simult_esq": 1,
+     "max_simult_dir": 0,
+     "ids_unicos": 1,
+     "ids_ge2_obs": 0
+    },
+    "185-290.9": {
+     "deteccoes": 10,
+     "frames": 209,
+     "frames_com_det": 10,
+     "max_simultaneas": 1,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 3,
+     "ids_ge2_obs": 3
+    }
+   }
+  },
+  "nativo_calibrado": {
+   "conf>=0.25": {
+    "deteccoes": 225,
+    "frames": 575,
+    "frames_com_det": 207,
+    "max_simultaneas": 2,
+    "max_simult_esq": 2,
+    "max_simult_dir": 1,
+    "ids_unicos": 32,
+    "ids_ge2_obs": 26
+   },
+   "conf>=0.1": {
+    "deteccoes": 263,
+    "frames": 575,
+    "frames_com_det": 243,
+    "max_simultaneas": 2,
+    "max_simult_esq": 2,
+    "max_simult_dir": 1,
+    "ids_unicos": 32,
+    "ids_ge2_obs": 26
+   },
+   "custo_s_total": 49.4,
+   "trechos_ge025": {
+    "0-45": {
+     "deteccoes": 30,
+     "frames": 89,
+     "frames_com_det": 26,
+     "max_simultaneas": 2,
+     "max_simult_esq": 1,
+     "max_simult_dir": 1,
+     "ids_unicos": 4,
+     "ids_ge2_obs": 3
+    },
+    "45-185": {
+     "deteccoes": 116,
+     "frames": 277,
+     "frames_com_det": 109,
+     "max_simultaneas": 2,
+     "max_simult_esq": 2,
+     "max_simult_dir": 1,
+     "ids_unicos": 18,
+     "ids_ge2_obs": 15
+    },
+    "185-290.9": {
+     "deteccoes": 79,
+     "frames": 209,
+     "frames_com_det": 72,
+     "max_simultaneas": 2,
+     "max_simult_esq": 2,
+     "max_simult_dir": 1,
+     "ids_unicos": 12,
+     "ids_ge2_obs": 10
+    }
+   }
+  }
+ }
+}

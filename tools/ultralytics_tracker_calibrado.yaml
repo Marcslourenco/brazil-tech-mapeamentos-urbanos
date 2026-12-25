@@ -1,0 +1,9 @@
+# Variante declarada do ultralytics-tracker.yaml (8.4.250) para o v3
+# diagnostico, cuja confianca tipica fica abaixo do padrao 0,55 de
+# new_track_thresh (com o padrao, quase nenhum track nasce neste
+# material). So os dois limiares mudam; o resto e o padrao oficial.
+tracker_type: ultralytics-tracker
+with_reid: True
+track_low_thresh: 0.05
+new_track_thresh: 0.25
+max_age: 10.0
