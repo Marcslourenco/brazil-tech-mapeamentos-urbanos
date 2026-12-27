@@ -1,0 +1,442 @@
+# Consolidado 27/12/2026 — verdade de campo, regras do contratante, material 26–27/12, histórico e próximo teste
+
+Ordem de Marcos de 27/12/2026 14:11 BRT, executada no mesmo dia.
+Decisão do contratante: captura segue com o **celular já instalado +
+GPS logger, em modo avião**. MVP custo zero. Nenhuma compra, nenhum
+cartão, nenhuma pesquisa de câmera, nenhuma hospedagem/infra nova —
+adiados por decisão expressa, não propor. R-GOV integral; held-out e
+vídeos fora de qualquer treino; LGPD antes de qualquer saída do
+privado; nada publicado sem decisão expressa.
+
+Classificação: VERIFICADO / INDÍCIO / HIPÓTESE / PENDENTE. Dado ausente
+é PENDENTE, nunca estimativa silenciosa.
+
+## A. Verdade de campo — 0/7 postes
+
+- **VERIFICADO (campo, 25/12 tarde):** percurso visual do contratante
+  nos 7 pontos da Av. Dudu Ferraz: **zero postes caídos**.
+  0/7 → **precisão 0% da classe `poste_caido`** no primeiro teste de
+  campo real. Todo alerta da classe teria sido falso.
+- Método e limitação declarados: observação direta em percurso; janela
+  de 0–50 m **não medida**. Para objeto grande e óbvio a observação do
+  contratante prevalece; para objeto pequeno (buraco) a janela segue
+  exigida (protocolo em E).
+- `galhos_fios` (3) e buracos (5) **não verificados**: seguem
+  CANDIDATOS, não refutados.
+- "7 postes caídos" **PROIBIDO** em painel, relatório ou apresentação,
+  agora com prova de campo.
+- Hipótese "torre treliçada" **refutada para 6/7** (torres à esquerda,
+  candidatos majoritariamente à direita): registrada como refutada,
+  não apagada. O id 1 (estação 0, esquerda, caixa 5,1%) está onde há
+  torre — **resíduo fechado em 27/12 14:16 BRT**: foto do contratante
+  na parada 1 confirma torre de alta tensão treliçada **em pé**, em
+  faixa gramada, com placa amarela. Id 1 é torre de transmissão, não
+  poste de distribuição caído: hipótese torre vale para o id 1 e segue
+  refutada para 6/7. Foto via WhatsApp, 960×1280, comprimida —
+  resolução de origem declarada; não usar como positivo de treino;
+  como negativo/confundidor, proveniência e limitação da compressão
+  registradas. LGPD: foto privada, não publicar; fachadas visíveis,
+  sem rosto/placa de veículo legível aparente — conferir antes de
+  qualquer saída.
+
+## B. Regras de domínio do contratante (declaração dele, não norma)
+
+- Rua: postes de **um lado só**. Avenida: podem ter dos **dois**.
+  Exceções existem (rotatória e outras condições).
+- Dudu Ferraz **tem postes dos dois lados**; canteiro_central ~7 m de
+  largura (**ESTIMATIVA VISUAL**, não medida, incerteza declarada); há
+  poste **no canteiro_central** onde a rua continua do outro lado, para a
+  fiação não vencer vão grande.
+- **Paridade não é regra:** há postes no lado ímpar em algumas ruas. O
+  prior de plausibilidade só vale onde o lado da fiação for
+  **conhecido por via** (OSM ou observação), nunca inferido por
+  par/ímpar. É sinal para priorizar revisão humana, **nunca supressão
+  automática**.
+- Poste em pé **não é mapeado/contado**. Só interessa caído ou com
+  inclinação grave.
+- Unidade da inclinação **PENDENTE** de confirmação dele: graus fora do
+  prumo × porcentagem desvio/altura (20% ≈ 11,3°; 40–45% ≈
+  21,8–24,2°). Não escolher por ele.
+- `mato_alto`: **limiar de altura não existe no catálogo — PENDENTE**,
+  pedir ao contratante e registrar; sem limiar, observação de campo e
+  rótulo do modelo não são comparáveis.
+- Poste de distribuição ≠ torre de transmissão: infraestruturas e
+  riscos distintos (contato copa–condutor × vegetação na faixa pegando
+  fogo). Não fundir as classes nem os riscos. Caso concreto fechado:
+  id 1 = torre treliçada em pé (foto 27/12 14:16, ver A). Na foto, sob
+  a torre há vegetação gramada, sem mato alto aparente no quadro —
+  observação visual, não medida; largura oficial da faixa segue
+  PENDENTE e risco indeterminado.
+
+## C. Hipótese keystone e correção de protocolo
+
+Correção registrada: a recomendação anterior de inclinar a câmera para
+cima para caber a copa está **revogada**. Inclinar faz verticais
+convergirem (keystone): poste em pé aparece torto, efeito maior na
+borda do quadro; 6 dos 7 candidatos estão à direita e, com postes dos
+dois lados confirmados, a distribuição não explica sozinha — a
+hipótese voltou a ser viável. Protocolo vigente em
+`folha_captura_2026-12-27.md`: **nivelar a lente**; copa truncada é
+limitação declarada da passada; lente mais aberta tem trade-off
+(distorce mais, piora a homografia) e só com teste declarado.
+
+Consequência: inclinação real **não se mede em quadro único** sem
+referência de prumo. A regra >20% / grave 40–45% **não é entregável
+automaticamente hoje**. Entregável: candidato para revisão humana, com
+a ressalva de perspectiva escrita.
+
+Teste sem campo executado em 27/12: ver seção C-resultado ao fim deste
+documento e relatório privado de método.
+
+## D. Taxa × precisão e denominadores
+
+- A ~30 m de espaçamento (estimativa do contratante), 2.519 m dão
+  **~84 postes/lado, ~168 nos dois**, mais os do canteiro_central (contagem
+  **PENDENTE**). 7 FP ≈ **4% dos postes** — não é todo poste.
+- Mas **0/7 = 0% de precisão**: o denominador de alerta é **detecção**,
+  não poste no mundo. As duas leituras coexistem e não se confundem.
+- Luiz Zanola (186 m), regra de um lado só: **~6 postes** — corrige o
+  denominador ~12 assumido antes.
+- Se o contratante contar postes por lado nos 2 quarteirões/trecho,
+  substituir estimativa por medida (pedido em "preciso de você").
+
+## E. Negativos com causa e protocolo de busca
+
+- O contratante vai fotografar o poste **em pé** nos 7 pontos: são os
+  confundidores. Receber como **exemplos negativos** (imagens de fundo,
+  sem caixa) e testar se o FP cai — zero anotação. Se não cair,
+  considerar classe discriminadora `poste_em_pe` mascarada na
+  inferência (mesmo padrão dos slots legados 0–4), com revisão humana
+  e portões de bbox/anti-vazamento. **Nada entra em treino sem
+  aprovação.** Estado: **PENDENTE do contratante** (fotos), sem cobrança
+  além deste relatório.
+- Protocolo de busca (verificado no código que gerou o CSV): coordenada
+  e estação são a posição da **câmera**, não do objeto; objeto à frente
+  a distância desconhecida e não recuperável do CSV. Não ver nada no
+  ponto = **NÃO LOCALIZADO**, não "não há". Varrer 0–50 m à frente
+  centro→bairro no lado indicado; caixas <1% (ids 9, 11, 12, 15)
+  janela maior (80 m no kit), metros varridos declarados. Lado do
+  quadro é relativo à subida; descendo inverte. "Não há" só com janela
+  varrida e declarada.
+- 15 candidatos = 11 aglomerados em 7 paradas, span 2.346 m; a pé
+  paradas 1–3 (0–382 m), resto de carro parando fora da pista; buraco
+  fotografado da calçada/canteiro_central, nunca entrar na pista.
+- Kit de campo **já entregue em 25/12 e verificado em 27/12** (pasta
+  privada `campo_avenida_2026-12-25/`): prancha de recortes dos 15
+  (contexto dilatado, ID, segundo, lado, confiança, área, desfoque
+  automático não garantido), folha preenchível (v1 na pasta; **v3 de
+  26/12** com 15 blocos por ID e held-out por posição, copiada para a
+  pasta do kit em 27/12), mapa offline com 15 pinos + track da janela
+  útil, KML, CSV de retorno. Coordenadas das 7 paradas conferidas em
+  26/12 (sinais negativos, ordem centro→bairro) com links de rota
+  prontos. Atualizações do consolidado (0/7, nivelar, PARAR×PAUSAR,
+  térmico, geotag, escala) estão na folha de captura de 27/12.
+
+## F. Material 26–27/12 no Drive
+
+Ver seção F-resultado ao fim. Protocolo fixado na folha de 27/12:
+GRAVAR inicia, PARAR encerra e fecha o arquivo; PAUSAR mantém o mesmo
+arquivo e o nome antigo (causa do log de 24/12 conter 26/12); conferir
+na aba "arquivo" log casando com o início do vídeo antes de sair da
+rua; sair do logger por Home/seletor, nunca Voltar.
+
+## G. Captura com o celular — térmico, banda, geotag
+
+- **Térmico:** 1º vídeo de 26/12 falhou em ~251 s; 2º durou ~652 s.
+  Limite de hardware (1080p30 + GPS + tela + sol + carga), não defeito
+  de software. Mitigações custo zero na folha: modo avião (GPS segue),
+  não carregar gravando, suporte na saída do ar-condicionado, sem
+  capinha, brilho mínimo, trechos de 3–5 min com pausa, suporte firme
+  testado com a mão.
+- **Banda:** 1080p30 a 20,3 Mbps = 152 MB/min; 15 min ≈ 2,3 GB; upload
+  de 40 min ≈ 7,7 Mbps de subida. Correção: **cabo USB** (~25 MB/s em
+  USB 2.0 → ~92 s; a 10 MB/s ~4 min), 25–30× mais rápido, custo zero.
+- **ADR registrado:** vídeo bruto **nunca sobe por internet**; vai ao
+  computador por cabo, processamento local, só resultado sobe ao Drive;
+  registros (GPS + detecções + foto de evento) ~5 MB/h. **Proibido
+  comprimir para caber** (compressão inventou detecção: mato_alto 8 na
+  cópia × 1 no original).
+- **Geotag de foto:** câmera nativa embute GPS no EXIF se localização
+  da câmera + permissão ligadas; não vem por padrão. Prova no material:
+  EXIF vazio nas 26 fotos do held-out Luiz Zanola × `location` presente
+  no contêiner do vídeo original da avenida. Instrução na folha: ligar
+  e conferir foto de teste (EXIF GPS+hora) antes do próximo held-out —
+  elimina a ancoragem manual por fachada. Em vídeo, ponto único, não
+  trilha: **logger segue necessário**.
+- Mesmo aparelho = mesmo receptor GNSS; divergência de 24/12 foi
+  relógio (~49 min) e cadência, não posição.
+
+## H. Fogo e requisito de histórico
+
+Material e teste da classe: seção H-resultado ao fim. Semântica
+registrada: queima de descarte doméstico em terreno vazio limpo, **não**
+vegetação em faixa de servidão; risco de propagação baixo por terreno
+limpo (declaração do coletor); extintos na volta. `fumaca_incendio`
+0,518 abaixo do portão e 0 na avenida: primeiras imagens reais de fogo
+do projeto, uso como **teste/validação, nunca treino** (4 fotos não
+consertam classe com 4.748 caixas). Tampa circular na pista nos dois
+quadros: candidato à distinção `boca_lobo` 501 × `bueiro_tampa` 502,
+classes inexistentes no detector — anotação futura.
+
+Requisito de histórico implementado no schema/código com testes
+(seção H-schema ao fim): evento resolvido nunca apagado; estado atual
+(com idade do dado) × histórico de ocorrências (dia/semana/mês/ano);
+agregação classe × período × unidade espacial (face/trecho/setor);
+recorrência/hotspot N em T; transitórias confirmam com 1 observação +
+revisão humana, persistentes com N passadas; `resolved_by` ∈
+{extincao_natural, intervencao, desconhecido}; contagem de focos =
+instâncias, não presença; severidade com escala declarada ou PENDENTE.
+
+## I. Escala real
+
+Homografia exige ≥4 pontos coplanares não colineares e escala real;
+norma é prior (linha 0,30–0,40 m, vão 0,30–0,80 m; 0,35 erra
++16,7%/−12,5%; Res. CONTRAN 1.012/1.013/2024 efeito não verificado).
+Pedido ao coletor na folha de 27/12, da calçada: trena em 2–3 listras
++ vão + nº de listras com foto; largura do canteiro_central/faixa gramada (os
+~7 m são prior visual) e das calçadas; torre com foto + vegetação +
+largura estimada da faixa (passos, método declarado). Largura oficial
+da faixa de servidão segue **PENDENTE**; `avaliar_risco_faixa_servidao()`
+continua indeterminado, nunca "risco confirmado". Sem medida, nenhum
+erro de homografia é afirmado.
+
+## J. Segundo held-out e ida e volta da avenida
+
+Contrato de 25/12 vale, com acréscimos na folha de 27/12: trecho ~200 m
+por esquinas nomeadas, sentido declarado, escolhido antes de olhar
+detecção, preferir canteiro_central; sobreposição com aglomerados =
+verificação dirigida sem taxa representativa e fora da calibração da
+fusão. Contagem primeiro, vídeo depois; posições separadas sem somar;
+grupos com indivíduos e separação; foto de grupos/ambíguos e de cada
+problema; foto marcada held_out × extra; contar postes por lado.
+Ida e volta da avenida inteira com log cobrindo as duas janelas = teste
+de fusão entre passadas; reportar piso/pontual/teto por trecho e por
+lado, com largura; sem verdade da avenida inteira, contagem é
+**estimativa com intervalo, nunca inventário**.
+
+## K. Jardim Santa Rosa — desenho amostral
+
+Coletor declara ~8 ruas (a confirmar). Não existe limite oficial de
+bairro: a lista é **definida pelo coletor**, conferida na base, nunca
+oficial. Vídeo de todas com logger vale para comparação rua a rua,
+morfologias e cobertura; **não valida contagem** sem verdade de campo.
+Luiz Zanola já é uma das 8, com 13/14/27. Falta contar **uma** rua de
+morfologia diferente (preferir postes no lado ímpar ou sem canteiro_central):
+duas verdades em morfologias distintas permitem calibrar e declarar
+margem; as demais ficam estimativa com intervalo. Estratificar por
+dificuldade (aberto × grupo denso), não aleatório simples.
+
+## L. Estado da fusão e o que não valida
+
+- Avenida: **110/149/202, largura 92** (62% do pontual), instável à
+  porta de associação; não publicada como contagem; sem verdade desta
+  avenida o intervalo **não é calibrável** — bloqueio declarado, não
+  defeito do método.
+- Luiz Zanola: **[19,30], pontual 21 × verdade 27, largura 11** (41%);
+  não validada. (Intervalo com faixa central recuperada: 20/22/31
+  registrado em 24/12; as duas leituras coexistem com método declarado,
+  nenhuma é inventário.)
+- **Proibido extrapolar** a razão detecções/árvore entre ruas.
+- Tracker nativo e ObjectCounter testados: não acrescentam caixa, só
+  confirmam subconjunto; previsão de recuperação pós-NMS **falhou**.
+  Gargalo do grupo é **recall** em copa agrupada — dado anotado de
+  grupo, de outras ruas. Fileira de ajustes de
+  parâmetro/fps/linha/tolerância para grupo **encerrada**.
+- Câmera não resolve contagem, posição por trecho, largura do intervalo
+  nem verdade de campo. **Re-dirigida da Luiz Zanola com captura
+  corrigida segue o teste de maior valor**: mesma rua, verdade 27,
+  geometria corrigida (agora com lente nivelada), isola a variável de
+  captura. Se aproximar de 27, gargalo era captura; se grupo continuar
+  4 → 1–2, é recall e o próximo passo é dado de outras ruas.
+
+## M. Pendências grátis que bloqueiam treino ou oferta
+
+Verificado em 27/12 contra o repo local — **M1–M4 já fechados em
+25/12**, sem refazer:
+
+1. **LICENSE:** texto integral AGPL-3.0 presente (cabeçalho GNU
+   Affero conferido); GitHub reconhece AGPL-3.0 desde 25/12. FECHADO.
+2. **Registries:** raiz e `docs/f0/` **idênticos** (diff vazio em
+   27/12); D-Fire CC0 1.0, RDD2022 CC BY 4.0, Sentinel-2 e Esri com
+   URL+licença registrados. 6 JPGs de `docs/f1/` bloqueados por
+   proveniência em `docs/f1/PROVENIENCIA_AMOSTRAS.md` (fechar ou
+   remover antes de oferta). FECHADO como registro; proveniência dos
+   6 JPGs segue PENDENTE por desenho.
+3. **README:** reescrito em 25/12 ("Estado atual (2026-12-25)"), sem
+   "Fase F0, só esqueleto". FECHADO.
+4. **Ambiente:** extra `tracking` fixado `ultralytics==8.4.250` no
+   `pyproject.toml`; venv local 8.4.241 com fronteira declarada em
+   25/12 (rodadas antigas mantêm a versão dos relatórios; fotos 40×38
+   podem ter efeito de versão; não reprocessar tudo). FECHADO.
+5. **poste_caido dedup/full-frame + mAP sem full-frame:** seção
+   M5-resultado ao fim.
+6. **Duplicatas de árvore:** seção M6-resultado ao fim. A mensagem
+   atual lista M como "fechar" e prevalece sobre o "depois do campo"
+   de 25/12.
+
+## N. Guardas e leituras que não mudam
+
+- Alertas urgentes abaixo do portão: `arvore_caida` 0,412,
+  `poste_caido` 0,548, `fumaca_incendio` 0,518 (regrediu vs baseline
+  0,549). **Não prometer alerta** nelas. Precisão de campo de
+  `poste_caido` agora é 0/7 (A).
+- `galhos_fios` sob portão de semântica (2D nunca gera "tocando");
+  `tipo_rede` é metadado e nunca rebaixa severidade — rede aérea
+  compartilhada = risco elétrico potencial, não confirmado em campo.
+- `mato_alto` candidato fraco/instável, agora também sem limiar de
+  altura comparável (B, PENDENTE).
+- Posição por trecho antes de qualquer contagem. Presença em frame ≠
+  acurácia/recall. FP=0 nas classes-alvo é silêncio, não precisão.
+- FN por desenho (boca_lobo 501, placa E1 310, frutíferas 202/211/212,
+  poda/saúde) separado de FN por dado/limiar. Porte sem referência de
+  escala = PENDENTE, nunca fração do quadro. Mata ciliar no ledger de
+  área, denominadores nunca somados à via.
+- Detecção de material comprimido não vira ocorrência; resolução de
+  origem sempre declarada.
+- O produto não emite laudo, não autoriza corte, não recomenda
+  supressão. Luiz Zanola (13/14/27) e avenida não transferem verdade.
+- LGPD: log bruto privado; derivado só janela da rota; localização do
+  vídeo removida de derivados; interior pós-queda descartado;
+  placas/rostos com desfoque antes de sair do privado; nenhum frame em
+  relatório, só agregados.
+- Nada publicado sem decisão expressa de Marcos. Nenhum
+  e-mail/mensagem/formulário/pagamento/cartão. Nenhuma compra, pesquisa
+  de câmera ou hospedagem nova.
+
+<!-- RESULTADOS DAS FRENTES (preenchido na consolidação) -->
+
+## C-resultado — teste keystone sem campo: NÃO CASA (HIPÓTESE refutada)
+
+Executado em 27/12 com caixas de `auditoria_recortes.json` (sem
+re-inferência), vídeo original 1080p privado, Hough próprio
+Sobel+(φ,a) validado em sintético (+5,00°→+5,00°), esperado pinhole
+φ=−atan(u/(f·cotθ+v)) com varredura pitch 0–15° × VFOV 45–60° (sinal
+nunca muda). Nenhum frame publicado. Três evidências:
+
+1. **Objeto errado (VERIFICADO, inspeção privada):** em 5/7 (ids 2, 3,
+   7, 13, 14) não há fuste de poste dentro da caixa — há feixe de fios
+   descendente em diagonal + árvore/fachada, com o poste próximo fora
+   da caixa à direita. Ângulo de poste nesses 5: INCONCLUSIVO por
+   ausência de objeto. Id 1 é perna de torre treliçada (φ=−6,75°,
+   afunilamento por construção) — coerente com a foto da parada 1.
+2. **Sinal oposto (VERIFICADO):** único poste real em caixa, id 10
+   (cx=0,674): φ=+7,0/+8,0° nas duas bordas (topo para fora); keystone
+   preveria −1,5° (pitch 5°) a −3,0° (pitch 10°), VFOV 50°. Postes de
+   referência adjacentes: +5,75° (id 2), +2,0 a +6,5° (id 7), +5,75°
+   (id 10), −1,75° (id 13). Roll do frame do id 10 ≈ +6,4° (MAD 0,93°)
+   explica a maior parte — quadro inteiro inclinado, não keystone.
+3. **Pitch medido contrário (INDÍCIO):** regressão robusta φ×u, 15
+   frames, 144 linhas longas: slope +1,32°/1000 px, roll +0,20°, MAD
+   2,14° → pitch implícito −1,2 a −1,7° (leve para baixo), não para
+   cima. RANSAC de ponto de fuga testado e rejeitado (9/174 inliers).
+
+Todas as caixas truncadas no topo (y1≈0–15 px); ids 2–3 e 13–14 são
+pares da mesma cena (7 detecções, 5 cenas). **HIPÓTESE alternativa
+sustentada, não provada:** disparo no feixe de fios diagonal
+convergindo ao poste fora da caixa + truncamento + proximidade à
+direita (explica 6/7 à direita sem keystone); roll transitório no
+id 10. Provar exigiria exemplos negativos anotados e/ou reteste com
+lente nivelada e roll controlado — decisão de Marcos. O protocolo
+nivelar-a-lente segue vigente por decisão dele, agora sem a
+justificativa keystone: a causa provável é o feixe de fios, e o
+entregável segue candidato para revisão humana com ressalva.
+
+## F-resultado — material 26/12: vídeos íntegros; log atualizado não está no Drive
+
+Baixados privados (tamanhos idênticos aos do Drive): os 2 vídeos, GPX,
+KML e o ZIP do incêndio, em pasta privada fora do repo.
+
+- **Log `20261224-132348(3)` NÃO localizado no Drive (PENDENTE,
+  bloqueio principal).** Tentativas: busca por nome/fragmentos/
+  `.gpx`/`.kml` (só o par sem `(3)`, modificado 25/12 11:09 BRT) e
+  listagem de modificados após 26/12 (só vídeos + ZIP). O GPX
+  disponível tem 940 pontos, todos em 24/12 (16:23:48Z–20:03:05Z), 3
+  waypoints (Inicio/Retorno/Fim, 24/12, fora das janelas); KML = mesmo
+  log, sem timestamps. **Nas duas janelas de 26/12: 0 pontos,
+  cobertura 0% — sincronia IMPOSSÍVEL com o material do Drive, sem
+  offset inventado. A previsão "2º com GPS, 1º sem" fica INTESTÁVEL,
+  não refutada**; a 4ª anotação também não está nesta versão.
+  Precisa do upload do `(3)` por Marcos (cabo USB, item G).
+- **Vídeos (VERIFICADO, ffprobe):** ambos HEVC 1920×1080, moov
+  presente no fim, soma de boxes exata, **sem truncamento** apesar do
+  escurecimento/desligamento relatados — o aparelho fechou a gravação.
+  1º: 251,618 s, 639.905.047 bytes, fps médio 23,77 (2 gaps >0,1 s),
+  SHA-256 `f3c5d9cb…c0671`. 2º: 652,145 s, 1.652.571.064 bytes, fps
+  médio 22,17 (184 gaps >0,1 s, máximo 0,375 s — INDÍCIO de estresse
+  térmico), SHA-256 `f7a47b14…fd00`. 251,6+652,1 = 903,8 s ≈ 15:04,
+  coerente com o relato. `creation_time` é fechamento (18:23:37Z /
+  20:06:21Z), 4,4 s e 2,9 s após início-do-nome+duração: hora interna
+  confiável como âncora de fim nos dois; janelas declaradas
+  consistentes. Location embutida presente nos dois (não transcrita;
+  nenhum derivado gerado).
+
+## H-resultado — incêndio: teste F1.2, 3 de 4 fotos detectam, 1 FN real
+
+4 fotos 1280×960 origem WhatsApp (resolução de origem declarada), EXIF
+ausente (sem hora/GPS). F1.2 `best.pt` (SHA confere), imgsz 640, conf
+0,10, como **teste, nunca treino**: **3 de 4 fotos com
+`fumaca_incendio` ≥0,25** (0,370; 0,604/0,374; 0,278); **foto (2) FN
+real** — chama/fumaça visíveis, zero detecção nem a 0,10; nenhuma
+outra classe ≥0,10; foco ao fundo perdido em (2)/(3). Semântica:
+queima de descarte, fora do domínio típico da classe; coerente com
+mAP50 0,518 abaixo do portão — **não prometer alerta**. Tampa circular
+visível nas 4 fotos: candidato 501 × 502 registrado, FN por desenho,
+desambiguação PENDENTE (campo/escala).
+
+## H-schema — histórico implementado com testes
+
+Módulo novo `src/brazil_tech_mapeamentos/historico_ocorrencias.py`
+(schema/backend existentes intactos; ponte `ocorrencia_de_registro()`),
+doc em `docs/historico_ocorrencias_2026-12-27.md`. Ocorrência imutável,
+funções puras, nenhuma remove ocorrência; resolvida sai do estado atual
+(com idade do dado) e permanece em agregação/recorrência; agregação
+classe × dia/semana ISO/mês/ano × face/trecho/setor com ocorrências e
+instâncias separados (2 focos = 2), balde PENDENTE sem unidade;
+hotspot ≥N em T dias (defaults N=3/T=30 **HIPÓTESE/config**);
+transitórias = {`fumaca_incendio`} confirma com 1 observação + revisão,
+fora da lista = persistente por padrão declarado (N=3 passadas, config);
+`resolved_by` obrigatório ao resolver, default declarado `desconhecido`,
+inválido rejeitado; severidade ordinal baixa<media<alta<critica como
+estrutura config, **`LIMIARES_SEVERIDADE = None`** — nenhum limiar
+inventado, PENDENTE de Marcos; instante exige fuso explícito.
+Testes: 9 novos; conjunto histórico+schema+backend+ausência 25 passed;
+ruff limpo nos arquivos novos.
+
+## M5-resultado — dedup/full-frame e AP sem full-frame
+
+- Manifesto de dedup **completo (VERIFICADO)**: 1.040 linhas, todas
+  train, 396 keepers; nada apagado — remoção efetiva só no dataset v5,
+  com aprovação (nível 1 direto, nível 2 após revisão visual).
+- Registro de full-frame por arquivo faltava → criado
+  `docs/full_frame_manifesto_2026-12-27.csv` (1.051 caixas, critério
+  w≥0,999 e h≥0,999, leitura integral dos labels). Os 4 FF de
+  `poste_caido` são todos train, 2 fontes × (original+augflip); 3 já
+  removíveis no dedup, mas **o keeper do cluster 50 é o próprio
+  arquivo full-frame** — dedup sozinho não elimina o FF; remoção/
+  reanotação explícita registrada para o v5.
+- Entulho/lixo sem FF já fechado em 24/12 e conferido contra labels
+  (entulho val 248 GT/16 FF; lixo 517/4; controle reproduziu o
+  publicado ao dígito): entulho **0,721** (portão 0,40), lixo **0,812**
+  (portão crítico 0,60) — seguem no portão; **"5 de 8" segue**, média
+  0,662 (recalculada 0,6625). Segue **parcialmente inflado** (INDÍCIO):
+  treino contaminado (FF no train: entulho 62, lixo 6, caída 17,
+  poste 4) e caixas área>0,8 restantes no val sem FF (entulho
+  74/232 = 31,9%; lixo 64/513 = 12,5%).
+- `arvore_caida`/`poste_caido`: val com **0 FF** (265 e 831 GT) → AP
+  sem FF idêntico por construção: **0,412 e 0,548**, abaixo do portão
+  0,60. FF dessas classes é só de treino.
+
+## M6-resultado — supressão de duplicatas implementada e testada
+
+`src/brazil_tech_mapeamentos/supressao_duplicatas.py` (implementação
+própria; pipeline de contagem/fusão intacto): mesma classe, mantém
+maior confiança, suprime se contenção (interseção/área da menor)
+≥ **0,80** ou IoU ≥ **0,50**, parametrizáveis, suprimidas registradas
+com motivo/medidas. Limiar 0,80 justificado nas detecções v3 salvas:
+duplicatas contenção 0,930–1,000; vizinhas de grupo ≤0,632 (nº 75) e
+≤0,202 (nº 40); calibração em mais ruas PENDENTE. Fotos conhecidas
+(held-out só como teste): mamoeiro nº 45 **3→2** (≥0,25) e 4→2
+(≥0,10); palmeira nº 23 **2→2** em ≥0,25 — caixas disjuntas, geometria
+não suprime, limite declarado (5→4 em ≥0,10); grupos nº 75 e nº 40
+**não colapsam**. Testes: 7 sintéticos + 3 das fotos, todos passando;
+ruff limpo. Fechamento em `docs/m5_m6_fechamento_2026-12-27.md`.
