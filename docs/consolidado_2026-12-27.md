@@ -613,3 +613,53 @@ aglomerado do mesmo poste em pé em trecho lento (540–652 s), não
 pela ausência de gaps. Confounds declarados: vias diferentes, sol,
 velocidade, trânsito, cena. INDICATIVO apenas; sem verdade de campo
 e sem GPS, nada vira contagem nem ocorrência.
+
+## CORREÇÃO 27/12/2026 18:40 BRT — o contratante estava certo sobre o log
+
+As seções F-resultado e "2. Log: mesmo arquivo, sem reenvio" acima estão
+**erradas** e ficam registradas como histórico do erro, não apagadas.
+Marcos enviou `20261224-132348__3.gpx/.kml`: é **versão estendida** do log.
+A cópia no Drive era antiga (940 pts, só 24/12); "(3)" não era duplicata
+de nome. A afirmação "sincronia impossível" cai.
+
+Auditoria VERIFICADA do arquivo recebido (log bruto privado, trajeto
+pessoal 24–26/12; derivado só das janelas dos vídeos):
+
+- GPX 295.040 bytes, SHA-256 `88355a0b…3972`; KML 85.726 bytes,
+  SHA-256 `1a7857b7…7449`. Mesmo log: KML tem 2.082 coordenadas =
+  2.078 pontos de trilha + 4 waypoints; coordenadas coincidem.
+- 2.078 trkpt, 1 segmento, 2026-12-24T16:23:48Z a 2026-12-26T20:06:42Z.
+  Por dia (UTC e BRT): 24/12 = 940 pts; 26/12 = 1.138 pts. Cadência 1 Hz
+  (2.066 intervalos de 1 s, 5 de 2 s); pausas longas entre saídas, maior
+  24/12 20:03:05Z → 26/12 18:17:16Z (PAUSAR entre dias, mesmo arquivo).
+- Waypoints: Inicio 24/12 19:35:58Z, Retorno 19:36:35Z, Fim 19:36:51Z e
+  a 4ª anotação **Inicio 26/12 18:16:54Z (15:16:54 BRT)**, 2 min 27 s
+  antes do início do vídeo de ida — âncora de saída, fora das duas
+  janelas de vídeo. Waypoint não é início de gravação.
+
+Sincronia dos vídeos de 26/12 (janelas por nome do arquivo + duração;
+`creation_time` = fechamento, âncora de fim; nenhum offset aplicado):
+
+- **Ida** 18:19:21–18:23:32,6Z (251,6 s): 252 pts, 1,00 Hz, maior lacuna
+  1 s, distância 2.027 m, velocidade média 29,0 km/h (mediana inst. 30,3).
+  GPS cobre a janela inteira, com ponto 1 s antes e 1 s depois.
+- **Volta** 19:55:26–20:06:18,1Z (652,1 s, cobertura parcial do trajeto):
+  650 pts, 1,00 Hz, maior lacuna 2 s, distância 4.884 m, média 27,0 km/h
+  (mediana inst. 29,7). Idem, ponto 1 s antes e depois; log segue até
+  20:06:42Z, 24 s após o fim do vídeo.
+- Previsão anterior ("2º com GPS, 1º sem") **refutada**: os dois têm GPS
+  contínuo. Relógios concordam dentro de ~1 s nas bordas das janelas;
+  nenhum deslocamento medido nem aplicado.
+
+Leitura por posição (sem reinferir; CSVs de inferência reaproveitados):
+os 45 aglomerados das classes reprovadas ganharam estação (m desde o
+início da janela) e coordenada da **câmera** no segundo representativo,
+interpolada do track 1 Hz, em arquivo privado
+`triagem_videos_2026-12-26/candidatos_com_posicao_2026-12-27.csv`
+(poste_caido 37, fumaca_incendio 7, arvore_caida 1). Objeto estava à
+frente a distância desconhecida; triagem segue evidência de segunda
+ordem, nada vira ocorrência nem treino.
+
+Lição registrada: PARAR continua regra — PAUSAR gerou arquivo multi-dia
+difícil de achar e cópia antiga no Drive com o mesmo nome-base. Após
+upload, conferir **tamanho e data** do arquivo no Drive, não só o nome.

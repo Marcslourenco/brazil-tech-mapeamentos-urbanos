@@ -163,3 +163,12 @@ janela da rota; metadado de localização removido de qualquer derivado;
 interior pós-queda descartado; placas/rostos com desfoque antes de
 qualquer frame sair do privado; nenhum frame em relatório, só
 agregados. Nada publicado sem decisão expressa de Marcos.
+
+## CORREÇÃO 27/12/2026 18:40 BRT — caso do log (3)
+
+O parágrafo "Caso 26/12" acima está errado (histórico mantido): o log
+`(3)` era versão estendida (2.078 pts, 24 e 26/12) e os dois vídeos de
+26/12 têm GPS a 1 Hz; a cópia no Drive era antiga (940 pts, só 24/12).
+PARAR continua regra: PAUSAR gerou arquivo multi-dia difícil de achar.
+Após subir ao Drive, conferir **tamanho e data** do arquivo, não só o
+nome — nome igual com tamanho antigo = cópia velha.
