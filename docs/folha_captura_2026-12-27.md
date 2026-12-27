@@ -54,14 +54,20 @@ ocorreu ou não foi salva e o vídeo fica sem sincronia.
 
 - [ ] **GRAVAR** inicia; **PARAR** encerra e fecha o arquivo. Usar
       PARAR no fim de cada saída.
-- [ ] GPS ligado antes do vídeo e desligado depois; sair do logger por
-      Home/seletor de apps, nunca pelo Voltar.
+- [ ] GPS ligado antes do vídeo e desligado depois; **esperar o fix
+      estabilizar antes de iniciar o vídeo**, não apenas ligar o GPS
+      antes (INDÍCIO 27/12: anotação 2 min 27 s antes da ida → 2 gaps;
+      volta sem espera → 184 gaps no início; contenção de partida).
+      Sair do logger por Home/seletor de apps, nunca pelo Voltar.
 - [ ] Âncoras INICIO / RETORNO / FIM, carro parado 10 s em cada uma.
       Anotação (waypoint) não é início/fim de gravação.
 - [ ] **Antes de sair da rua:** na aba "arquivo" do logger, conferir
       que existe log cujo horário casa com o início do vídeo.
 - [ ] Conferir o relógio do aparelho contra a hora da rede.
-- [ ] Teste de 10 s conferido nas propriedades: 1920×1080, 30 fps.
+- [ ] Teste de 10 s conferido nas propriedades: 1920×1080 e **fps real
+      entregue** (fato de aparelho 27/12: fps nominal é **24**, não 30;
+      a 24 fps e ~16 km/h o intervalo é ~0,18 m — o gargalo é a
+      amostragem a 2 fps da análise, não a captura).
 
 Mesmo aparelho = mesmo receptor GNSS para câmera e logger: não há duas
 coordenadas competindo. O que divergiu no material de 24/12 foi
@@ -135,7 +141,12 @@ estava à frente, a distância desconhecida e não recuperável do CSV.
       aguardando envio do contratante. Nada entra em treino sem
       aprovação, revisão humana e portões. Negativos de maior interesse
       após a refutação da keystone: **fios em diagonal perto de poste**
-      (feixe convergindo ao poste), não só poste em pé.
+      (feixe convergindo ao poste), não só poste em pé. Atualização
+      27/12 18:57: nos vídeos de 26/12 o modo dominante foi **poste em
+      pé dentro da caixa** chamado de caído (33/37; feixe 0/37 — modo
+      local da avenida). Negativos que importam: **postes em pé em
+      volume**. Nivelar a lente **não** conserta esse FP; nivelar segue
+      por geometria geral/homografia.
 
 ## Segundo held-out e contagens (contrato de 25/12 + acréscimos)
 
@@ -171,4 +182,7 @@ O parágrafo "Caso 26/12" acima está errado (histórico mantido): o log
 26/12 têm GPS a 1 Hz; a cópia no Drive era antiga (940 pts, só 24/12).
 PARAR continua regra: PAUSAR gerou arquivo multi-dia difícil de achar.
 Após subir ao Drive, conferir **tamanho e data** do arquivo, não só o
-nome — nome igual com tamanho antigo = cópia velha.
+nome — nome igual com tamanho antigo = cópia velha. Lição de 27/12
+18:57, dos dois lados: conferir o **conteúdo** do arquivo (nº de
+pontos, data do último ponto, tamanho), não a tela de resumo do app
+nem o nome no Drive — a leitura de resumo pode ser anterior à saída.

@@ -663,3 +663,152 @@ ordem, nada vira ocorrência nem treino.
 Lição registrada: PARAR continua regra — PAUSAR gerou arquivo multi-dia
 difícil de achar e cópia antiga no Drive com o mesmo nome-base. Após
 upload, conferir **tamanho e data** do arquivo no Drive, não só o nome.
+
+## Correção aceita, erro do contratante e fechamentos — 27/12/2026 18:57 BRT
+
+Ordem de Marcos de 27/12 18:57. Prevalece sobre leituras anteriores.
+
+### 1. As duas correções, com histórico datado
+
+- Arquivo enviado: 2.078 pontos (940 de 24/12 + 1.138 de 26/12); cópia
+  no Drive antiga (940, só 24/12). "Mesmo arquivo" e "sincronia
+  impossível" estavam errados — os dois vídeos têm GPS contínuo: ida
+  252 pontos, lacuna máx 1 s, 2.027 m; volta 650 pontos, lacuna máx
+  2 s, 4.884 m; relógios concordam em ~1 s, sem offset.
+- **Erro do contratante, declarado por ele:** usou a leitura do celular
+  (940 pontos / 3:39:17 / 5,52 km / 3 anotações) como estado atual do
+  arquivo e concluiu por aritmética que 26/12 não fora gravado. A
+  leitura era anterior à saída de 26/12; a aritmética valia para o
+  arquivo errado. Registrado sem apagar a correção do agente.
+- **Lição fixada na folha:** conferir o CONTEÚDO do arquivo (nº de
+  pontos, data do último ponto, tamanho), não a tela de resumo do app
+  nem o nome no Drive. Após upload, conferir tamanho E DATA. PARAR ×
+  PAUSAR segue regra.
+- Divergência menor **confirmada (VERIFICADO, leitura do GPX em
+  27/12):** 1.139 timestamps em 26/12 = 1.138 trackpoints + 1 waypoint
+  (a 4ª anotação "Inicio", 18:16:54Z). Aritmética geral confere:
+  940+1.138=2.078; 252+650=902 pontos nas janelas dos vídeos, 236
+  pontos de 26/12 fora delas.
+
+### 2. O que a sincronia destrava — executado sem reinferir
+
+Posição por quadro por interpolação entre pontos de 1 s, sem atravessar
+lacuna maior que a máxima declarada de cada janela (ida 1 s, volta
+2 s). Atribuição por proximidade ao segmento de face da base local
+2022 (`3525300_faces_de_logradouros_2022.json`, 13.550 feições; a base
+local só tem `CD_SETOR` — **`id_face` segue PENDENTE**, reporta-se
+segmento/feição, não ID oficial). Mesmo método da avenida (mediana
+3,1 m, 51 segmentos lá).
+
+- **Ida** (252 pts, 2.027 m): distância ao segmento de face mediana
+  **2,65 m**, p90 4,36 m, máxima 6,36 m, **100% até 15 m**, **38
+  feições de face distintas** tocadas.
+- **Volta** (650 pts, 4.884 m, cobertura parcial): mediana **1,92 m**,
+  p90 5,99 m, máxima 8,92 m, **100% até 15 m**, **128 feições de face
+  distintas** tocadas.
+- Cobertura mensurável: 38 + 128 feições tocadas nos dois trechos
+  dirigidos — primeiro avanço fora da avenida; trecho dirigido, **não**
+  cobertura geral da cidade (9.084 faces oficiais; denominadores
+  distintos, não somar sem `id_face`).
+- Detecções v3 `arvore` ≥0,25 já existentes, com estação em metros
+  (não proxy de tempo), por trecho de 500 m e lado do quadro
+  (detecção ≠ árvore única; centro = lado indeterminado):
+  ida 739 (1 sem posição na borda da janela): 0–500 m 166
+  (esq 78/centro 57/dir 31); 500–1.000 m 148 (62/31/55);
+  1.000–1.500 m 139 (62/20/57); 1.500–2.000 m 277 (78/118/81);
+  2.000 m+ 8. Volta 2.535 (4 sem posição na borda): por 500 m
+  394/229/299/136/201/250/187/270/259/306 detecções, lados
+  esq 832/centro 1.025/dir 674 no total.
+- Limite que não muda: posição não cria verdade. Sem verdade de campo
+  destas vias, contagem segue **NÃO validada**; presença 80,7% ida /
+  91,7% volta é presença, não acurácia nem recall. Homografia segue
+  PENDENTE sem escala no plano da pista; pedido de trena da calçada
+  continua. Fusão ida×volta segue **impossível por desenho** (vias
+  distintas); só ida-e-volta da mesma via testa fusão.
+
+### 3. Quarta anotação, contenção de partida, fps
+
+"Inicio" 26/12 15:16:54 BRT, 2 min 27 s antes do vídeo de ida: GPS já
+estabilizado → ida com 2 gaps >0,1 s. Volta retomada após pausa, sem
+espera conhecida → 184 gaps, concentrados no 1º terço (128/55/1), fim
+limpo. **INDÍCIO** a favor de contenção de partida (fix + encoder
+iniciando juntos), não comparação controlada (vias, duração e
+temperatura diferentes). As outras 3 anotações são de 24/12, fora das
+janelas: não são âncoras destes vídeos. Folha atualizada: esperar o
+fix estabilizar antes de iniciar o vídeo, não apenas ligar o GPS
+antes; se os gaps caírem na próxima saída, hipótese confirmada.
+Hipótese de degradação térmica progressiva **refutada** (gaps no
+início). Fato de aparelho: fps nominal **24**, não 30 — folha corrigida
+para conferir o fps real entregue; a 24 fps e ~16 km/h o intervalo é
+~0,18 m, folgado para separar 1 m: o gargalo é a amostragem a 2 fps,
+não a captura. Duração útil segura **não fixada** (n=2, morte em
+251 s × sobrevivência em 652 s): 3–5 min como precaução, testar com
+as mitigações na próxima saída.
+
+### 4. poste_caido — dois modos de falha
+
+Avenida 24/12: 5/7 sem fuste (feixe de fios diagonal a poste fora da
+caixa), 1/7 poste real. Vídeos 26/12: **33/37 poste em pé dentro da
+caixa** chamado de caído, 4/37 sem fuste, 0/37 feixe de fios. A
+hipótese do feixe explica a avenida e **não generaliza**: modo local,
+não causa estrutural. O modo dominante é discriminação de classe
+errada — coerente com mAP 0,548 + 22% de geometrias duplicadas + 4
+full-frame. Consequências: (a) negativos que importam são **postes em
+pé em volume**, não só os 7 pontos; (b) **nivelar a lente não conserta
+isso** — com o poste dentro da caixa, nivelar não muda a decisão da
+classe; não vender nivelamento como correção do FP (nivelar segue por
+geometria geral/homografia); (c) classe discriminadora `poste_em_pe`
+mascarada na inferência ganha prioridade sobre imagens de fundo;
+testar fundo primeiro (grátis), depois discriminadora, sempre com
+revisão humana e portões de bbox/anti-vazamento. **Precisão
+consolidada: 0/44** (7 avenida + 37 destes), nenhum confirmado.
+Método: observação direta em percurso do coletor, janela não medida —
+o mesmo aceito no 0/7 para objeto grande e óbvio; triagem por recorte
+complementar, segunda ordem. "Poste caído" segue proibido como
+ocorrência/alerta.
+
+### 5. fumaca_incendio — erra nos dois sentidos
+
+7/7 FP nos vídeos com confundidores nomeados: reflexo no para-brisa e
+placa amarela de sinalização. Somado às 4 fotos de fogo real (3
+detectadas ≥0,25, 1 FN real), a classe precisa de **negativos de placa
+amarela e reflexo**, não de mais fogo — plano de dado registrado, com
+revisão humana e portões. Não prometer alerta. Tampa circular nas 4
+fotos segue candidata à distinção 501 × 502.
+
+### 6. Triagem dirigida — duas paradas
+
+Dados conferidos contra `candidatos_com_posicao_2026-12-27.csv` em
+27/12: conferem com a ordem. Cartão privado entregue ao contratante
+(`triagem_dirigida_2026-12-27.md`, pasta privada da triagem).
+
+- (a) `volta-arvore_caida-01`: 224–225 s, 3 detecções em ~1 s, conf
+  0,6616, caixa 14,14%, esquerda, estação 1.484,2 m, câmera
+  -22.298718,-48.568664, texto "Parque do Rio Jaú" no recorte. A
+  ~27 km/h, ~1 s ≈ 7,5 m: objeto pontual e próximo. O coletor afirmou
+  sobre poste, não sobre árvore. Caixa grande + confiança alta +
+  parque arborizado = maior chance de real entre os 45; classe crítica
+  reprovada (0,412). Se real, primeiro positivo de campo da classe;
+  se não, negativo com causa.
+- (b) `volta-poste_caido-22`: 593–621 s, 59 detecções em 28 s, conf
+  0,7683, centro, estação 4.618,5 m, câmera -22.282712,-48.549235. A
+  ~27 km/h, 28 s ≈ 210 m: não é um poste, é trecho com postes em
+  série. Verificar o trecho, não um ponto; esperado "vários em pé,
+  nenhum caído".
+- Protocolo: coordenada é da câmera, objeto à frente a distância
+  desconhecida; varrer a janela à frente no sentido do vídeo, no lado
+  indicado, declarando metros varridos; "não há" só com janela
+  varrida. Registrar há / não há / não localizado, com foto e hora.
+
+### 7. Mantido
+
+Vias distintas, fusão impossível por desenho nestes vídeos; cobertura
+parcial; integridade ≠ completude; desfoque automático não é garantia;
+FN por desenho separado de FN por dado/limiar; porte sem escala =
+PENDENTE; mata ciliar no ledger de área, denominadores nunca somados
+à via; detecção de comprimido nunca é ocorrência nem positivo de
+treino, resolução de origem sempre declarada; verdade de uma rua não
+transfere para outra. **Re-dirigida da Luiz Zanola com captura
+corrigida (lente nivelada, 1080p conferido, GPS antes/depois com fix
+estabilizado) segue o teste de maior valor**, não substituída por nada
+disto.
