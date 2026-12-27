@@ -134,11 +134,12 @@ documento e relatório privado de método.
 
 ## F. Material 26–27/12 no Drive
 
-Ver seção F-resultado ao fim. Protocolo fixado na folha de 27/12:
-GRAVAR inicia, PARAR encerra e fecha o arquivo; PAUSAR mantém o mesmo
-arquivo e o nome antigo (causa do log de 24/12 conter 26/12); conferir
-na aba "arquivo" log casando com o início do vídeo antes de sair da
-rua; sair do logger por Home/seletor, nunca Voltar.
+Ver seção F-resultado ao fim e a correção de premissa de 27/12 17:20
+ao fim deste documento, que prevalece. Protocolo fixado na folha de
+27/12: GRAVAR inicia, PARAR encerra e fecha o arquivo; PAUSAR mantém o
+mesmo arquivo e o nome antigo; conferir na aba "arquivo" log casando
+com o início do vídeo antes de sair da rua; sair do logger por
+Home/seletor, nunca Voltar.
 
 ## G. Captura com o celular — térmico, banda, geotag
 
@@ -346,17 +347,19 @@ entregável segue candidato para revisão humana com ressalva.
 Baixados privados (tamanhos idênticos aos do Drive): os 2 vídeos, GPX,
 KML e o ZIP do incêndio, em pasta privada fora do repo.
 
-- **Log `20261224-132348(3)` NÃO localizado no Drive (PENDENTE,
-  bloqueio principal).** Tentativas: busca por nome/fragmentos/
-  `.gpx`/`.kml` (só o par sem `(3)`, modificado 25/12 11:09 BRT) e
-  listagem de modificados após 26/12 (só vídeos + ZIP). O GPX
-  disponível tem 940 pontos, todos em 24/12 (16:23:48Z–20:03:05Z), 3
-  waypoints (Inicio/Retorno/Fim, 24/12, fora das janelas); KML = mesmo
-  log, sem timestamps. **Nas duas janelas de 26/12: 0 pontos,
-  cobertura 0% — sincronia IMPOSSÍVEL com o material do Drive, sem
-  offset inventado. A previsão "2º com GPS, 1º sem" fica INTESTÁVEL,
-  não refutada**; a 4ª anotação também não está nesta versão.
-  Precisa do upload do `(3)` por Marcos (cabo USB, item G).
+- **Log: o arquivo do celular É o do Drive (correção 27/12 17:20).**
+  O coletor leu no aparelho 940 pontos / 3:39:17 / 5,52 km / 3
+  anotações — exatamente o arquivo do Drive, tudo em 24/12
+  (16:23:48Z–20:03:05Z), 3 waypoints fora das janelas de 26/12; KML =
+  mesmo log. Não é versão parcial: é o mesmo arquivo; "(3)" é
+  duplicata de nome, não versão nova. **Não pedir reenvio.** Nas duas
+  janelas de 26/12: 0 pontos, cobertura 0% — sincronia impossível com
+  esse log, sem offset. Ação pendente do coletor: abrir a aba
+  "arquivo" do logger e reportar se existe qualquer entrada com data
+  26/12 ou posterior, ou outro trajeto além do 1; se não houver,
+  declarar que a gravação de 26/12 não ocorreu ou não foi salva e os
+  dois vídeos ficam sem sincronia, sem estimativa nem alinhamento por
+  deslocamento.
 - **Vídeos (VERIFICADO, ffprobe):** ambos HEVC 1920×1080, moov
   presente no fim, soma de boxes exata, **sem truncamento** apesar do
   escurecimento/desligamento relatados — o aparelho fechou a gravação.
@@ -440,3 +443,173 @@ duplicatas contenção 0,930–1,000; vizinhas de grupo ≤0,632 (nº 75) e
 não suprime, limite declarado (5→4 em ≥0,10); grupos nº 75 e nº 40
 **não colapsam**. Testes: 7 sintéticos + 3 das fotos, todos passando;
 ruff limpo. Fechamento em `docs/m5_m6_fechamento_2026-12-27.md`.
+
+## Correção de premissa e fechamentos — 27/12/2026 17:20 BRT
+
+Ordem de Marcos de 27/12 17:20. Esta seção prevalece sobre leituras
+anteriores dos vídeos de 26/12 neste documento.
+
+### 1. Vídeos de 26/12: vias distintas, cobertura parcial
+
+- **Declaração do contratante:** o 2º vídeo (652,145 s) é a volta do
+  clube por caminho **diferente** da ida. São vias distintas: **não há
+  fusão entre passadas nestes dois vídeos — impossível por desenho**,
+  não apenas "não executado". Não tratá-los como par ida-e-volta.
+- O aparelho desligou em ~10 min e alguns segundos no 2º vídeo:
+  cobertura **parcial** — o conteúdo termina onde a gravação parou,
+  não onde o trajeto terminou.
+- **Integridade ≠ completude:** integridade do arquivo VERIFICADA
+  (moov presente, soma de boxes exata, sem truncamento);
+  completude do trajeto parcial, por relato. Não afirmar cobertura do
+  trajeto inteiro.
+- O que foi feito até 27/12 14:11: verificação de integridade e
+  metadados e tentativa de sincronia. O modelo **não** havia sido
+  rodado neles; a rodada é o item 3 desta ordem (resultado abaixo).
+- Entregaram: 1080p real confirmado; moov presente sem truncamento
+  apesar do desligamento; `creation_time` confiável como âncora de
+  fim; gaps de frame como estresse térmico medido (184 no 2º × 2 no
+  1º); `location` embutida presente.
+- Não entregaram: detecção, contagem, posição por quadro, atribuição
+  de face; e fusão, impossível entre estes dois.
+
+### 2. Log: mesmo arquivo, sem reenvio
+
+Registrado em F-resultado (corrigido): celular = Drive, 940 pontos /
+3:39:17 / 5,52 km / 3 anotações, tudo 24/12, 0 pontos nas janelas de
+26/12; "(3)" é duplicata de nome. Não pedir reenvio do mesmo arquivo.
+Pendente do coletor: abrir a aba "arquivo" do logger e reportar se
+existe qualquer entrada 26/12 ou posterior, ou outro trajeto além do
+1. Se não houver: gravação de 26/12 não ocorreu ou não foi salva;
+vídeos sem sincronia, sem offset, sem estimativa, sem alinhamento por
+deslocamento. Folha reforçada: PARAR no fim de cada saída (PAUSAR
+mantém arquivo e nome antigos) + conferir na aba "arquivo" que o
+horário do log casa com o início do vídeo antes de sair da rua.
+
+Recheque exaustivo do Drive conectado, 27/12 17:34 BRT, após o
+contratante afirmar que o log "estava no drive conforme informado
+anteriormente": buscas por nome contendo `20261224`, `132348`,
+`.gpx`, `.kml`, `(3)`, `20261226`, `20261227`; por mimeType GPX; por
+criados/modificados após 26/12; e lixeira com nome contendo `2026`.
+Resultado: existe **um único GPX e um único KML** nesta conta — o par
+`20261224-132348` (134.173 / 39.934 bytes, modificado 25/12 11:09
+BRT), sem `(3)`; criados após 26/12 só os dois vídeos e o ZIP do
+incêndio; lixeira sem log. Não se afirma erro do contratante: pode
+ser outra conta ou pasta não conectada aqui (só uma conta Google fica
+conectada ao Drive). Pedido exato: o nome da pasta/conta onde ele viu
+o arquivo, ou a conferência da aba "arquivo" do logger. Sem reenvio
+do mesmo arquivo.
+
+### 5. Fotos, keystone refutada e escala
+
+- Id 1 = torre de transmissão treliçada em pé: candidato fechado.
+- Parada 2 = poste de distribuição em pé com luminária, no
+  canteiro_central/faixa gramada: confundidor/exemplo negativo, com
+  aprovação pendente. Correspondência fina foto×id da parada 2 segue
+  PENDENTE da declaração do coletor; não atribuir a id específico.
+- A faixa de pedestre em primeiro plano dessa foto é a referência de
+  escala: pedido de trena da calçada mantido, sem entrar na pista
+  (largura de 2–3 listras + vão + nº total de listras, foto pegando
+  várias).
+- Keystone **refutada** no teste sem campo: a hipótese era do agente;
+  causa provável é feixe de fios em diagonal convergindo a poste fora
+  da caixa + truncamento no topo + roll transitório (pitch medido
+  levemente para baixo, não para cima). Nivelar a lente segue vigente
+  por geometria geral e homografia, não pela justificativa keystone.
+  Os negativos que interessam agora são **fios em diagonal perto de
+  poste**, não só poste em pé.
+
+### 6. Contagem — estado sem rodeio
+
+Causas que não eram do detector já eliminadas: gabarito fixo dos
+portes, tracker nativo, ObjectCounter, tolerância de fusão,
+duplicatas. O que sobrou é **recall em copa agrupada** (nº 75: 4→2;
+nº 40: 4→1). Não há mais parâmetro a ajustar — fileira encerrada por
+evidência. O que resolve: (a) re-dirigida da Luiz Zanola com captura
+corrigida (lente nivelada, 1080p conferido, GPS antes/depois), que
+decide captura × recall e depende do coletor; (b) se for recall,
+dado anotado de grupo de outras ruas — nunca da Luiz Zanola — com
+revisão humana e portões. Rodar os vídeos de 26/12 não substitui
+nenhum dos dois.
+
+### 3. Modelo rodado nos dois vídeos — resultado
+
+Motivo registrado: sem GPS/verdade vale para não validar contagem,
+não para não medir falso positivo. v3 `arvore` (índice 14, SHA
+`780893c1…2e94`) + F1.2 (0–12, SHA `7ec9adfb…9d52df0`), frames a
+2 fps (ida 503, volta 1.304), imgsz 640, conf ≥0,10 coletado,
+≥0,25 reportado, ultralytics 8.4.241. Origem 1920×1080. Sem GPS:
+segundo do vídeo, lado do quadro — não coordenada nem lado da via.
+Presença em frame ≠ contagem de objetos; nada vira ocorrência;
+triagem por recorte é evidência de segunda ordem.
+
+Detecções ≥0,25 (≥0,10 entre parênteses), presença ≥0,25:
+
+- Ida: `poste_caido` 36 (63), 35 frames, 6,96%, conf máx 0,698;
+  `fumaca_incendio` 6 (15), 1,19%; `buraco_asfalto` 11 (47);
+  `galhos_fios` 0 (3); `arvore` v3 739 (1.783), 80,7% dos frames.
+- Volta: `poste_caido` 138 (249), 116 frames, 8,90%, conf máx 0,768;
+  `fumaca_incendio` 9 (13), 0,69%; `arvore_caida` 3 (15), 0,23%;
+  `buraco_asfalto` 12 (58); `galhos_fios` 0 (11); `arvore` v3 2.535
+  (5.802), 91,7% dos frames.
+
+Aglomerados das classes reprovadas (mesmo vídeo+classe, gap ≤3 s,
+representante = maior conf), 45 no total, representantes analisados
+visualmente nos recortes privados:
+
+- `poste_caido`: 37 aglomerados (14 ida + 23 volta). **33/37 com
+  fuste de poste em pé dentro da caixa** — poste em pé detectado como
+  caído. 4/37 sem fuste: treliça de torre, parede/cerca com torre ao
+  fundo, fachada/portão, marquise/tubo horizontal (conf 0,718).
+  **0/37 feixe de fios diagonal convergindo a poste fora da caixa: o
+  padrão da avenida (5/7) não se repetiu; aqui domina o inverso.**
+  9/37 com topo truncado. Nenhum poste caído real visível nos 37
+  representantes. Aglomerados grandes (n=59, 24, 15) são o mesmo
+  poste em pé em trecho lento: detecção não é contagem de postes.
+  Precisão com n maior: 0/37 aglomerados confirmados no
+  representante — leitura de triagem, mais fraca que campo; ambíguos
+  exigiriam campo. Negativos com causa em volume: poste em pé com
+  fiação, torre, fachada — candidatos a negativo, só com aprovação,
+  revisão e portões.
+- `fumaca_incendio`: 7 aglomerados, 7/7 sem fumaça visível (reflexo
+  no para-brisa; placa amarela de sinalização).
+- `arvore_caida`: 1 aglomerado, sem árvore caída (palmeiras/arbustos
+  em pé).
+
+Prancha privada de triagem (45 representantes, contexto dilatado,
+desfoque automático conferido em parte das páginas — não é garantia;
+conferir antes de qualquer compartilhamento):
+`your_files/brazil-tech/triagem_videos_2026-12-26/`. CSVs e resumo em
+pasta privada `material_2026-12-26_27/inferencia_2026-12-27/`.
+
+### 4. Térmico — distribuição dos gaps e duração útil
+
+Correção: fps nominal **24**, não 30 (delta esperado 0,0417 s; gap
+>0,1 s = ≥2 frames ausentes; frame único perdido, delta 0,083 s,
+fica abaixo do limiar e é a maior parte da perda).
+
+- Volta (652,1 s): 184 gaps >0,1 s, máx 0,375 s aos 181,0 s;
+  por terço **128/55/1**; 183/184 antes de 360 s; pior janela
+  60–120 s a 18,43 fps; de 360 s ao fim, 23,72–23,97 fps por 60 s —
+  o fim do vídeo longo é o trecho mais limpo dele. ~1.189 frames
+  ausentes vs 24 fps.
+- Ida (251,6 s): 2 gaps, só nos últimos ~9 s (1º aos 245,6 s);
+  23,83–24,00 fps até 240 s; janela final a 20,81 fps.
+
+**Duração útil segura NÃO fixada (INDICATIVO, n=2):** os dados
+contradizem degradação progressiva dentro da gravação — no longo os
+gaps concentram no início e somem no fim; estado/condições no início
+pesaram mais que duração acumulada. Trechos de 3–5 min seguem na
+folha como precaução, nem validados nem refutados; cortar curto não
+garante trecho limpo. Qualidade se mede no arquivo pós-captura
+(fps/gaps por trecho, marcar trechos degradados). Para fixar número:
+repetições mesma rota/horário, início frio × quente declarado,
+temperatura/bateria registradas — PENDENTE.
+
+Detecções × gaps (janelas de 60 s, ≥0,25): na volta, janelas
+degradadas (≥5 gaps, 6 janelas) têm `poste_caido` 0,033/frame e
+`arvore` 1,94/frame; janelas limpas (0 gaps, 4) têm 0,129/frame e
+1,83/frame. FP de poste maior no trecho limpo — explicado pelo
+aglomerado do mesmo poste em pé em trecho lento (540–652 s), não
+pela ausência de gaps. Confounds declarados: vias diferentes, sol,
+velocidade, trânsito, cena. INDICATIVO apenas; sem verdade de campo
+e sem GPS, nada vira contagem nem ocorrência.

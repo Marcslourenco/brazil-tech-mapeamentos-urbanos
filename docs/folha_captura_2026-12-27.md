@@ -25,9 +25,17 @@ da avenida estavam à direita e o campo confirmou 0/7.
       referência de prumo: o entregável é candidato para revisão
       humana, com a ressalva de perspectiva escrita.
 
-## Térmico (limite de hardware medido: falha ~251 s; outra passada 652 s)
+## Térmico (limite de hardware; duração útil segura NÃO fixada)
 
-1080p30 + GPS + tela + sol + carga aquece. Mitigações de custo zero:
+Análise dos gaps de 26/12 (27/12): fps nominal 24, não 30. Vídeo
+longo (652 s): 184 gaps >0,1 s concentrados no início (128/55/1 por
+terço; 183 antes de 360 s), fim limpo a ~23,7–24,0 fps. Vídeo curto
+(252 s): 2 gaps, só nos últimos ~9 s. Não há degradação progressiva
+consistente: **nenhuma duração útil segura é fixada com n=2**; trechos
+de 3–5 min seguem como precaução, nem validada nem refutada. Cortar
+curto não garante trecho limpo (o longo já nasce degradado); a
+qualidade se mede no arquivo pós-captura (fps/gaps por trecho).
+1080p + GPS + tela + sol + carga aquece. Mitigações de custo zero:
 
 - [ ] **Modo avião** ligado (o GPS segue funcionando).
 - [ ] **Não carregar** enquanto grava.
@@ -37,8 +45,12 @@ da avenida estavam à direita e o campo confirmou 0/7.
 
 ## Logger: GRAVAR / PARAR — PAUSAR mantém o arquivo antigo
 
-Causa do log de 24/12 conter 26/12: o coletor usou **PAUSAR**, que
-mantém o mesmo trajeto e o nome ancorado no início original.
+PAUSAR mantém o mesmo trajeto e o nome ancorado no início original.
+Caso 26/12: o log do celular é o mesmo do Drive (940 pontos, tudo
+24/12); "(3)" é duplicata de nome, não versão nova — não reenviar o
+mesmo arquivo. Conferir na aba "arquivo" se existe qualquer entrada
+com data da saída ou outro trajeto; se não houver, a gravação não
+ocorreu ou não foi salva e o vídeo fica sem sincronia.
 
 - [ ] **GRAVAR** inicia; **PARAR** encerra e fecha o arquivo. Usar
       PARAR no fim de cada saída.
@@ -121,7 +133,9 @@ estava à frente, a distância desconhecida e não recuperável do CSV.
 - [ ] Fotografar o poste **em pé** nos 7 pontos: são os confundidores,
       exemplos negativos com causa (imagens de fundo, sem caixa),
       aguardando envio do contratante. Nada entra em treino sem
-      aprovação, revisão humana e portões.
+      aprovação, revisão humana e portões. Negativos de maior interesse
+      após a refutação da keystone: **fios em diagonal perto de poste**
+      (feixe convergindo ao poste), não só poste em pé.
 
 ## Segundo held-out e contagens (contrato de 25/12 + acréscimos)
 
