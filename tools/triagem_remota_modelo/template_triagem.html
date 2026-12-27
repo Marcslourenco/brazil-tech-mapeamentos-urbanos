@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triagem Remota · Brazil Tech Mapeamentos · __TOTAL__ aglomerados</title>
+<style>
+/* ============================================================
+   PALETA — derivada do objeto: mata urbana, cerca elétrica,
+   alerta de campo. Petróleo profundo dominante; âmbar candidato;
+   lima SIM; vermelho NÃO; ciano DÚVIDA; magenta prioridade.
+   ============================================================ */
+:root{
+  --bg:#06120f; --bg2:#0a1c18; --surface:#0f2620; --surface2:#143029;
+  --overlay:#1a3b32; --line:#225044; --line2:#2e6a59;
+  --ink:#e9f5ef; --ink2:#9dbcae; --ink3:#6d8f81;
+  --amber:#ffab1f; --amber-d:#7a4f06;
+  --lime:#b4ff2e; --lime-d:#3f6b04;
+  --red:#ff4636; --red-d:#7a1710;
+  --cyan:#25dfff; --cyan-d:#0a5f70;
+  --magenta:#ff3ba0; --magenta-d:#7a0f4c;
+  --teal:#00e5a8;
+  --scrim:rgba(3,10,8,.82);
+  --r:10px; --rs:7px;
+  --mono:"Consolas","SFMono-Regular","Menlo","DejaVu Sans Mono",monospace;
+  --sans:"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --hdr:60px;
+  --shadow:0 10px 34px rgba(0,0,0,.5);
+}
+[data-theme="papel"]{
+  --bg:#f2ece0; --bg2:#e9e1d2; --surface:#fffdf7; --surface2:#f6f1e5;
+  --overlay:#fff; --line:#d8cdb8; --line2:#bfae92;
+  --ink:#1b2a22; --ink2:#4e6355; --ink3:#7d8f81;
+  --amber:#b56b00; --lime:#4d7a00; --red:#c62114; --cyan:#00707f; --magenta:#b5006a;
+  --teal:#00795a; --scrim:rgba(40,34,24,.6);
+  --shadow:0 8px 26px rgba(80,66,40,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--sans);
+  font-size:14px; line-height:1.45; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ---------- fundo em camadas ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.30;mix-blend-mode:screen}
+[data-theme="papel"] .bg .aurora{mix-blend-mode:multiply;opacity:.16}
+.a1{width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle,var(--teal),transparent 66%);animation:drift1 34s ease-in-out infinite}
+.a2{width:44vw;height:44vw;right:-12vw;top:8vh;background:radial-gradient(circle,var(--cyan),transparent 66%);animation:drift2 41s ease-in-out infinite}
+.a3{width:40vw;height:40vw;left:32vw;bottom:-20vw;background:radial-gradient(circle,var(--amber),transparent 68%);animation:drift3 47s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(7vw,5vh) scale(1.14)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-6vw,7vh) scale(.9)}}
+@keyframes drift3{0%,100%{transform:translate(0,0) scale(.95)}50%{transform:translate(5vw,-6vh) scale(1.12)}}
+.bg .grid{position:absolute;inset:0;opacity:.16;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%)}
+.bg .grain{position:absolute;inset:-200%;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 7s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+/* ---------- scrollbars no idioma do artefato ---------- */
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:linear-gradient(180deg,var(--bg2),var(--surface));border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--line2),var(--teal));border:2px solid var(--bg2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--teal),var(--lime))}
+::-webkit-scrollbar-corner{background:var(--bg2)}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;height:var(--hdr);z-index:60;
+  display:flex;align-items:center;gap:14px;padding:0 14px;
+  background:linear-gradient(90deg,rgba(6,18,15,.96),rgba(15,38,32,.93));
+  border-bottom:1px solid var(--line);backdrop-filter:blur(14px);
+}
+[data-theme="papel"] header{background:linear-gradient(90deg,rgba(255,253,247,.97),rgba(246,241,229,.94))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;flex:none;border-radius:9px;
+  background:conic-gradient(from 210deg,var(--teal),var(--lime),var(--amber),var(--magenta),var(--teal));
+  display:grid;place-items:center;box-shadow:0 0 0 1px var(--line2),0 0 22px rgba(0,229,168,.32)}
+.mark svg{width:19px;height:19px}
+.brand h1{font-size:14px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand .sub{font-size:10.5px;color:var(--ink3);font-family:var(--mono);white-space:nowrap}
+.hdr-sp{flex:1}
+.prog{display:flex;align-items:center;gap:9px;min-width:170px}
+.prog .bar{flex:1;height:7px;border-radius:5px;background:var(--surface2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.prog .fill{height:100%;width:0%;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.prog .txt{font-family:var(--mono);font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.btn{
+  font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink);
+  background:var(--surface2);border:1px solid var(--line2);border-radius:var(--rs);
+  padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
+  transition:transform .12s,background .18s,border-color .18s,box-shadow .18s;white-space:nowrap;min-height:36px;
+}
+.btn:hover{background:var(--overlay);border-color:var(--teal);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:15px;height:15px;flex:none}
+.btn.primary{background:linear-gradient(135deg,var(--teal),#0b8f6c);color:#04140f;border-color:transparent;box-shadow:0 4px 16px rgba(0,229,168,.28)}
+.btn.primary:hover{box-shadow:0 6px 22px rgba(0,229,168,.42)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:6px 9px;font-size:11.5px;min-height:31px}
+.pill-alert{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;
+  background:linear-gradient(135deg,var(--amber),#e07a00);color:#241300;
+  border:none;border-radius:999px;padding:7px 14px 7px 11px;font-weight:800;font-size:12.5px;
+  box-shadow:0 0 0 1px rgba(255,171,31,.5),0 4px 18px rgba(255,171,31,.34);min-height:36px;
+}
+.pill-alert .dot{width:8px;height:8px;border-radius:50%;background:#241300;animation:blip 1.5s infinite}
+.pill-alert.done{background:linear-gradient(135deg,var(--lime),#7fbf00);box-shadow:0 0 0 1px rgba(180,255,46,.5),0 4px 18px rgba(180,255,46,.3)}
+.pill-alert.done .dot{animation:none}
+@keyframes blip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+.pill-alert b{font-family:var(--mono)}
+
+/* ---------- shell ---------- */
+.shell{position:relative;z-index:10;height:100vh;padding-top:var(--hdr);
+  display:grid;grid-template-columns:302px minmax(0,1fr) 356px}
+aside,main{min-height:0;min-width:0}
+.col{overflow-y:auto;overflow-x:hidden;height:100%}
+.left{border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(10,28,24,.7),rgba(6,18,15,.55))}
+.right{border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(10,28,24,.7),rgba(6,18,15,.55))}
+[data-theme="papel"] .left,[data-theme="papel"] .right{background:linear-gradient(180deg,rgba(255,253,247,.8),rgba(242,236,224,.6))}
+.blk{padding:12px 13px;border-bottom:1px solid var(--line)}
+.blk-t{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);
+  margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.blk-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+/* ---------- controles ---------- */
+.ctl{margin-bottom:10px}
+.ctl:last-child{margin-bottom:0}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;color:var(--ink2);margin-bottom:5px;gap:8px}
+.ctl label b{font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:700}
+select,input[type=text],textarea{
+  width:100%;font-family:var(--sans);font-size:12px;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--rs);padding:7px 9px;
+  transition:border-color .16s,box-shadow .16s;min-height:34px;
+}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,229,168,.16)}
+textarea{resize:vertical;min-height:60px;line-height:1.4}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;
+  background:linear-gradient(90deg,var(--teal),var(--cyan));box-shadow:inset 0 0 0 1px var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--ink);border:3px solid var(--teal);margin-top:-6px;box-shadow:0 2px 8px rgba(0,0,0,.5);transition:transform .12s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.18)}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--cyan))}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--teal)}
+.seg{display:flex;gap:0;border:1px solid var(--line);border-radius:var(--rs);overflow:hidden;background:var(--surface)}
+.seg button{flex:1;font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink2);
+  background:transparent;border:none;padding:7px 4px;cursor:pointer;transition:.16s;min-height:33px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:var(--surface2);color:var(--ink)}
+.seg button.on{background:linear-gradient(135deg,var(--teal),#0b8f6c);color:#04140f;font-weight:800}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;cursor:pointer;font-size:11.5px;color:var(--ink2)}
+.sw:hover{color:var(--ink)}
+.sw .track{width:38px;height:20px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);
+  position:relative;flex:none;transition:.2s}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--ink3);transition:.22s cubic-bezier(.3,1.4,.5,1)}
+.sw.on .track{background:linear-gradient(90deg,var(--teal),var(--lime));border-color:transparent}
+.sw.on .track::after{left:20px;background:#04140f}
+.ctl-row{display:flex;gap:7px}
+.ctl-row .btn{flex:1;justify-content:center}
+
+/* ---------- fila ---------- */
+.q{padding:6px}
+.qi{
+  display:grid;grid-template-columns:5px 1fr auto;gap:9px;align-items:center;
+  padding:8px 9px;border-radius:var(--rs);cursor:pointer;margin-bottom:4px;
+  border:1px solid transparent;background:var(--surface);transition:.15s;position:relative;overflow:hidden;
+}
+.qi:hover{border-color:var(--line2);background:var(--surface2);transform:translateX(2px)}
+.qi.sel{border-color:var(--teal);background:linear-gradient(90deg,rgba(0,229,168,.14),var(--surface2));box-shadow:0 0 0 1px rgba(0,229,168,.3),0 4px 14px rgba(0,0,0,.3)}
+.qi .rail{width:5px;height:100%;min-height:30px;border-radius:3px;background:var(--amber)}
+.qi[data-v="sim"] .rail{background:var(--lime)} .qi[data-v="nao"] .rail{background:var(--red)}
+.qi[data-v="duvida"] .rail{background:var(--cyan)}
+.qi .id{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:-.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi .meta{font-size:10px;color:var(--ink3);font-family:var(--mono);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qi .tags{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.tag{font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 5px;border-radius:4px;white-space:nowrap}
+.tag.prio{background:var(--magenta);color:#fff}
+.tag.img{background:var(--cyan-d);color:var(--cyan)}
+.tag.v-sim{background:var(--lime-d);color:var(--lime)}
+.tag.v-nao{background:var(--red-d);color:#ffb3ab}
+.tag.v-duvida{background:var(--cyan-d);color:var(--cyan)}
+.q.dense .qi{padding:5px 8px} .q.dense .qi .meta{display:none}
+.q-empty{padding:26px 14px;text-align:center;color:var(--ink3);font-size:12px}
+.q-empty svg{width:30px;height:30px;opacity:.5;margin-bottom:8px}
+
+/* ---------- palco ---------- */
+main{display:flex;flex-direction:column;overflow:hidden}
+.stagebar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);
+  background:rgba(15,38,32,.55);flex-wrap:wrap}
+[data-theme="papel"] .stagebar{background:rgba(255,253,247,.6)}
+.stagebar .now{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:8px;min-width:0}
+.stagebar .now .cls{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 7px;border-radius:5px;background:var(--amber);color:#241300}
+.stagebar .now .cls[data-c="fumaca_incendio"]{background:var(--red);color:#fff}
+.stagebar .now .cls[data-c="arvore_caida"]{background:var(--magenta);color:#fff}
+.sp{flex:1}
+.stage-wrap{flex:1;min-height:0;overflow:auto;padding:16px;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 30%,rgba(0,229,168,.05),transparent 70%)}
+.stage{position:relative;width:100%;max-width:1000px;aspect-ratio:16/9;
+  border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);
+  background:#02100c;box-shadow:var(--shadow);transform-origin:center center;transition:transform .18s}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#02100c}
+.stage svg.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .badge{position:absolute;left:10px;top:10px;z-index:3;font-family:var(--mono);font-size:10px;
+  padding:5px 9px;border-radius:6px;background:var(--scrim);color:var(--amber);
+  border:1px solid var(--amber);letter-spacing:.04em;backdrop-filter:blur(4px);max-width:70%}
+.stage .badge.real{color:var(--lime);border-color:var(--lime)}
+.framebar{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;z-index:4;display:flex;gap:6px}.framebar button{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:6px;background:var(--scrim);color:var(--ink2);border:1px solid var(--line2);cursor:pointer}.framebar button.on{background:var(--teal);color:#04140f;font-weight:800;border-color:var(--teal)}
+.stage .hint{position:absolute;right:10px;bottom:10px;z-index:3;font-family:var(--mono);font-size:10px;
+  padding:5px 9px;border-radius:6px;background:var(--scrim);color:var(--ink2);border:1px solid var(--line2)}
+.drop{position:fixed;inset:0;z-index:200;background:var(--scrim);display:none;place-items:center;backdrop-filter:blur(6px)}
+.drop.on{display:grid}
+.drop .box{border:3px dashed var(--teal);border-radius:18px;padding:48px 60px;text-align:center;
+  background:rgba(15,38,32,.9);box-shadow:0 0 60px rgba(0,229,168,.3)}
+.drop h3{font-size:22px;margin-bottom:8px} .drop p{color:var(--ink2);font-size:13px}
+.metastrip{display:flex;gap:0;border-top:1px solid var(--line);background:rgba(10,28,24,.6);flex-wrap:wrap}
+[data-theme="papel"] .metastrip{background:rgba(255,253,247,.6)}
+.ms{flex:1;min-width:104px;padding:8px 12px;border-right:1px solid var(--line)}
+.ms:last-child{border-right:none}
+.ms .k{font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:800}
+.ms .v{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);margin-top:2px}
+.ms .v small{font-size:10px;color:var(--ink3);font-weight:400}
+
+/* ---------- veredito ---------- */
+.vgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.vb{
+  position:relative;border:2px solid var(--line2);border-radius:var(--r);background:var(--surface);
+  padding:12px 6px 10px;cursor:pointer;text-align:center;transition:.16s;min-height:78px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.vb:hover{transform:translateY(-2px)}
+.vb .xm{width:26px;height:26px;border:2px solid var(--ink3);border-radius:6px;display:grid;place-items:center;
+  font-family:var(--mono);font-size:16px;font-weight:900;color:transparent;transition:.16s}
+.vb .lb{font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.vb .kb{font-family:var(--mono);font-size:9px;color:var(--ink3)}
+.vb[data-v=sim]:hover{border-color:var(--lime);box-shadow:0 6px 20px rgba(180,255,46,.2)}
+.vb[data-v=nao]:hover{border-color:var(--red);box-shadow:0 6px 20px rgba(255,70,54,.2)}
+.vb[data-v=duvida]:hover{border-color:var(--cyan);box-shadow:0 6px 20px rgba(37,223,255,.2)}
+.vb.on[data-v=sim]{border-color:var(--lime);background:linear-gradient(160deg,rgba(180,255,46,.2),var(--surface))}
+.vb.on[data-v=nao]{border-color:var(--red);background:linear-gradient(160deg,rgba(255,70,54,.2),var(--surface))}
+.vb.on[data-v=duvida]{border-color:var(--cyan);background:linear-gradient(160deg,rgba(37,223,255,.2),var(--surface))}
+.vb.on .xm{color:#04140f;border-color:transparent}
+.vb.on[data-v=sim] .xm{background:var(--lime)} .vb.on[data-v=nao] .xm{background:var(--red);color:#fff}
+.vb.on[data-v=duvida] .xm{background:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:11px;padding:6px 9px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--surface);color:var(--ink2);cursor:pointer;transition:.14s;font-family:var(--sans)}
+.chip:hover{border-color:var(--amber);color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(135deg,var(--amber),#e07a00);color:#241300;border-color:transparent;font-weight:700}
+.policy{font-size:11.5px;line-height:1.5;padding:9px 11px;border-radius:var(--rs);
+  border-left:3px solid var(--amber);background:var(--surface);color:var(--ink2)}
+.policy b{color:var(--ink)}
+.policy[data-k="decide"]{border-left-color:var(--lime)}
+.policy[data-k="transit"]{border-left-color:var(--magenta)}
+.policy[data-k="nunca"]{border-left-color:var(--red)}
+.prio-card{border:1px solid var(--magenta);border-radius:var(--rs);padding:10px 11px;
+  background:linear-gradient(150deg,rgba(255,59,160,.14),var(--surface));font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.prio-card h4{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--magenta);margin-bottom:5px}
+.nav2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:none}
+.kv span:first-child{color:var(--ink3)} .kv span:last-child{font-family:var(--mono);color:var(--ink);font-weight:600}
+.link{color:var(--cyan);text-decoration:none;font-family:var(--mono);font-size:11px;word-break:break-all}
+.link:hover{text-decoration:underline;color:var(--lime)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.st{border:1px solid var(--line);border-radius:var(--rs);padding:8px;text-align:center;background:var(--surface)}
+.st .n{font-family:var(--mono);font-size:19px;font-weight:800;line-height:1}
+.st .l{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-top:3px;font-weight:800}
+.st.sim .n{color:var(--lime)} .st.nao .n{color:var(--red)} .st.duvida .n{color:var(--cyan)}
+.bigstat{border:1px solid var(--line2);border-radius:var(--rs);padding:10px;background:var(--surface);text-align:center}
+.bigstat .n{font-family:var(--mono);font-size:26px;font-weight:800;color:var(--red);line-height:1}
+.bigstat .l{font-size:10px;color:var(--ink3);margin-top:4px}
+
+/* ---------- modais ---------- */
+.modal{position:fixed;inset:0;z-index:150;background:var(--scrim);display:none;backdrop-filter:blur(7px)}
+.modal.on{display:grid;place-items:center;padding:20px}
+.sheet{width:min(880px,100%);max-height:88vh;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--line2);
+  border-radius:14px;box-shadow:0 24px 70px rgba(0,0,0,.6);overflow:hidden;animation:pop .26s cubic-bezier(.2,1.1,.3,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.sheet header{position:static;height:auto;background:none;border-bottom:1px solid var(--line);
+  padding:14px 16px;backdrop-filter:none;display:flex;align-items:center;gap:10px}
+.sheet header h2{font-size:16px;font-weight:800;flex:1}
+.sheet .body{overflow-y:auto;padding:16px}
+.x{width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);background:var(--surface2);
+  color:var(--ink2);cursor:pointer;font-size:17px;line-height:1;display:grid;place-items:center}
+.x:hover{background:var(--red);color:#fff;border-color:transparent}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
+.exp{border:1px solid var(--line2);border-radius:var(--r);padding:13px;background:var(--surface);
+  display:flex;flex-direction:column;gap:8px;transition:.18s}
+.exp:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,0,0,.35)}
+.exp h4{font-size:13px;display:flex;align-items:center;gap:8px}
+.exp h4 .ext{font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:4px;
+  background:var(--cyan-d);color:var(--cyan);font-weight:700}
+.exp p{font-size:11.5px;color:var(--ink2);line-height:1.45;flex:1}
+.exp .btn{justify-content:center}
+pre.code{font-family:var(--mono);font-size:11px;line-height:1.55;background:#02100c;color:#cfe9dd;
+  border:1px solid var(--line);border-radius:var(--rs);padding:13px;overflow:auto;max-height:46vh;white-space:pre-wrap}
+[data-theme="papel"] pre.code{background:#1b2a22;color:#dff0e6}
+.val-list{display:flex;flex-direction:column;gap:7px}
+.val-row{display:grid;grid-template-columns:auto 1fr auto;gap:11px;align-items:center;
+  border:1px solid var(--line);border-radius:var(--rs);padding:9px 11px;background:var(--surface);cursor:pointer;transition:.15s}
+.val-row:hover{border-color:var(--amber);transform:translateX(3px)}
+.val-row .num{font-family:var(--mono);font-size:11px;color:var(--ink3);width:26px}
+.val-row .id{font-family:var(--mono);font-size:12px;font-weight:700}
+.val-row .why{font-size:11px;color:var(--ink3);margin-top:2px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin-bottom:14px}
+.lg{border:1px solid var(--line);border-radius:var(--rs);padding:9px 11px;background:var(--surface);font-size:11.5px;color:var(--ink2)}
+.lg b{display:block;font-size:11px;margin-bottom:3px}
+.lg.a b{color:var(--lime)} .lg.b b{color:var(--amber)} .lg.c b{color:var(--red)} .lg.d b{color:var(--magenta)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.key{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink2)}
+kbd{font-family:var(--mono);font-size:11px;background:var(--surface2);border:1px solid var(--line2);
+  border-bottom-width:2px;border-radius:5px;padding:3px 7px;color:var(--ink);min-width:26px;text-align:center}
+
+/* ---------- toast ---------- */
+.toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:300;
+  display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 15px;border-radius:999px;
+  background:linear-gradient(135deg,var(--overlay),var(--surface));border:1px solid var(--line2);
+  box-shadow:var(--shadow);font-size:12.5px;animation:tin .3s cubic-bezier(.2,1.2,.3,1);max-width:92vw}
+.toast .ic{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:900}
+.toast.ok .ic{background:var(--lime);color:#04140f} .toast.warn .ic{background:var(--amber);color:#241300}
+.toast.err .ic{background:var(--red);color:#fff} .toast.info .ic{background:var(--cyan);color:#04140f}
+.toast button{background:transparent;border:1px solid var(--line2);color:var(--cyan);border-radius:6px;
+  padding:3px 9px;font-size:11px;cursor:pointer;font-weight:700}
+.toast button:hover{background:var(--cyan);color:#04140f}
+@keyframes tin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- responsivo ---------- */
+@media(max-width:1240px){ .shell{grid-template-columns:262px minmax(0,1fr) 320px} }
+@media(max-width:1040px){
+  body{overflow:auto}
+  .shell{grid-template-columns:1fr;height:auto;padding-top:var(--hdr)}
+  .col{height:auto;overflow:visible}
+  .left{border-right:none;border-bottom:1px solid var(--line)}
+  .right{border-left:none;border-top:1px solid var(--line)}
+  main{overflow:visible}
+  .stage-wrap{padding:12px}
+  .q{max-height:290px;overflow-y:auto}
+  .brand .sub{display:none}
+  .prog{min-width:110px}
+  header{gap:9px;padding:0 10px}
+  .hide-sm{display:none}
+}
+@media(max-width:620px){
+  .brand h1{font-size:12px} .prog{display:none}
+  .vgrid{grid-template-columns:1fr}
+  .vb{flex-direction:row;min-height:52px;justify-content:flex-start;padding:10px 14px;gap:12px}
+  .metastrip .ms{min-width:50%;border-bottom:1px solid var(--line)}
+  .pill-alert{padding:6px 11px;font-size:11.5px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body data-theme="campo">
+
+<div class="bg" aria-hidden="true">
+  <div class="aurora a1"></div><div class="aurora a2"></div><div class="aurora a3"></div>
+  <div class="grid"></div><div class="grain"></div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#04140f" stroke-width="2.4" stroke-linecap="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 14c0-3-2.4-5.5-5.5-5.5C6.5 11.5 9 14 12 14z"/></svg></div>
+    <div>
+      <h1>Triagem Remota</h1>
+      <div class="sub">__TOTAL__ aglomerados · __SUBTITULO__</div>
+    </div>
+  </div>
+
+  <button class="pill-alert" id="pillVal" title="Abrir a lista de validações necessárias">
+    <span class="dot"></span><span>Validações necessárias&nbsp;<b id="pillN">__TOTAL__</b></span>
+  </button>
+
+  <div class="hdr-sp"></div>
+
+  <div class="prog hide-sm">
+    <div class="bar"><div class="fill" id="pFill"></div></div>
+    <div class="txt" id="pTxt">0/__TOTAL__</div>
+  </div>
+
+  <button class="btn ghost sm" id="btnHelp" title="Atalhos e política por classe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 113.5 2.3c-.7.4-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+    <span class="hide-sm">Ajuda</span>
+  </button>
+  <button class="btn sm" id="btnUpload">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+    <span class="hide-sm">PNGs</span>
+  </button>
+  <button class="btn primary sm" id="btnExport">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+    Exportar
+  </button>
+</header>
+
+<div class="shell">
+
+  <!-- ============ ESQUERDA: controles permanentes + fila ============ -->
+  <aside class="left col">
+    <div class="blk">
+      <div class="blk-t">Fila de trabalho</div>
+      <div class="ctl">
+        <label>Status</label>
+        <div class="seg" id="segStatus">
+          <button data-s="todos" class="on">Todos</button>
+          <button data-s="pendente">Pendentes</button>
+          <button data-s="feito">Feitos</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Classe</label>
+        <select id="fClasse">
+          <option value="todas">Todas as classes (__TOTAL__)</option>
+          <option value="poste_caido">poste_caido (__N_POSTE__)</option>
+          <option value="fumaca_incendio">fumaca_incendio (7)</option>
+          <option value="arvore_caida">arvore_caida (1)</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label>Vídeo</label>
+        <div class="seg" id="segVideo">
+          <button data-v="todos" class="on">Ambos</button>
+          <button data-v="ida">Ida</button>
+          <button data-v="volta">Volta</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Ordenar por</label>
+        <select id="fSort">
+          <option value="prio">Prioridade + ordem original</option>
+          <option value="conf">Confiança (maior primeiro)</option>
+          <option value="area">Área da caixa (maior primeiro)</option>
+          <option value="n">Nº de detecções (maior primeiro)</option>
+          <option value="seg">Segundo do vídeo</option>
+          <option value="est">Estação (metros)</option>
+        </select>
+      </div>
+      <div class="ctl">
+        <label>Densidade da lista</label>
+        <div class="seg" id="segDens">
+          <button data-d="normal" class="on">Normal</button>
+          <button data-d="dense">Compacta</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <button class="btn sm" id="btnRandom">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>
+          Pendente
+        </button>
+        <button class="btn sm" id="btnResetF">Limpar filtros</button>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">Visualizador · ao vivo</div>
+      <div class="ctl">
+        <label>Zoom <b id="vZoom">100%</b></label>
+        <input type="range" id="rZoom" min="60" max="320" step="5" value="100">
+      </div>
+      <div class="ctl">
+        <label>Opacidade da caixa <b id="vBox">85%</b></label>
+        <input type="range" id="rBox" min="0" max="100" step="5" value="85">
+      </div>
+      <div class="ctl">
+        <label>Enquadramento</label>
+        <div class="seg" id="segCrop">
+          <button data-c="full" class="on">Quadro inteiro</button>
+          <button data-c="crop">Recorte 2,5×</button>
+        </div>
+      </div>
+      <div class="sw on" id="swGuides"><span>Guias e horizonte</span><span class="track"></span></div>
+      <div class="sw on" id="swLabels"><span>Rótulos na imagem</span><span class="track"></span></div>
+      <div class="sw" id="swTheme"><span>Tema papel (imprimir)</span><span class="track"></span></div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">Ações</div>
+      <div class="ctl-row" style="margin-bottom:7px">
+        <button class="btn sm" id="btnUndo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h10a5 5 0 010 10H9"/><path d="M8 6l-4 4 4 4"/></svg>
+          Desfazer
+        </button>
+        <button class="btn sm" id="btnMuse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v12H7l-3 3z"/><path d="M8 9h8M8 13h5"/></svg>
+          Prompt Muse
+        </button>
+      </div>
+      <button class="btn sm" id="btnClear" style="width:100%;justify-content:center;border-color:var(--red-d);color:#ffb3ab">Zerar todas as marcações</button>
+    </div>
+
+    <div class="blk" style="border-bottom:none;padding-bottom:4px">
+      <div class="blk-t">Aglomerados <span id="qCount" style="font-family:var(--mono);color:var(--teal);letter-spacing:0;text-transform:none"></span></div>
+    </div>
+    <div class="q" id="queue"></div>
+  </aside>
+
+  <!-- ============ CENTRO: imagem ============ -->
+  <main>
+    <div class="stagebar">
+      <div class="now">
+        <span class="cls" id="nowCls">poste_caido</span>
+        <span id="nowId">—</span>
+      </div>
+      <div class="sp"></div>
+      <button class="btn sm ghost" id="btnPrev">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg> Anterior
+      </button>
+      <button class="btn sm ghost" id="btnNext">
+        Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage">
+        <img id="photo" alt="" style="display:none">
+        <svg class="ov" id="ov" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="badge" id="badge">ESQUEMA GEOMÉTRICO — carregue o PNG real</div>
+        <div class="framebar" id="framebar"></div><div class="hint" id="hint"></div>
+      </div>
+    </div>
+
+    <div class="metastrip" id="meta"></div>
+  </main>
+
+  <!-- ============ DIREITA: veredito ============ -->
+  <aside class="right col">
+    <div class="blk">
+      <div class="blk-t">Veredito · marque um X</div>
+      <div class="vgrid" id="vgrid">
+        <button class="vb" data-v="sim"><span class="xm">X</span><span class="lb">SIM</span><span class="kb">tecla S</span></button>
+        <button class="vb" data-v="nao"><span class="xm">X</span><span class="lb">NÃO</span><span class="kb">tecla N</span></button>
+        <button class="vb" data-v="duvida"><span class="xm">X</span><span class="lb">DÚVIDA</span><span class="kb">tecla D</span></button>
+      </div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.45">
+        <b style="color:var(--ink2)">SIM</b> = o objeto da classe existe de fato ·
+        <b style="color:var(--ink2)">NÃO</b> = não existe (escreva o que existe) ·
+        <b style="color:var(--ink2)">DÚVIDA</b> = a imagem não decide → vai a campo.
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">O que existe no lugar</div>
+      <div class="chips" id="chips"></div>
+      <textarea id="oque" placeholder="Escolha acima ou escreva. Em NÃO, este campo é o que transforma o erro em material de correção." style="margin-top:8px"></textarea>
+      <div style="font-size:10.5px;color:var(--ink3);margin-top:6px">
+        “poste em pé com luminária” vale mais que “não”: vira exemplo negativo <b>com causa</b>.
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">Observação</div>
+      <input type="text" id="obs" placeholder="Opcional: janela varrida, hora, referência…">
+    </div>
+
+    <div class="blk" id="policyBlk">
+      <div class="blk-t">Política desta classe</div>
+      <div class="policy" id="policy"></div>
+    </div>
+
+    <div class="blk" id="prioBlk" style="display:none">
+      <div class="prio-card" id="prioCard"></div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">Contexto do candidato</div>
+      <div id="ctx"></div>
+      <a class="link" id="mapLink" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">abrir coordenada no mapa ↗</a>
+      <div style="font-size:10.5px;color:var(--ink3);margin-top:7px;line-height:1.45">
+        A coordenada é da <b style="color:var(--amber)">câmera</b>, não do objeto. O objeto estava à frente,
+        a distância desconhecida. Não ver nada no ponto = <b>não localizado</b>, não “não há”.
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="blk-t">Placar desta triagem</div>
+      <div class="stat3">
+        <div class="st sim"><div class="n" id="cSim">0</div><div class="l">Sim</div></div>
+        <div class="st nao"><div class="n" id="cNao">0</div><div class="l">Não</div></div>
+        <div class="st duvida"><div class="n" id="cDuv">0</div><div class="l">Dúvida</div></div>
+      </div>
+      <div class="bigstat" style="margin-top:9px">
+        <div class="n" id="precN">0/44</div>
+        <div class="l">precisão de <span style="font-family:var(--mono)">poste_caido</span> — campo 0/7 + esta triagem</div>
+      </div>
+    </div>
+
+    <div class="blk" style="border-bottom:none">
+      <div class="blk-t">Privacidade</div>
+      <div style="font-size:11px;color:var(--ink2);line-height:1.5">
+        Os recortes desta geração saíram <b style="color:var(--red)">sem desfoque</b>.
+        Confira antes de compartilhar com qualquer terceiro — inclusive serviço de IA.
+        Nada aqui é ocorrência confirmada; nada entra em treino sem aprovação, revisão humana e portões.
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ============ modais ============ -->
+<div class="modal" id="mVal"><div class="sheet">
+  <header><h2>Validações necessárias</h2><button class="x" data-close>×</button></header>
+  <div class="body">
+    <div class="legend">
+      <div class="lg a"><b>Imagem decide</b>poste_caido · arvore_caida — objeto é a caixa, binário.</div>
+      <div class="lg b"><b>Imagem refuta o óbvio</b>buraco_asfalto — sombra e remendo se distinguem; buraco raso pode não.</div>
+      <div class="lg c"><b>Nunca confirma</b>galhos_fios — sobreposição 2D não prova contato.</div>
+      <div class="lg d"><b>Só a imagem</b>fumaca_incendio — transitória; quando você chega, já apagou.</div>
+    </div>
+    <div id="valSummary" style="font-size:12.5px;color:var(--ink2);margin-bottom:12px"></div>
+    <div class="val-list" id="valList"></div>
+  </div>
+</div></div>
+
+<div class="modal" id="mExp"><div class="sheet">
+  <header><h2>Exportar arquivos</h2><button class="x" data-close>×</button></header>
+  <div class="body">
+    <div style="font-size:12.5px;color:var(--ink2);margin-bottom:14px;line-height:1.5">
+      Tudo é gerado aqui, no navegador, com as suas marcações atuais. Nada é enviado a servidor.
+      O CSV usa <b style="color:var(--teal)">ponto e vírgula</b> e decimal com vírgula — abre certo no Excel em português.
+    </div>
+    <div class="exp-grid">
+      <div class="exp"><h4>Planilha preenchível <span class="ext">.xls</span></h4>
+        <p>Larguras de coluna já ajustadas, respostas à esquerda, cabeçalho fixo. Abre no Excel e no LibreOffice sem importar nada.</p>
+        <button class="btn primary sm" data-exp="xls">Baixar planilha</button></div>
+      <div class="exp"><h4>Formulário para marcar X <span class="ext">.doc</span></h4>
+        <p>A4 paisagem, uma linha por aglomerado, colunas SIM/NÃO/DÚVIDA e campo largo de escrita. Abre no Word; imprime bem.</p>
+        <button class="btn primary sm" data-exp="doc">Baixar formulário</button></div>
+      <div class="exp"><h4>CSV de retorno <span class="ext">.csv</span></h4>
+        <p>Separador <code>;</code>, decimal vírgula, colunas de resposta logo após o ID. É o que o Muse lê de volta.</p>
+        <button class="btn sm" data-exp="csv">Baixar CSV</button></div>
+      <div class="exp"><h4>Referência de coordenadas <span class="ext">.csv</span></h4>
+        <p>Estação, latitude, longitude, área da caixa e link de mapa — separado, para não poluir a triagem.</p>
+        <button class="btn sm" data-exp="ref">Baixar referência</button></div>
+      <div class="exp"><h4>Dados estruturados <span class="ext">.json</span></h4>
+        <p>Os __TOTAL__ aglomerados com veredito, o que existe, observação e carimbo de data. Para ingestão direta.</p>
+        <button class="btn sm" data-exp="json">Baixar JSON</button></div>
+      <div class="exp"><h4>Prompt para o Muse <span class="ext">.md</span></h4>
+        <p>Relatório com os resultados preenchidos, precisão recalculada e as instruções de negativos com causa. Copiar e colar.</p>
+        <button class="btn sm" data-exp="md">Baixar prompt</button></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="modal" id="mMuse"><div class="sheet">
+  <header><h2>Prompt para o Muse · com os seus resultados</h2>
+    <button class="btn sm" id="copyMuse">Copiar</button><button class="x" data-close>×</button></header>
+  <div class="body"><pre class="code" id="museText"></pre></div>
+</div></div>
+
+<div class="modal" id="mHelp"><div class="sheet">
+  <header><h2>Como usar · atalhos · política por classe</h2><button class="x" data-close>×</button></header>
+  <div class="body">
+    <div class="blk-t" style="margin-bottom:10px">Fluxo</div>
+    <ol style="font-size:12.5px;color:var(--ink2);line-height:1.7;margin:0 0 16px 18px">
+      <li>As <b>imagens do kit já estão nos aglomerados certos</b> (__NOTA_IMAGENS__). Aglomerado com 3 frames tem botões início/meio/fim na imagem.</li>
+      <li>Olhe a imagem. Marque <b>SIM</b>, <b>NÃO</b> ou <b>DÚVIDA</b> — um clique, ou as teclas S / N / D.</li>
+      <li>Em <b>NÃO</b>, clique no chip do que existe de fato. Isso é o que vale para corrigir a classe.</li>
+      <li>Avance com <kbd>→</kbd>. Ao terminar, <b>Exportar</b> e mande o CSV ao Muse.</li>
+    </ol>
+    <div class="blk-t" style="margin-bottom:10px">Atalhos</div>
+    <div class="keys" style="margin-bottom:16px">
+      <div class="key"><kbd>S</kbd> marcar SIM</div><div class="key"><kbd>N</kbd> marcar NÃO</div>
+      <div class="key"><kbd>D</kbd> marcar DÚVIDA</div><div class="key"><kbd>→</kbd>/<kbd>J</kbd> próximo</div>
+      <div class="key"><kbd>←</kbd>/<kbd>K</kbd> anterior</div><div class="key"><kbd>C</kbd> alternar recorte</div>
+      <div class="key"><kbd>G</kbd> guias</div><div class="key"><kbd>+</kbd>/<kbd>−</kbd> zoom</div>
+      <div class="key"><kbd>E</kbd> exportar</div><div class="key"><kbd>V</kbd> validações</div>
+      <div class="key"><kbd>Ctrl</kbd>+<kbd>Z</kbd> desfazer</div><div class="key"><kbd>Esc</kbd> fechar painel</div>
+    </div>
+    <div class="blk-t" style="margin-bottom:10px">O que a triagem remota não substitui</div>
+    <div style="font-size:12.5px;color:var(--ink2);line-height:1.65">
+      <b style="color:var(--ink)">Contagem do held-out</b> — grupo de 4 com copas fundidas não se conta de vídeo com câmera
+      para frente; a caminhada segue necessária para 13/14/27.<br>
+      <b style="color:var(--ink)">Trena</b> — faixa de pedestre da calçada, largura do canteiro: homografia segue PENDENTE sem medida real.<br>
+      <b style="color:var(--ink)">Contato copa–fio</b> — nos indeterminados que valerem a visita.<br><br>
+      Triagem valida <b>ocorrência</b>; não conta <b>indivíduo</b>. E a re-dirigida da Luiz Zanola com captura corrigida
+      segue o teste de maior valor.
+    </div>
+  </div>
+</div></div>
+
+<div class="drop" id="drop"><div class="box">
+  <h3>Solte os PNGs do kit</h3>
+  <p>O nome do arquivo casa com o ID do aglomerado.<br>Vários arquivos de uma vez — inclusive a pasta extraída.</p>
+</div></div>
+
+<div class="toasts" id="toasts"></div>
+<input type="file" id="file" accept="image/*" multiple class="sr">
+
+<script>
+"use strict";
+/* ============================================================
+   DADOS REAIS — candidatos_com_posicao_2026-12-27.csv
+   __TOTAL__ aglomerados · 192 detecções · coordenada = posição da CÂMERA
+   ============================================================ */
+const RAW = []; /* __RAW__ */
+const K=["id","classe","video","s0","s1","sr","lado","conf","area","n","est","lat","lon"];
+const DATA=RAW.map(r=>{const o={};K.forEach((k,i)=>o[k]=r[i]);return o;});
+const BY=Object.fromEntries(DATA.map(d=>[d.id,d]));
+const PRIO=[]; /* __PRIO__ */
+const BASE_ORDER=[...PRIO,...DATA.filter(d=>!PRIO.includes(d.id)).map(d=>d.id)];
+
+const CHIPS={
+  poste_caido:["poste em pé","poste em pé com luminária","poste com transformador","luminária com painel solar",
+    "torre de transmissão treliçada","feixe de fios em diagonal","árvore / copa","fachada ou muro",
+    "placa de sinalização","hidrante","mourão de cerca","veículo estacionado","outro"],
+  fumaca_incendio:["placa amarela","reflexo no vidro","reflexo em fachada","parede clara","céu / nuvem",
+    "copa iluminada","poeira","vapor","outro"],
+  arvore_caida:["árvore em pé","copa densa","galho podado no chão","galho grande caído","árvore caída",
+    "sombra no solo","vegetação rasteira","entulho","outro"]
+};
+const POLICY={
+  poste_caido:{k:"decide",t:"<b>A imagem decide.</b> Caixas de 2,2% a 11,9% do quadro (46 mil a 246 mil pixels): o objeto <i>é</i> a caixa. Poste em pé × caído é inequívoco nessa escala. Campo só em DÚVIDA. Classe reprovada (mAP 0,548) e precisão de campo 0/7."},
+  arvore_caida:{k:"decide",t:"<b>A imagem decide.</b> Caixa de 14,1% do quadro (~293 mil pixels): objeto grande e próximo. Classe crítica reprovada (0,412). Você afirmou sobre <b>poste</b>, não sobre <b>árvore</b> — este merece olhar próprio."},
+  fumaca_incendio:{k:"transit",t:"<b>Só a imagem valida.</b> Classe transitória: quando você voltou do clube o foco já tinha apagado. Ir a campo depois não verifica nada. 7/7 falso positivo nestes vídeos (reflexo e placa amarela) e 1 FN em fogo real."},
+  galhos_fios:{k:"nunca",t:"<b>Nunca confirma por imagem.</b> A caixa é grande mas o ponto de contato é minúsculo; sobreposição 2D não prova “tocando”. Refuta quando há folga visível; caso contrário, indeterminado."},
+  buraco_asfalto:{k:"refuta",t:"<b>Refuta o óbvio.</b> Sombra e remendo se distinguem; buraco raso em vista oblíqua pode não. Caixas pequenas (<1%) exigem janela maior em campo."}
+};
+const PRIO_TXT={}; /* __PRIO_TXT__ */
+
+/* ---------- estado ---------- */
+const LS="bt_triagem_v1";
+let S={marks:{},cur:BASE_ORDER[0],f:{status:"todos",classe:"todas",video:"todos",sort:"prio"},
+       dens:"normal",zoom:100,box:85,crop:"full",guides:true,labels:true,theme:"campo"};
+try{const raw=localStorage.getItem(LS); if(raw){const p=JSON.parse(raw); S={...S,...p,f:{...S.f,...(p.f||{})}};}}catch(e){}
+const IMGS={};              // id -> {url, w, h, name}
+const IMGS_ALL={}; /* __IMGS_ALL__ */
+let frameIdx=1;
+function applyFrame(){const a=IMGS_ALL[S.cur]||[]; if(!a.length)return; frameIdx=Math.min(frameIdx,a.length-1); IMGS[S.cur]=a[frameIdx];}
+let hist=[]; let lastFocus=null;
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const nf=(v,d=1)=>v.toFixed(d).replace(".",",");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- toast ---------- */
+function toast(msg,kind="ok",action){
+  const t=document.createElement("div"); t.className="toast "+kind;
+  const ic={ok:"✓",warn:"!",err:"×",info:"i"}[kind];
+  t.innerHTML=`<span class="ic">${ic}</span><span>${msg}</span>`;
+  if(action){const b=document.createElement("button");b.textContent=action.label;
+    b.onclick=()=>{action.fn();t.remove();};t.appendChild(b);}
+  $("#toasts").appendChild(t);
+  setTimeout(()=>{t.style.transition="opacity .3s,transform .3s";t.style.opacity="0";t.style.transform="translateY(10px)";
+    setTimeout(()=>t.remove(),320);}, action?5200:2600);
+}
+
+/* ---------- geometria da caixa a partir dos metadados reais ---------- */
+function boxOf(d){
+  const ar=d.classe==="poste_caido"?3.6:d.classe==="arvore_caida"?0.45:1.0;
+  let w=Math.sqrt(d.area/ar), h=w*ar;
+  if(h>0.94){h=0.94;w=d.area/h;}
+  if(w>0.94){w=0.94;h=d.area/w;}
+  const cx=d.lado==="esquerda"?0.235:d.lado==="direita"?0.765:0.5;
+  const y1=d.classe==="poste_caido"?0.008:Math.max(0.02,0.46-h/2);
+  return {x:Math.min(Math.max(cx-w/2,0.004),0.996-w),y:Math.min(y1,0.996-h),w,h};
+}
+
+/* ---------- desenho do overlay + esquema ---------- */
+function drawOverlay(){
+  const d=BY[S.cur]; if(!d) return;
+  const has=!!IMGS[d.id];
+  const W=has?IMGS[d.id].w:1920, H=has?IMGS[d.id].h:1080;
+  const b=boxOf(d);
+  let vx=0,vy=0,vw=W,vh=H;
+  if(S.crop==="crop"){
+    const cx=(b.x+b.w/2)*W, cy=(b.y+b.h/2)*H;
+    vw=Math.min(W,b.w*W*2.5); vh=vw*(H/W);
+    if(vh>b.h*H*2.5){vh=Math.min(H,b.h*H*2.5);vw=vh*(W/H);}
+    vx=Math.min(Math.max(cx-vw/2,0),W-vw); vy=Math.min(Math.max(cy-vh/2,0),H-vh);
+  }
+  const ov=$("#ov"); ov.setAttribute("viewBox",`${vx} ${vy} ${vw} ${vh}`);
+  if(has){ ov.innerHTML=""; $("#stage").style.transform=`scale(${S.zoom/100})`;
+    const bd=$("#badge"); bd.className="badge real";
+    bd.textContent=`IMAGEM REAL · ${IMGS[d.id].name} · ${W}×${H} · caixa já marcada no recorte`;
+    $("#hint").textContent=(IMGS_ALL[d.id]||[]).length>1?"início / meio / fim abaixo":"recorte único";
+    return; }
+  const op=S.box/100, sc=vw/1920, sw=Math.max(2,4*sc);
+  const X=b.x*W,Y=b.y*H,BW=b.w*W,BH=b.h*H;
+  let s="";
+
+  if(!has){
+    // esquema geométrico: cenário de rua em perspectiva, derivado dos metadados
+    const hz=H*0.46, vpx=W*0.5;
+    s+=`<defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d2b3a"/><stop offset="1" stop-color="#1d4d4a"/></linearGradient>
+      <linearGradient id="grd" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#123028"/><stop offset="1" stop-color="#071a14"/></linearGradient>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#20302c"/><stop offset="1" stop-color="#0c1a17"/></linearGradient>
+      <radialGradient id="glow" cx="50%" cy="42%" r="60%">
+        <stop offset="0" stop-color="#00e5a8" stop-opacity=".16"/><stop offset="1" stop-color="#00e5a8" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="0" y="0" width="${W}" height="${hz}" fill="url(#sky)"/>
+    <rect x="0" y="${hz}" width="${W}" height="${H-hz}" fill="url(#grd)"/>
+    <path d="M${vpx-W*0.055} ${hz} L${vpx+W*0.055} ${hz} L${W*0.97} ${H} L${W*0.03} ${H} Z" fill="url(#road)"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#glow)"/>`;
+    // fileiras de copa, dos dois lados
+    for(let i=0;i<9;i++){
+      const t=i/8, dep=Math.pow(t,1.7);
+      const yy=hz+(H-hz)*dep*0.72, r=(18+150*dep);
+      const lx=vpx-(W*0.075+ (W*0.40)*dep), rx=vpx+(W*0.075+(W*0.40)*dep);
+      const op2=0.20+0.42*dep;
+      s+=`<ellipse cx="${lx}" cy="${yy-r*0.5}" rx="${r*0.72}" ry="${r*0.55}" fill="#1f5a3f" opacity="${op2}"/>
+          <ellipse cx="${rx}" cy="${yy-r*0.5}" rx="${r*0.72}" ry="${r*0.55}" fill="#1f5a3f" opacity="${op2}"/>`;
+    }
+    // fios em diagonal (o confundidor dominante medido)
+    for(let i=0;i<4;i++){
+      const y0=hz*0.20+i*hz*0.075;
+      s+=`<path d="M${W} ${y0} Q ${W*0.62} ${y0+hz*0.20} ${vpx+W*0.02} ${hz*0.80}" fill="none"
+            stroke="#0a1a16" stroke-width="${Math.max(1.6,3.4-i*0.5)}" opacity=".62"/>`;
+    }
+    // poste de referência à direita, fora da caixa quando o lado é esquerdo/centro
+    if(d.classe==="poste_caido"){
+      const px=d.lado==="direita"?W*0.90:W*0.845;
+      s+=`<rect x="${px}" y="${hz*0.16}" width="${W*0.012}" height="${H*0.60}" fill="#0b1f19" opacity=".85"/>
+          <rect x="${px-W*0.022}" y="${hz*0.20}" width="${W*0.056}" height="${H*0.012}" fill="#0b1f19" opacity=".85"/>`;
+    }
+    if(d.classe==="fumaca_incendio"){
+      s+=`<rect x="${W*0.06}" y="${hz*0.42}" width="${W*0.30}" height="${hz*0.52}" rx="6" fill="#c9b23a" opacity=".26"/>`;
+    }
+    if(d.classe==="arvore_caida"){
+      s+=`<ellipse cx="${W*0.24}" cy="${H*0.66}" rx="${W*0.17}" ry="${H*0.13}" fill="#2b6b45" opacity=".45"/>`;
+    }
+    s+=`<text x="${W*0.5}" y="${H*0.965}" text-anchor="middle" font-family="monospace"
+          font-size="${Math.max(16,W*0.019)}" fill="#6d8f81">ESQUEMA — não é foto. Carregue o PNG do kit para decidir.</text>`;
+  }
+
+  if(S.guides){
+    s+=`<g opacity=".5" stroke="#25dfff" stroke-width="${Math.max(1,1.6*sc)}" stroke-dasharray="${10*sc} ${9*sc}">
+      <line x1="${vx}" y1="${vy+vh*0.46}" x2="${vx+vw}" y2="${vy+vh*0.46}"/>
+      <line x1="${vx+vw/2}" y1="${vy}" x2="${vx+vw/2}" y2="${vy+vh}"/></g>`;
+  }
+  // caixa de detecção
+  s+=`<g opacity="${op}">
+    <rect x="${X}" y="${Y}" width="${BW}" height="${BH}" fill="#ff4636" fill-opacity=".14"
+      stroke="#ff4636" stroke-width="${sw}"/>
+    ${[[X,Y],[X+BW,Y],[X,Y+BH],[X+BW,Y+BH]].map(([px,py])=>
+      `<rect x="${px-sw*1.6}" y="${py-sw*1.6}" width="${sw*3.2}" height="${sw*3.2}" fill="#ff4636"/>`).join("")}
+  </g>`;
+  if(S.labels){
+    const fs=Math.max(13,20*sc), pad=7*sc;
+    const label=`${d.classe}  conf ${nf(d.conf,2)}  área ${nf(d.area*100,2)}%`;
+    const tw=label.length*fs*0.58+pad*2;
+    const ly=Math.max(vy+fs*1.5, Y-fs*0.5);
+    s+=`<g><rect x="${X}" y="${ly-fs*1.15}" width="${tw}" height="${fs*1.5}" rx="${4*sc}" fill="#02100c" opacity=".88"/>
+      <text x="${X+pad}" y="${ly}" font-family="monospace" font-size="${fs}" fill="#ffab1f">${esc(label)}</text></g>`;
+    // recorte 2,5× quando em quadro inteiro
+    if(S.crop==="full"){
+      const cw=Math.min(W,BW*2.5), ch=Math.min(H,BH*2.5);
+      const cx2=Math.min(Math.max(X+BW/2-cw/2,0),W-cw), cy2=Math.min(Math.max(Y+BH/2-ch/2,0),H-ch);
+      s+=`<rect x="${cx2}" y="${cy2}" width="${cw}" height="${ch}" fill="none" stroke="#00e5a8"
+            stroke-width="${Math.max(1,2*sc)}" stroke-dasharray="${14*sc} ${10*sc}" opacity=".55"/>`;
+    }
+  }
+  ov.innerHTML=s;
+  $("#stage").style.transform=`scale(${S.zoom/100})`;
+  const bd=$("#badge");
+  bd.className="badge"+(has?" real":"");
+  bd.textContent=has?`PNG REAL · ${IMGS[d.id].name} · ${W}×${H}`:"ESQUEMA GEOMÉTRICO — carregue o PNG real";
+  $("#hint").textContent = has ? (S.crop==="crop"?"recorte 2,5× · tecla C alterna":"quadro inteiro · tecla C alterna")
+                               : "arraste os PNGs para qualquer lugar";
+}
+
+/* ---------- fila ---------- */
+function visible(){
+  let ids=BASE_ORDER.filter(id=>{
+    const d=BY[id], m=S.marks[id];
+    if(S.f.classe!=="todas"&&d.classe!==S.f.classe) return false;
+    if(S.f.video!=="todos"&&d.video!==S.f.video) return false;
+    if(S.f.status==="pendente"&&m?.v) return false;
+    if(S.f.status==="feito"&&!m?.v) return false;
+    return true;
+  });
+  const s=S.f.sort;
+  if(s!=="prio"){
+    const key={conf:d=>-d.conf,area:d=>-d.area,n:d=>-d.n,seg:d=>(d.video==="ida"?0:1e4)+d.sr,est:d=>(d.video==="ida"?0:1e5)+d.est}[s];
+    ids=[...ids].sort((a,b)=>key(BY[a])-key(BY[b]));
+  }
+  return ids;
+}
+function renderQueue(){
+  const ids=visible(), q=$("#queue");
+  $("#qCount").textContent=`(${ids.length})`;
+  q.className="q"+(S.dens==="dense"?" dense":"");
+  if(!ids.length){
+    q.innerHTML=`<div class="q-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><div>Nenhum aglomerado com estes filtros.</div></div>`;
+    return;
+  }
+  q.innerHTML=ids.map(id=>{
+    const d=BY[id], m=S.marks[id];
+    const tags=[];
+    if(PRIO.includes(id)) tags.push('<span class="tag prio">prioridade</span>');
+    if(IMGS[id]) tags.push('<span class="tag img">png</span>');
+    if(m?.v) tags.push(`<span class="tag v-${m.v}">${m.v==="nao"?"não":m.v}</span>`);
+    return `<div class="qi${id===S.cur?" sel":""}" data-id="${id}" data-v="${m?.v||""}" tabindex="0" role="button">
+      <span class="rail"></span>
+      <span><span class="id">${id}</span><span class="meta">${nf(d.sr)}s · ${d.lado} · conf ${nf(d.conf,2)} · n=${d.n}</span></span>
+      <span class="tags">${tags.join("")}</span></div>`;
+  }).join("");
+  $$(".qi").forEach(el=>{
+    el.onclick=()=>select(el.dataset.id);
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(el.dataset.id);}};
+  });
+}
+
+/* ---------- painel direito ---------- */
+function renderRight(){
+  const d=BY[S.cur], m=S.marks[d.id]||{};
+  $$("#vgrid .vb").forEach(b=>b.classList.toggle("on",b.dataset.v===m.v));
+  const list=CHIPS[d.classe]||CHIPS.poste_caido;
+  const chosen=(m.oque||"").split(" · ").filter(Boolean);
+  $("#chips").innerHTML=list.map(c=>`<button class="chip${chosen.includes(c)?" on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $$("#chips .chip").forEach(c=>c.onclick=()=>toggleChip(c.dataset.c));
+  if(document.activeElement!==$("#oque")) $("#oque").value=m.oque||"";
+  if(document.activeElement!==$("#obs")) $("#obs").value=m.obs||"";
+  const p=POLICY[d.classe]||POLICY.poste_caido;
+  const pol=$("#policy"); pol.dataset.k=p.k; pol.innerHTML=p.t;
+  const pb=$("#prioBlk");
+  if(PRIO_TXT[d.id]){pb.style.display="";$("#prioCard").innerHTML=PRIO_TXT[d.id];}else pb.style.display="none";
+  const seg=d.s1>d.s0?`${nf(d.s0)}–${nf(d.s1)} s`:`${nf(d.sr)} s`;
+  $("#ctx").innerHTML=[
+    ["Vídeo",d.video==="ida"?"ida ao clube":"volta do clube"],
+    ["Janela",seg],["Lado do quadro",d.lado],
+    ["Confiança",nf(d.conf,4)],["Área da caixa",nf(d.area*100,2)+"%"],
+    ["Detecções no aglomerado",d.n],["Estação da câmera",nf(d.est)+" m"],
+    ["PNG carregado",IMGS[d.id]?IMGS[d.id].name:"— esquema —"]
+  ].map(([k,v])=>`<div class="kv"><span>${k}</span><span>${esc(v)}</span></div>`).join("");
+  $("#mapLink").href=`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`;
+  $("#mapLink").textContent=`${d.lat.toFixed(6)}, ${d.lon.toFixed(6)} ↗`;
+}
+function renderStageBar(){
+  const d=BY[S.cur];
+  $("#nowId").textContent=d.id;
+  const c=$("#nowCls"); c.textContent=d.classe; c.dataset.c=d.classe;
+  applyFrame();
+  $("#photo").style.display=IMGS[d.id]?"block":"none";
+  if(IMGS[d.id]) $("#photo").src=IMGS[d.id].url;
+  const fb=$("#framebar"); const arr=IMGS_ALL[d.id]||[];
+  fb.innerHTML=arr.length>1?arr.map((f,i)=>`<button data-fi="${i}" class="${i===frameIdx?"on":""}">${f.tag}</button>`).join(""):"";
+  fb.querySelectorAll("button").forEach(b=>b.onclick=()=>{frameIdx=+b.dataset.fi;applyFrame();renderAll();});
+}
+function renderMeta(){
+  const d=BY[S.cur];
+  const items=[["Segundo",nf(d.sr)+" s"],["Lado",d.lado],["Confiança",nf(d.conf,2)],
+    ["Área",nf(d.area*100,2)+"%"],["n",d.n],["Estação",nf(d.est)+" m"],
+    ["Vídeo",d.video],["PNG",IMGS[d.id]?"real":"esquema"]];
+  $("#meta").innerHTML=items.map(([k,v])=>`<div class="ms"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
+}
+function renderStats(){
+  const vals=Object.values(S.marks);
+  const sim=vals.filter(m=>m.v==="sim").length, nao=vals.filter(m=>m.v==="nao").length, duv=vals.filter(m=>m.v==="duvida").length;
+  const done=sim+nao+duv, pend=DATA.length-done;
+  $("#cSim").textContent=sim; $("#cNao").textContent=nao; $("#cDuv").textContent=duv;
+  $("#pFill").style.width=(done/DATA.length*100)+"%"; $("#pTxt").textContent=`${done}/${DATA.length}`;
+  const pill=$("#pillVal"); $("#pillN").textContent=pend;
+  pill.classList.toggle("done",pend===0);
+  pill.querySelector("span:last-child").innerHTML = pend===0
+    ? 'Triagem completa&nbsp;<b>${DATA.length}/${DATA.length}</b>' : `Validações necessárias&nbsp;<b id="pillN">${pend}</b>`;
+  const posteNao=DATA.filter(d=>d.classe==="poste_caido"&&S.marks[d.id]?.v==="nao").length;
+  const posteSim=DATA.filter(d=>d.classe==="poste_caido"&&S.marks[d.id]?.v==="sim").length;
+  $("#precN").textContent=`${posteSim}/${7+posteNao+posteSim}`;
+  $("#precN").style.color = posteSim===0 ? "var(--red)" : "var(--amber)";
+}
+function renderAll(){renderQueue();renderStageBar();renderRight();renderMeta();renderStats();drawOverlay();save();}
+
+/* ---------- mutações ---------- */
+function select(id){ if(!BY[id])return; S.cur=id; frameIdx=(IMGS_ALL[id]||[]).length>1?1:0; applyFrame(); renderAll();
+  const el=$(`.qi[data-id="${id}"]`); if(el) el.scrollIntoView({block:"nearest",behavior:"smooth"}); }
+function pushHist(id){ hist.push({id,prev:S.marks[id]?{...S.marks[id]}:null}); if(hist.length>60)hist.shift(); }
+function setVerdict(v){
+  const id=S.cur; pushHist(id);
+  const cur=S.marks[id]||{};
+  if(cur.v===v){ delete S.marks[id]; toast("Marcação removida.","info"); }
+  else{
+    S.marks[id]={...cur,v,at:new Date().toISOString()};
+    const lbl={sim:"SIM — existe",nao:"NÃO — não existe",duvida:"DÚVIDA — a imagem não decide"}[v];
+    toast(`<b style="font-family:var(--mono)">${id}</b> · ${lbl}`, v==="sim"?"ok":v==="nao"?"err":"info",
+      {label:"Desfazer",fn:undo});
+    if(v==="nao"&&!cur.oque) setTimeout(()=>$("#oque").focus(),120);
+  }
+  renderAll();
+  if(S.marks[id]?.v){ const ids=visible(); const i=ids.indexOf(id);
+    if(i>=0&&i<ids.length-1) setTimeout(()=>select(ids[i+1]),260); }
+}
+function toggleChip(c){
+  const id=S.cur; pushHist(id);
+  const m=S.marks[id]||{}; const parts=(m.oque||"").split(" · ").filter(Boolean);
+  const i=parts.indexOf(c);
+  if(i>=0) parts.splice(i,1); else parts.push(c);
+  S.marks[id]={...m,oque:parts.join(" · "),at:new Date().toISOString()};
+  if(!S.marks[id].v&&parts.length) S.marks[id].v="nao";
+  renderAll();
+}
+function undo(){
+  const h=hist.pop(); if(!h){toast("Nada para desfazer.","warn");return;}
+  if(h.prev) S.marks[h.id]=h.prev; else delete S.marks[h.id];
+  S.cur=h.id; renderAll(); toast("Desfeito.","info");
+}
+function step(dir){
+  const ids=visible(); if(!ids.length)return;
+  let i=ids.indexOf(S.cur); if(i<0)i=0;
+  select(ids[(i+dir+ids.length)%ids.length]);
+}
+
+/* ---------- upload de PNGs ---------- */
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-");}
+function ingest(files){
+  const arr=[...files].filter(f=>/^image\//.test(f.type)||/\.(png|jpe?g|webp)$/i.test(f.name));
+  if(!arr.length){toast("Nenhuma imagem reconhecida.","warn");return;}
+  let ok=0,miss=[];
+  let pending=arr.length;
+  arr.forEach(f=>{
+    const n=norm(f.name);
+    const hit=DATA.find(d=>n.includes(norm(d.id)));
+    if(!hit){miss.push(f.name); if(--pending===0)finish(); return;}
+    const url=URL.createObjectURL(f);
+    const im=new Image();
+    im.onload=()=>{ const o={url,w:im.naturalWidth||1920,h:im.naturalHeight||1080,name:f.name,tag:"extra"}; (IMGS_ALL[hit.id]=IMGS_ALL[hit.id]||[]).push(o); IMGS[hit.id]=o;
+      ok++; if(--pending===0)finish(); };
+    im.onerror=()=>{ URL.revokeObjectURL(url); miss.push(f.name); if(--pending===0)finish(); };
+    im.src=url;
+  });
+  function finish(){
+    renderAll();
+    if(ok) toast(`${ok} PNG${ok>1?"s":""} casado${ok>1?"s":""} com o ID.`,"ok");
+    if(miss.length) toast(`${miss.length} arquivo(s) sem ID correspondente.`,"warn");
+    const ids=visible(); const first=ids.find(i=>IMGS[i]); if(first) select(first);
+  }
+}
+
+/* ---------- exportadores ---------- */
+function dl(name,content,mime){
+  const blob=new Blob(["\ufeff"+content],{type:mime+";charset=utf-8"});
+  const u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),1500);
+  toast(`<b>${name}</b> baixado.`,"ok");
+}
+const stamp=()=>new Date().toISOString().slice(0,10);
+const vLabel=v=>v==="sim"?"SIM":v==="nao"?"NÃO":v==="duvida"?"DÚVIDA":"";
+function rows(){
+  return BASE_ORDER.map(id=>{
+    const d=BY[id],m=S.marks[id]||{};
+    const seg=nf(d.sr)+(d.s1>d.s0?` (${d.s0.toFixed(0)}-${d.s1.toFixed(0)}s)`:"");
+    return {d,m,seg,id};
+  });
+}
+function expCSV(){
+  const head=["ID","SIM","NAO","DUVIDA","O_QUE_EXISTE","video","segundo","lado","conf","n","obs"];
+  const L=[head.join(";")];
+  rows().forEach(({d,m,seg,id})=>{
+    const x=v=>m.v===v?"X":"";
+    const q=s=>`"${String(s||"").replace(/"/g,'""')}"`;
+    L.push([id,x("sim"),x("nao"),x("duvida"),q(m.oque),d.video,seg,d.lado,nf(d.conf,2),d.n,q(m.obs)].join(";"));
+  });
+  dl(`triagem_remota_${DATA.length}_${stamp()}.csv`,L.join("\r\n"),"text/csv");
+}
+function expREF(){
+  const L=["ID;estacao_m;latitude;longitude;area_caixa_pct;segundo_rep;mapa"];
+  rows().forEach(({d,id})=>L.push([id,nf(d.est),d.lat.toFixed(6).replace(".",","),d.lon.toFixed(6).replace(".",","),
+    nf(d.area*100,2),nf(d.sr),`https://www.google.com/maps/search/?api=1&query=${d.lat},${d.lon}`].join(";")));
+  dl(`triagem_referencia_${DATA.length}_${stamp()}.csv`,L.join("\r\n"),"text/csv");
+}
+function expJSON(){
+  const o={gerado:new Date().toISOString(),fonte:"candidatos_com_posicao_2026-12-27.csv",
+    metodo:"triagem remota do coletor sobre a imagem do instante (segunda ordem em relação à ida a campo)",
+    total_aglomerados:DATA.length,total_deteccoes:DATA.reduce((a,d)=>a+d.n,0),prioridade:PRIO,
+    placar:{sim:Object.values(S.marks).filter(m=>m.v==="sim").length,
+            nao:Object.values(S.marks).filter(m=>m.v==="nao").length,
+            duvida:Object.values(S.marks).filter(m=>m.v==="duvida").length},
+    aglomerados:rows().map(({d,m,id})=>({...d,veredito:m.v||null,o_que_existe:m.oque||"",obs:m.obs||"",marcado_em:m.at||null}))};
+  dl(`triagem_remota_${DATA.length}_${stamp()}.json`,JSON.stringify(o,null,1),"application/json");
+}
+function expXLS(){
+  const cw=[170,44,44,58,330,56,110,66,52,40,180];
+  let x=`<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<Styles>
+<Style ss:ID="h"><Font ss:Bold="1" ss:Size="10"/><Interior ss:Color="#D9E2F3" ss:Pattern="Solid"/>
+<Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFBFBF"/></Borders></Style>
+<Style ss:ID="c"><Font ss:Size="10"/><Alignment ss:Vertical="Center"/><Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E4"/></Borders></Style>
+<Style ss:ID="cc"><Font ss:Size="10"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E4E4E4"/></Borders></Style>
+<Style ss:ID="ans"><Font ss:Size="11" ss:Bold="1"/><Interior ss:Color="#F2F6FC" ss:Pattern="Solid"/>
+<Alignment ss:Horizontal="Center" ss:Vertical="Center"/><Borders>
+<Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFBFBF"/>
+<Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFBFBF"/>
+<Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFBFBF"/></Borders></Style>
+<Style ss:ID="prio"><Font ss:Size="10" ss:Bold="1"/><Interior ss:Color="#FFF2CC" ss:Pattern="Solid"/>
+<Alignment ss:Vertical="Center"/></Style>
+</Styles>
+<Worksheet ss:Name="Triagem"><Table ss:DefaultRowHeight="26">`;
+  cw.forEach(w=>x+=`<Column ss:Width="${w}"/>`);
+  const H=["ID (nome do PNG)","SIM","NÃO","DÚVIDA","O QUE EXISTE NO LUGAR","Vídeo","Segundo","Lado","Conf.","n","Obs."];
+  x+=`<Row ss:Height="32">`+H.map(h=>`<Cell ss:StyleID="h"><Data ss:Type="String">${esc(h)}</Data></Cell>`).join("")+`</Row>`;
+  rows().forEach(({d,m,seg,id})=>{
+    const X=v=>m.v===v?"X":"";
+    const cells=[
+      `<Cell ss:StyleID="${PRIO.includes(id)?"prio":"c"}"><Data ss:Type="String">${id}</Data></Cell>`,
+      `<Cell ss:StyleID="ans"><Data ss:Type="String">${X("sim")}</Data></Cell>`,
+      `<Cell ss:StyleID="ans"><Data ss:Type="String">${X("nao")}</Data></Cell>`,
+      `<Cell ss:StyleID="ans"><Data ss:Type="String">${X("duvida")}</Data></Cell>`,
+      `<Cell ss:StyleID="c"><Data ss:Type="String">${esc(m.oque||"")}</Data></Cell>`,
+      `<Cell ss:StyleID="cc"><Data ss:Type="String">${d.video}</Data></Cell>`,
+      `<Cell ss:StyleID="cc"><Data ss:Type="String">${seg}</Data></Cell>`,
+      `<Cell ss:StyleID="cc"><Data ss:Type="String">${d.lado}</Data></Cell>`,
+      `<Cell ss:StyleID="cc"><Data ss:Type="Number">${d.conf.toFixed(2)}</Data></Cell>`,
+      `<Cell ss:StyleID="cc"><Data ss:Type="Number">${d.n}</Data></Cell>`,
+      `<Cell ss:StyleID="c"><Data ss:Type="String">${esc(m.obs||"")}</Data></Cell>`];
+    x+=`<Row>`+cells.join("")+`</Row>`;
+  });
+  x+=`</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+<FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane>
+<ActivePane>2</ActivePane><Print><ValidPrinterInfo/><PaperSizeIndex>9</PaperSizeIndex>
+<HorizontalResolution>600</HorizontalResolution><Scale>78</Scale><FitWidth>1</FitWidth><FitHeight>0</FitHeight>
+</Print></WorksheetOptions></Worksheet></Workbook>`;
+  dl(`triagem_remota_${DATA.length}_${stamp()}.xls`,x,"application/vnd.ms-excel");
+}
+function expDOC(){
+  const W=[4.3,1.7,1.7,1.1,0.8,1.1,1.1,1.4,13.9];
+  const H=["ID (nome do PNG)","Segundo","Lado","Conf.","n","SIM","NÃO","DÚVIDA","O que existe no lugar (escreva sempre que marcar NÃO)"];
+  const groups=[
+    ["PRIORIDADE — os 2 que merecem olhar dirigido",PRIO],
+    ["IDA · poste_caido (14)",DATA.filter(d=>d.video==="ida"&&d.classe==="poste_caido").map(d=>d.id)],
+    ["IDA · fumaca_incendio (5)",DATA.filter(d=>d.video==="ida"&&d.classe==="fumaca_incendio").map(d=>d.id)],
+    ["VOLTA · poste_caido (22 restantes)",DATA.filter(d=>d.video==="volta"&&d.classe==="poste_caido"&&!PRIO.includes(d.id)).map(d=>d.id)],
+    ["VOLTA · fumaca_incendio (2)",DATA.filter(d=>d.video==="volta"&&d.classe==="fumaca_incendio").map(d=>d.id)]
+  ];
+  let h=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"
+ xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">
+<title>Triagem remota — __TOTAL__ aglomerados</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+@page{size:29.7cm 21cm;mso-page-orientation:landscape;margin:1.2cm 1.3cm}
+body{font-family:Calibri,Arial,sans-serif;font-size:9pt;color:#1b2a22}
+h1{font-size:15pt;margin:0 0 4pt} h2{font-size:11pt;margin:12pt 0 4pt}
+p.lead{font-size:9.5pt;margin:0 0 3pt} p.note{font-size:9pt;color:#555;margin:0 0 8pt}
+table{border-collapse:collapse;width:27.1cm;table-layout:fixed}
+td,th{border:0.5pt solid #999;padding:3pt 4pt;vertical-align:middle;font-size:9pt;word-wrap:break-word}
+th{background:#EFEFEF;font-size:8.5pt;font-weight:bold}
+th.ans{background:#D9E2F3;text-align:center}
+td.c{text-align:center} td.id{font-weight:bold;font-size:8.5pt}
+td.ans{background:#F2F6FC;text-align:center;font-weight:bold;font-size:11pt;height:0.78cm}
+tr.prio td.id{background:#FFF2CC}
+tr.head{mso-row-margin-right:0}
+tfoot td{border:none;font-size:8.5pt;color:#555;padding-top:8pt}
+</style></head><body>
+<h1>TRIAGEM REMOTA — vídeos de 26/12/2026 · __TOTAL__ aglomerados</h1>
+<p class="lead">Candidatos, NÃO ocorrências. Abra o PNG do mesmo ID e marque <b>X</b> em UMA das três colunas.
+Em NÃO, escreva o que existe (poste em pé com luminária, placa amarela, reflexo, feixe de fios, árvore em pé).
+DÚVIDA = a imagem não decide; só esses vão a campo.</p>
+<p class="note">Poste caído e árvore caída: a imagem decide. Buraco: refuta o óbvio. Galho em fio: nunca confirma por imagem.
+Fumaça: só a imagem — o foco já tinha apagado quando você voltou.</p>`;
+  groups.forEach(([title,ids],gi)=>{
+    h+=`<h2>${esc(title)}</h2>`;
+    if(gi===0) h+=`<p class="note"><b>volta-arvore_caida-01</b> — caixa 14,1% do quadro, objeto pontual e próximo, “Parque do Rio Jaú” no recorte. Você afirmou sobre POSTE, não sobre ÁRVORE.<br>
+<b>volta-poste_caido-22</b> — 59 detecções em 28 s ≈ 210 m: não é um poste, é um TRECHO em série. Esperado “vários em pé, nenhum caído”.</p>`;
+    h+=`<table><colgroup>`+W.map(w=>`<col style="width:${w}cm">`).join("")+`</colgroup>
+<thead><tr class="head">`+H.map((t,i)=>`<th class="${i>=5&&i<=7?"ans":""}">${esc(t)}</th>`).join("")+`</tr></thead><tbody>`;
+    ids.forEach(id=>{
+      const d=BY[id],m=S.marks[id]||{};
+      const seg=nf(d.sr)+(d.s1>d.s0?`<br>(${d.s0.toFixed(0)}–${d.s1.toFixed(0)}s)`:"");
+      const X=v=>m.v===v?"X":"";
+      h+=`<tr class="${PRIO.includes(id)?"prio":""}">
+<td class="id">${id}</td><td class="c">${seg}</td><td class="c">${d.lado}</td>
+<td class="c">${nf(d.conf,2)}</td><td class="c">${d.n}</td>
+<td class="ans">${X("sim")}</td><td class="ans">${X("nao")}</td><td class="ans">${X("duvida")}</td>
+<td>${esc(m.oque||"")}${m.obs?`<br><i style="color:#666">${esc(m.obs)}</i>`:""}</td></tr>`;
+    });
+    h+=`</tbody></table>`;
+  });
+  const sim=Object.values(S.marks).filter(m=>m.v==="sim").length;
+  const nao=Object.values(S.marks).filter(m=>m.v==="nao").length;
+  const duv=Object.values(S.marks).filter(m=>m.v==="duvida").length;
+  h+=`<h2>Resumo</h2><p class="lead">SIM: <b>${sim}</b> &nbsp;·&nbsp; NÃO: <b>${nao}</b> &nbsp;·&nbsp; DÚVIDA: <b>${duv}</b> &nbsp;·&nbsp; Total conferido: ${sim+nao+duv}/45</p>
+<p class="lead">Data: ____ / ____ / 2026 &nbsp;&nbsp; Iniciais: ____________</p>
+<p class="note">Privado. Os recortes desta geração saíram SEM desfoque: confira antes de compartilhar com terceiros.
+Nada aqui é ocorrência confirmada e nada entra em treino sem aprovação, revisão humana e portões.</p>
+</body></html>`;
+  dl(`triagem_remota_${DATA.length}_formulario_${stamp()}.doc`,h,"application/msword");
+}
+function musePrompt(){
+  const R=rows();
+  const sim=R.filter(r=>r.m.v==="sim"), nao=R.filter(r=>r.m.v==="nao"), duv=R.filter(r=>r.m.v==="duvida");
+  const pSim=sim.filter(r=>r.d.classe==="poste_caido").length;
+  const pNao=nao.filter(r=>r.d.classe==="poste_caido").length;
+  const fSim=sim.filter(r=>r.d.classe==="fumaca_incendio").length;
+  const fNao=nao.filter(r=>r.d.classe==="fumaca_incendio").length;
+  const aSim=sim.filter(r=>r.d.classe==="arvore_caida").length;
+  const aNao=nao.filter(r=>r.d.classe==="arvore_caida").length;
+  const done=sim.length+nao.length+duv.length;
+  const list=arr=>arr.length?arr.map(r=>`   - ${r.id}${r.m.oque?` → ${r.m.oque}`:""}${r.m.obs?` (${r.m.obs})`:""}`).join("\n"):"   (nenhum)";
+  return `Muse, TRIAGEM REMOTA do contratante sobre os __TOTAL__ aglomerados dos vídeos de 26/12.
+Método: observação direta do coletor sobre a imagem do instante, com o PNG do kit.
+É mais forte que inspeção de terceiro e mais fraca que ida a campo com janela medida —
+declarar o método por linha, não fundir num número só. Nada vira ocorrência; nada entra
+em treino sem aprovação, revisão humana e portões de bbox/anti-vazamento.
+R-GOV integral; custo zero; held-out e vídeos fora de treino; LGPD antes de qualquer
+saída do privado; commit + hash + CI verde.
+
+1. RESULTADO (${done}/45 triados; ${45-done} pendentes)
+   SIM ${sim.length} · NÃO ${nao.length} · DÚVIDA ${duv.length}
+   poste_caido:      ${pSim} sim / ${pNao} não
+   fumaca_incendio:  ${fSim} sim / ${fNao} não
+   arvore_caida:     ${aSim} sim / ${aNao} não
+
+   CONFIRMADOS (sim):
+${list(sim)}
+
+   REFUTADOS (não) — com o que existe no lugar:
+${list(nao)}
+
+   INDETERMINADOS (dúvida) — candidatos a campo:
+${list(duv)}
+
+2. PRECISÃO CONSOLIDADA de poste_caido
+   Campo 25/12 (percurso, 7 pontos): 0/7.
+   Esta triagem: ${pSim}/${pSim+pNao} sobre os 37 aglomerados de 26/12 (${37-pSim-pNao} sem veredito).
+   Consolidado declarado: ${pSim}/${7+pSim+pNao}. Manter os métodos separados na tabela.
+   "Poste caído" segue PROIBIDO como ocorrência/alerta enquanto a precisão for 0.
+
+3. NEGATIVOS COM CAUSA — o que fazer com os refutados
+   Cada refutado com "o que existe" é exemplo negativo COM CAUSA, não só um "não".
+   Receber como imagens de fundo (sem caixa) e testar se o FP cai — zero anotação.
+   Se não cair, classe discriminadora \`poste_em_pe\` mascarada na inferência (mesmo
+   padrão dos slots legados 0–4), com revisão humana e portões. O modo dominante medido
+   é poste EM PÉ dentro da caixa (33/37), não o feixe de fios da avenida — nivelar a
+   lente NÃO conserta esse FP; não vender nivelamento como correção.
+   Para fumaca_incendio os confundidores nomeados são placa amarela e reflexo:
+   precisa de NEGATIVOS desses, não de mais fogo.
+
+4. DESTAQUES — resultado próprio
+   volta-arvore_caida-01 (224–225 s, conf 0,6616, caixa 14,14%, "Parque do Rio Jaú"):
+   ${BY["volta-arvore_caida-01"]&&S.marks["volta-arvore_caida-01"]?.v ? vLabel(S.marks["volta-arvore_caida-01"].v)+(S.marks["volta-arvore_caida-01"].oque?" — "+S.marks["volta-arvore_caida-01"].oque:"") : "PENDENTE de triagem"}.
+   Objeto pontual (~1 s ≈ 7,5 m a 27 km/h). Se real, primeiro positivo de campo da classe
+   (0,412, abaixo do portão); se não, negativo com causa.
+   volta-poste_caido-22 (593–621 s, 59 det em 28 s ≈ 210 m, conf 0,7683):
+   ${S.marks["volta-poste_caido-22"]?.v ? vLabel(S.marks["volta-poste_caido-22"].v)+(S.marks["volta-poste_caido-22"].oque?" — "+S.marks["volta-poste_caido-22"].oque:"") : "PENDENTE de triagem"}.
+   É TRECHO em série, não um poste. Se até o de maior confiança for em pé, a classe
+   está condenada com evidência de topo.
+
+5. O QUE A TRIAGEM NÃO SUBSTITUI — manter explícito
+   (a) CONTAGEM do held-out: grupo de 4 com copas fundidas não se conta de vídeo com
+       câmera para frente. Triagem valida OCORRÊNCIA, não conta INDIVÍDUO. A caminhada
+       segue necessária para 13/14/27 e para o segundo held-out.
+   (b) TRENA/escala: faixa de pedestre da calçada, largura do canteiro. Homografia
+       segue PENDENTE sem medida real.
+   (c) Contato copa–fio nos indeterminados que valerem a visita: 2D nunca confirma.
+   A re-dirigida da Luiz Zanola com captura corrigida (lente nivelada, 1080p conferido,
+   GPS antes/depois com fix estabilizado) segue o TESTE DE MAIOR VALOR.
+
+6. MANTER
+   Classes de alerta urgente abaixo do portão: arvore_caida 0,412; poste_caido 0,548;
+   fumaca_incendio 0,518 — não prometer alerta. galhos_fios sob portão de semântica.
+   mato_alto candidato fraco e sem limiar de altura (PENDENTE do contratante).
+   Posição por trecho antes de qualquer contagem. Presença em frame ≠ acurácia/recall.
+   FN por desenho separado de FN por dado/limiar. Porte sem escala = PENDENTE.
+   Mata ciliar no ledger de área, denominadores nunca somados à via.
+   Detecção de material comprimido nunca é ocorrência; resolução de origem declarada.
+   Vias distintas nos vídeos de 26/12: fusão ida-e-volta impossível por desenho;
+   cobertura parcial (o aparelho desligou); integridade ≠ completude.
+   Desfoque desta geração não é garantia: conferir antes de qualquer compartilhamento.
+   Nada publicado sem decisão expressa de Marcos. Nenhuma compra, pesquisa de câmera
+   ou hospedagem nova.
+
+Anexo: CSV de retorno com as 45 linhas (separador ; decimal vírgula) e JSON estruturado.`;
+}
+function expMD(){ dl(`prompt_muse_triagem_${stamp()}.md`,musePrompt(),"text/markdown"); }
+
+/* ---------- modal validações ---------- */
+function openVal(){
+  const pend=BASE_ORDER.filter(id=>!S.marks[id]?.v);
+  const duv=BASE_ORDER.filter(id=>S.marks[id]?.v==="duvida");
+  const prioPend=PRIO.filter(id=>!S.marks[id]?.v);
+  $("#valSummary").innerHTML = pend.length===0
+    ? `<b style="color:var(--lime)">Triagem completa.</b> ${duv.length} em DÚVIDA${duv.length?" — esses são os únicos que pedem campo":""}. Exporte e envie ao Muse.`
+    : `<b style="color:var(--amber)">${pend.length} de 45</b> aguardando o seu X.${prioPend.length?` <b style="color:var(--magenta)">${prioPend.length} destaque(s)</b> ainda sem veredito.`:""}${duv.length?` ${duv.length} em DÚVIDA → campo.`:""} Clique numa linha para abrir.`;
+  const order=[...prioPend,...pend.filter(id=>!PRIO.includes(id)),...duv];
+  $("#valList").innerHTML = order.length ? order.map((id,i)=>{
+    const d=BY[id],m=S.marks[id];
+    const why = PRIO.includes(id) ? (id.includes("arvore")?"objeto pontual, caixa 14,1% — maior chance de ser real":"trecho de ~210 m com postes em série")
+      : m?.v==="duvida" ? "marcado DÚVIDA — a imagem não decidiu"
+      : `${d.classe} · ${nf(d.sr)}s · ${d.lado} · conf ${nf(d.conf,2)} · n=${d.n}`;
+    return `<div class="val-row" data-id="${id}"><span class="num">${String(i+1).padStart(2,"0")}</span>
+      <span><span class="id">${id}</span><span class="why">${esc(why)}</span></span>
+      ${PRIO.includes(id)?'<span class="tag prio">prioridade</span>':m?.v==="duvida"?'<span class="tag v-duvida">dúvida</span>':'<span class="tag" style="background:var(--amber);color:#241300">pendente</span>'}</div>`;
+  }).join("") : `<div class="q-empty">Nada pendente. Tudo triado.</div>`;
+  $$("#valList .val-row").forEach(r=>r.onclick=()=>{closeAll();select(r.dataset.id);});
+  open("#mVal");
+}
+function open(sel){lastFocus=document.activeElement;$(sel).classList.add("on");}
+function closeAll(){$$(".modal").forEach(m=>m.classList.remove("on")); if(lastFocus?.focus)lastFocus.focus();}
+
+/* ---------- ligações ---------- */
+$("#vgrid").addEventListener("click",e=>{const b=e.target.closest(".vb");if(b)setVerdict(b.dataset.v);});
+$("#oque").addEventListener("input",e=>{const id=S.cur;const m=S.marks[id]||{};
+  S.marks[id]={...m,oque:e.target.value,at:new Date().toISOString()};renderQueue();renderStats();save();});
+$("#oque").addEventListener("blur",()=>renderRight());
+$("#obs").addEventListener("input",e=>{const id=S.cur;const m=S.marks[id]||{};
+  S.marks[id]={...m,obs:e.target.value,at:new Date().toISOString()};save();});
+$("#btnPrev").onclick=()=>step(-1); $("#btnNext").onclick=()=>step(1);
+$("#btnUndo").onclick=undo;
+$("#btnRandom").onclick=()=>{const p=visible().filter(id=>!S.marks[id]?.v);
+  if(!p.length){toast("Nenhum pendente neste filtro.","warn");return;}
+  select(p[Math.floor(Math.random()*p.length)]);toast("Sorteado um pendente.","info");};
+$("#btnResetF").onclick=()=>{S.f={status:"todos",classe:"todas",video:"todos",sort:"prio"};syncCtl();renderAll();toast("Filtros limpos.","info");};
+$("#btnClear").onclick=()=>{
+  if(!Object.keys(S.marks).length){toast("Não há marcações.","warn");return;}
+  const backup=JSON.parse(JSON.stringify(S.marks)); S.marks={}; hist=[]; renderAll();
+  toast("Todas as marcações zeradas.","warn",{label:"Desfazer",fn:()=>{S.marks=backup;renderAll();toast("Restaurado.","ok");}});
+};
+$("#segStatus").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.f.status=b.dataset.s;syncCtl();renderAll();};
+$("#segVideo").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.f.video=b.dataset.v;syncCtl();renderAll();};
+$("#segDens").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.dens=b.dataset.d;syncCtl();renderAll();};
+$("#segCrop").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.crop=b.dataset.c;syncCtl();renderAll();};
+$("#fClasse").onchange=e=>{S.f.classe=e.target.value;renderAll();};
+$("#fSort").onchange=e=>{S.f.sort=e.target.value;renderAll();};
+$("#rZoom").oninput=e=>{S.zoom=+e.target.value;$("#vZoom").textContent=S.zoom+"%";drawOverlay();save();};
+$("#rBox").oninput=e=>{S.box=+e.target.value;$("#vBox").textContent=S.box+"%";drawOverlay();save();};
+$("#swGuides").onclick=()=>{S.guides=!S.guides;syncCtl();drawOverlay();save();};
+$("#swLabels").onclick=()=>{S.labels=!S.labels;syncCtl();drawOverlay();save();};
+$("#swTheme").onclick=()=>{S.theme=S.theme==="campo"?"papel":"campo";syncCtl();save();};
+$("#pillVal").onclick=openVal;
+$("#btnHelp").onclick=()=>open("#mHelp");
+$("#btnExport").onclick=()=>open("#mExp");
+$("#btnMuse").onclick=()=>{$("#museText").textContent=musePrompt();open("#mMuse");};
+$("#copyMuse").onclick=async()=>{try{await navigator.clipboard.writeText(musePrompt());toast("Prompt copiado.","ok");}
+  catch(e){const r=document.createRange();r.selectNodeContents($("#museText"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Selecione e copie (Ctrl+C).","warn");}};
+$("#btnUpload").onclick=()=>$("#file").click();
+$("#file").onchange=e=>{ingest(e.target.files);e.target.value="";};
+$$("[data-close]").forEach(b=>b.onclick=closeAll);
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeAll();}));
+$$("[data-exp]").forEach(b=>b.onclick=()=>({csv:expCSV,ref:expREF,json:expJSON,xls:expXLS,doc:expDOC,md:expMD}[b.dataset.exp]()));
+
+function syncCtl(){
+  $$("#segStatus button").forEach(b=>b.classList.toggle("on",b.dataset.s===S.f.status));
+  $$("#segVideo button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.f.video));
+  $$("#segDens button").forEach(b=>b.classList.toggle("on",b.dataset.d===S.dens));
+  $$("#segCrop button").forEach(b=>b.classList.toggle("on",b.dataset.c===S.crop));
+  $("#fClasse").value=S.f.classe; $("#fSort").value=S.f.sort;
+  $("#rZoom").value=S.zoom; $("#vZoom").textContent=S.zoom+"%";
+  $("#rBox").value=S.box; $("#vBox").textContent=S.box+"%";
+  $("#swGuides").classList.toggle("on",S.guides);
+  $("#swLabels").classList.toggle("on",S.labels);
+  $("#swTheme").classList.toggle("on",S.theme==="papel");
+  document.body.dataset.theme=S.theme;
+}
+
+/* ---------- drag & drop ---------- */
+let dragDepth=0;
+window.addEventListener("dragenter",e=>{e.preventDefault();dragDepth++;$("#drop").classList.add("on");});
+window.addEventListener("dragover",e=>e.preventDefault());
+window.addEventListener("dragleave",e=>{e.preventDefault();if(--dragDepth<=0){dragDepth=0;$("#drop").classList.remove("on");}});
+window.addEventListener("drop",e=>{e.preventDefault();dragDepth=0;$("#drop").classList.remove("on");
+  if(e.dataTransfer?.files?.length)ingest(e.dataTransfer.files);});
+
+/* ---------- teclado ---------- */
+window.addEventListener("keydown",e=>{
+  const t=e.target.tagName;
+  if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"){ if(e.key==="Escape")e.target.blur(); return; }
+  if(e.ctrlKey||e.metaKey){ if(e.key.toLowerCase()==="z"){e.preventDefault();undo();} return; }
+  const k=e.key.toLowerCase();
+  if(k==="escape"){closeAll();return;}
+  if($(".modal.on")) return;
+  if(k==="s"){e.preventDefault();setVerdict("sim");}
+  else if(k==="n"){e.preventDefault();setVerdict("nao");}
+  else if(k==="d"){e.preventDefault();setVerdict("duvida");}
+  else if(k==="arrowright"||k==="j"){e.preventDefault();step(1);}
+  else if(k==="arrowleft"||k==="k"){e.preventDefault();step(-1);}
+  else if(k==="c"){S.crop=S.crop==="full"?"crop":"full";syncCtl();renderAll();}
+  else if(k==="g"){S.guides=!S.guides;syncCtl();drawOverlay();save();}
+  else if(k==="+"||k==="="){S.zoom=Math.min(320,S.zoom+15);syncCtl();drawOverlay();save();}
+  else if(k==="-"||k==="_"){S.zoom=Math.max(60,S.zoom-15);syncCtl();drawOverlay();save();}
+  else if(k==="e"){open("#mExp");}
+  else if(k==="v"){openVal();}
+  else if(k==="?"){open("#mHelp");}
+});
+window.addEventListener("resize",()=>drawOverlay());
+
+/* ---------- boot ---------- */
+Object.keys(IMGS_ALL).forEach(id=>{const a=IMGS_ALL[id]; IMGS[id]=a.length>1?a[1]:a[0];}); frameIdx=(IMGS_ALL[S.cur]||[]).length>1?1:0; applyFrame(); syncCtl(); renderAll();
+setTimeout(()=>{
+  const done=Object.keys(S.marks).length;
+  toast(done?`Sessão retomada: ${done}/45 triados.`:"73 imagens já carregadas nos __TOTAL__ aglomerados. S / N / D marcam o X.","info");
+},700);
+</script>
+</body>
+</html>
