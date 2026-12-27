@@ -812,3 +812,34 @@ transfere para outra. **Re-dirigida da Luiz Zanola com captura
 corrigida (lente nivelada, 1080p conferido, GPS antes/depois com fix
 estabilizado) segue o teste de maior valor**, não substituída por nada
 disto.
+
+### 8. Mudança de fluxo 27/12 18:59 — triagem remota primeiro
+
+Substitui o pedido de ida às 2 paradas do item 6: triagem remota
+primeiro, campo só onde a imagem não decide. Kit privado entregue:
+45 aglomerados, 73 PNGs de recorte em resolução nativa do frame 1080p
+com caixa marcada e contexto ~2,5x (n>=3: início/meio/fim; n<3: frame
+único, contexto mais largo), CSV de retorno pré-preenchido com
+veredito sim/nao/duvida, O_QUE_E e obs vazios, ZIP privado local
+(Drive privado ou cabo; não publicar; recortes sem desfoque nesta
+geração, conferir antes de compartilhar — dado do contratante).
+Prancha PDF segue índice, PNG é evidência. As 2 paradas viram destaques
+de triagem remota no kit, não pedido de campo agora.
+
+Política por classe: `poste_caido`/`arvore_caida` a imagem decide o
+binário, campo só na dúvida; `buraco_asfalto` refuta o óbvio, raso pode
+exigir campo; `galhos_fios` refuta ou fica indeterminada, nunca
+confirma contato em 2D; `fumaca_incendio` transitória, triagem remota
+é a única validação possível (persistente pode ir a campo);
+`mato_alto` presença sim, altura não sem limiar/escala. Volume:
+agrupar por cena/aglomerado, priorizar classes reprovadas, amostrar as
+demais declarando critério — neste kit foram só as reprovadas (45).
+
+Protocolo ao receber o retorno: registrar veredito por aglomerado sem
+fundir métodos; precisão 0/44 decomposta por linha (7 campo direto
+avenida + 37 triagem por recorte dos vídeos, segunda ordem) e
+recalculada por classe com o método de cada linha declarado; dúvida
+vira lista curta de campo com coordenada da câmera e protocolo de
+busca; negativos com causa só entram em treino com aprovação, revisão
+humana e portões. Não substitui contagem held-out, trena/escala nem
+contato copa-fio indeterminado; Luiz Zanola segue maior valor.
