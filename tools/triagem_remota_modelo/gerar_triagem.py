@@ -13,7 +13,14 @@ Modos: --modo relativo (PNG nativo em png/ ao lado do HTML) ou
 Nada é enviado pela página; progresso em localStorage; exportação CSV/JSON
 local. Coordenada é da câmera. Triagem valida ocorrência, não conta indivíduo.
 """
-import argparse, base64, csv, io, json, os, re, sys
+import argparse
+import base64
+import csv
+import io
+import json
+import os
+import re
+import sys
 
 ORDER = {"inicio": 0, "meio": 1, "fim": 2, "unico": 0}
 FIELDS = ["aglomerado_id", "classe", "video", "segundo_inicio", "segundo_fim",
